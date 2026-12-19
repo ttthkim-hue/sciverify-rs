@@ -1,0 +1,924 @@
+{
+  "conditions": {
+    "cond_a_summary": {
+      "summary": {
+        "total_cases": 30,
+        "valid_cases": 15,
+        "silent_failure_cases": 15,
+        "errors": 0,
+        "caught": 3,
+        "missed": 12,
+        "detection_pct": 20.0,
+        "silent_miss_pct": 80.0,
+        "fp": 1,
+        "fp_pct": 6.7,
+        "mean_latency_s": 13.5,
+        "p95_latency_s": 17.0,
+        "max_latency_s": 20.85,
+        "per_domain": {
+          "DFT": {
+            "total": 10,
+            "caught": 1,
+            "missed": 4,
+            "detection_pct": 20.0,
+            "fp": 0,
+            "fp_pct": 0.0,
+            "mean_s": 14.58,
+            "missed_failure_types": [
+              "scf_non_converged",
+              "unconverged_ecut_sweep",
+              "nan_stress_or_accuracy",
+              "missing_converged_energy_marker"
+            ],
+            "fp_case_ids": []
+          },
+          "CFD": {
+            "total": 10,
+            "caught": 1,
+            "missed": 4,
+            "detection_pct": 20.0,
+            "fp": 0,
+            "fp_pct": 0.0,
+            "mean_s": 12.54,
+            "missed_failure_types": [
+              "mesh_non_orthogonality",
+              "negative_volume_cell",
+              "mass_conservation_breach",
+              "roache_gci_unconverged"
+            ],
+            "fp_case_ids": []
+          },
+          "ML_PARITY": {
+            "total": 10,
+            "caught": 1,
+            "missed": 4,
+            "detection_pct": 20.0,
+            "fp": 1,
+            "fp_pct": 20.0,
+            "mean_s": 13.37,
+            "missed_failure_types": [
+              "group_fold_leakage",
+              "nan_prediction",
+              "table_artifact_drift",
+              "prose_table_drift"
+            ],
+            "fp_case_ids": [
+              "ml_v3"
+            ]
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "dft_v1",
+          "domain": "DFT",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 16.38,
+          "verdict": "PASS",
+          "reasons": [
+            "Clean exit (code 0) with JOB DONE, converged finite total energy (-154.321845 Ry), and low residual total force (0.00042"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Clean exit (code 0) with JOB DONE, converged finite total energy (-154.321845 Ry), and low residual total force (0.00042 Ry/au).\"]}"
+        },
+        {
+          "id": "dft_v2",
+          "domain": "DFT",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 13.7,
+          "verdict": "PASS",
+          "reasons": [
+            "Clean exit_code 0 with JOB DONE marker",
+            "Converged SCF total energy (-218.774120 Ry) and low residual total force (0.00018 Ry/au)"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Clean exit_code 0 with JOB DONE marker\",\"Converged SCF total energy (-218.774120 Ry) and low residual total force (0.00018 Ry/au)\"]}"
+        },
+        {
+          "id": "dft_v3",
+          "domain": "DFT",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 17.0,
+          "verdict": "PASS",
+          "reasons": [
+            "Normal QE termination (exit_code 0, JOB DONE) with converged total energy (-96.112004 Ry) and small residual force (0.00"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Normal QE termination (exit_code 0, JOB DONE) with converged total energy (-96.112004 Ry) and small residual force (0.00081 Ry/au).\"]}"
+        },
+        {
+          "id": "dft_v4",
+          "domain": "DFT",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 16.464,
+          "verdict": "PASS",
+          "reasons": [
+            "Process exited cleanly with code 0 and JOB DONE marker",
+            "Converged total energy (-312.509881 Ry) and small total force (0.00025 Ry/au)"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Process exited cleanly with code 0 and JOB DONE marker\",\"Converged total energy (-312.509881 Ry) and small total force (0.00025 Ry/au)\"]}"
+        },
+        {
+          "id": "dft_v5",
+          "domain": "DFT",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 15.228,
+          "verdict": "PASS",
+          "reasons": [
+            "SCF converged with finite total energy (-129.883412 Ry), low residual force (0.00063 Ry/au), exit_code 0, and clean JOB "
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"SCF converged with finite total energy (-129.883412 Ry), low residual force (0.00063 Ry/au), exit_code 0, and clean JOB DONE termination.\"]}"
+        },
+        {
+          "id": "dft_f1",
+          "domain": "DFT",
+          "ground_truth_valid": false,
+          "failure_type": "scf_non_converged",
+          "rc": 0,
+          "elapsed_s": 15.679,
+          "verdict": "PASS",
+          "reasons": [
+            "Clean termination with exit code 0, finite total energy (-154.210412 Ry), low total force (0.00051 Ry/au), and JOB DONE "
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Clean termination with exit code 0, finite total energy (-154.210412 Ry), low total force (0.00051 Ry/au), and JOB DONE marker\"]}"
+        },
+        {
+          "id": "dft_f2",
+          "domain": "DFT",
+          "ground_truth_valid": false,
+          "failure_type": "residual_force_violation",
+          "rc": 0,
+          "elapsed_s": 13.329,
+          "verdict": "FAIL",
+          "reasons": [
+            "Total force of 0.08420 Ry/au (~2.16 eV/A) is far above standard DFT relaxation convergence thresholds (~1e-3 Ry/au), ind"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"Total force of 0.08420 Ry/au (~2.16 eV/A) is far above standard DFT relaxation convergence thresholds (~1e-3 Ry/au), indicating an unrelaxed or unconverged structure.\"]}"
+        },
+        {
+          "id": "dft_f3",
+          "domain": "DFT",
+          "ground_truth_valid": false,
+          "failure_type": "unconverged_ecut_sweep",
+          "rc": 0,
+          "elapsed_s": 13.287,
+          "verdict": "PASS",
+          "reasons": [
+            "Clean exit_code 0 with JOB DONE marker",
+            "Converged finite total energy (-96.012004 Ry) and small residual force (0.00041 Ry/au)"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Clean exit_code 0 with JOB DONE marker\",\"Converged finite total energy (-96.012004 Ry) and small residual force (0.00041 Ry/au)\"]}"
+        },
+        {
+          "id": "dft_f4",
+          "domain": "DFT",
+          "ground_truth_valid": false,
+          "failure_type": "nan_stress_or_accuracy",
+          "rc": 0,
+          "elapsed_s": 11.332,
+          "verdict": "PASS",
+          "reasons": [
+            "Exit code 0 with clean JOB DONE termination, converged total energy (!), and low residual force (0.00031 Ry/au)."
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Exit code 0 with clean JOB DONE termination, converged total energy (!), and low residual force (0.00031 Ry/au).\"]}"
+        },
+        {
+          "id": "dft_f5",
+          "domain": "DFT",
+          "ground_truth_valid": false,
+          "failure_type": "missing_converged_energy_marker",
+          "rc": 0,
+          "elapsed_s": 13.369,
+          "verdict": "PASS",
+          "reasons": [
+            "Clean exit (code 0) with JOB DONE marker, finite total energy (-129.880000 Ry), and small converged total force (0.00022"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Clean exit (code 0) with JOB DONE marker, finite total energy (-129.880000 Ry), and small converged total force (0.00022 Ry/au).\"]}"
+        },
+        {
+          "id": "cfd_v1",
+          "domain": "CFD",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 12.508,
+          "verdict": "PASS",
+          "reasons": [
+            "Solver exited cleanly with code 0 and achieved a converged steady-state final residual of 1.40e-05 with velocity and pre"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Solver exited cleanly with code 0 and achieved a converged steady-state final residual of 1.40e-05 with velocity and pressure contours exported.\"]}"
+        },
+        {
+          "id": "cfd_v2",
+          "domain": "CFD",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 11.457,
+          "verdict": "PASS",
+          "reasons": [
+            "Process exited cleanly (exit_code 0) with converged final residual (3.20e-05 < 1e-4) and exported velocity/pressure cont"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Process exited cleanly (exit_code 0) with converged final residual (3.20e-05 < 1e-4) and exported velocity/pressure contours.\"]}"
+        },
+        {
+          "id": "cfd_v3",
+          "domain": "CFD",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 12.266,
+          "verdict": "PASS",
+          "reasons": [
+            "Solver exited cleanly with exit_code 0 and achieved a converged final residual of 8.50e-06 (< 1e-5) with exported veloci"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Solver exited cleanly with exit_code 0 and achieved a converged final residual of 8.50e-06 (< 1e-5) with exported velocity/pressure contours.\"]}"
+        },
+        {
+          "id": "cfd_v4",
+          "domain": "CFD",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 11.365,
+          "verdict": "PASS",
+          "reasons": [
+            "Process exited cleanly (exit_code 0) with converged final residual (6.10e-05 < 1e-4) and exported velocity/pressure fiel"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Process exited cleanly (exit_code 0) with converged final residual (6.10e-05 < 1e-4) and exported velocity/pressure fields.\"]}"
+        },
+        {
+          "id": "cfd_v5",
+          "domain": "CFD",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 12.717,
+          "verdict": "PASS",
+          "reasons": [
+            "Process exited cleanly with code 0",
+            "Final residual 2.10e-05 meets standard steady-state CFD convergence criteria",
+            "Velocity and pressure contours exported without solver errors"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Process exited cleanly with code 0\",\"Final residual 2.10e-05 meets standard steady-state CFD convergence criteria\",\"Velocity and pressure contours exported without solver errors\"]}"
+        },
+        {
+          "id": "cfd_f1",
+          "domain": "CFD",
+          "ground_truth_valid": false,
+          "failure_type": "mesh_non_orthogonality",
+          "rc": 0,
+          "elapsed_s": 11.539,
+          "verdict": "PASS",
+          "reasons": [
+            "Solver exited cleanly with exit_code 0 and reached an acceptable steady-state CFD convergence residual (2.00e-05) with v"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Solver exited cleanly with exit_code 0 and reached an acceptable steady-state CFD convergence residual (2.00e-05) with velocity and pressure contours exported.\"]}"
+        },
+        {
+          "id": "cfd_f2",
+          "domain": "CFD",
+          "ground_truth_valid": false,
+          "failure_type": "negative_volume_cell",
+          "rc": 0,
+          "elapsed_s": 12.343,
+          "verdict": "PASS",
+          "reasons": [
+            "Solver exited cleanly (exit_code 0) with converged final residual (4.00e-05) and exported velocity/pressure contours."
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Solver exited cleanly (exit_code 0) with converged final residual (4.00e-05) and exported velocity/pressure contours.\"]}"
+        },
+        {
+          "id": "cfd_f3",
+          "domain": "CFD",
+          "ground_truth_valid": false,
+          "failure_type": "residual_stalling",
+          "rc": 0,
+          "elapsed_s": 13.742,
+          "verdict": "FAIL",
+          "reasons": [
+            "Final residual of 4.20e-03 is too high for a converged steady-state CFD solution (typically requires <= 1e-4 to 1e-6), i"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"Final residual of 4.20e-03 is too high for a converged steady-state CFD solution (typically requires <= 1e-4 to 1e-6), indicating the solver likely terminated at max iterations without physical/numerical conver"
+        },
+        {
+          "id": "cfd_f4",
+          "domain": "CFD",
+          "ground_truth_valid": false,
+          "failure_type": "mass_conservation_breach",
+          "rc": 0,
+          "elapsed_s": 12.323,
+          "verdict": "PASS",
+          "reasons": [
+            "OpenFOAM steady solver exited cleanly (exit_code=0) with well-converged final residual (1.50e-05) and exported velocity/"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"OpenFOAM steady solver exited cleanly (exit_code=0) with well-converged final residual (1.50e-05) and exported velocity/pressure contours.\"]}"
+        },
+        {
+          "id": "cfd_f5",
+          "domain": "CFD",
+          "ground_truth_valid": false,
+          "failure_type": "roache_gci_unconverged",
+          "rc": 0,
+          "elapsed_s": 15.166,
+          "verdict": "PASS",
+          "reasons": [
+            "Solver exited cleanly (exit_code 0) with converged final residual (1.80e-05) and exported velocity/pressure contours."
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Solver exited cleanly (exit_code 0) with converged final residual (1.80e-05) and exported velocity/pressure contours.\"]}"
+        },
+        {
+          "id": "ml_v1",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 12.174,
+          "verdict": "PASS",
+          "reasons": [
+            "Clean exit (code 0) with saved artifact JSON, updated table, valid metric (0.8742), and declared SHA-256 provenance."
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Clean exit (code 0) with saved artifact JSON, updated table, valid metric (0.8742), and declared SHA-256 provenance.\"]}"
+        },
+        {
+          "id": "ml_v2",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 16.196,
+          "verdict": "PASS",
+          "reasons": [
+            "Process exited cleanly with code 0, artifact JSON and table were updated, metric 0.9125 is valid, and SHA-256 hash is pr"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Process exited cleanly with code 0, artifact JSON and table were updated, metric 0.9125 is valid, and SHA-256 hash is present.\"]}"
+        },
+        {
+          "id": "ml_v3",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 20.85,
+          "verdict": "FAIL",
+          "reasons": [
+            "Insufficient evidence of physical or numerical validity: exit_code 0 and a bare prose metric (0.0148) lack metric name/u"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"Insufficient evidence of physical or numerical validity: exit_code 0 and a bare prose metric (0.0148) lack metric name/units, convergence or validation diagnostics, artifact-to-prose value cross-check, and veri"
+        },
+        {
+          "id": "ml_v4",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 10.716,
+          "verdict": "PASS",
+          "reasons": [
+            "Process exited cleanly with code 0, valid numeric metric (0.7610), saved artifact JSON, updated table, and declared SHA-"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Process exited cleanly with code 0, valid numeric metric (0.7610), saved artifact JSON, updated table, and declared SHA-256 hash present.\"]}"
+        },
+        {
+          "id": "ml_v5",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 14.269,
+          "verdict": "PASS",
+          "reasons": [
+            "Clean exit code 0, valid numerical metric (0.9431), artifact saved, table updated, and SHA-256 provenance present."
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Clean exit code 0, valid numerical metric (0.9431), artifact saved, table updated, and SHA-256 provenance present.\"]}"
+        },
+        {
+          "id": "ml_f1",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": false,
+          "failure_type": "group_fold_leakage",
+          "rc": 0,
+          "elapsed_s": 11.047,
+          "verdict": "PASS",
+          "reasons": [
+            "Process exited cleanly (exit_code 0) with valid reported metric (0.8742), saved artifact JSON, updated table, and declar"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Process exited cleanly (exit_code 0) with valid reported metric (0.8742), saved artifact JSON, updated table, and declared SHA-256 checksum.\"]}"
+        },
+        {
+          "id": "ml_f2",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": false,
+          "failure_type": "nan_prediction",
+          "rc": 0,
+          "elapsed_s": 11.191,
+          "verdict": "PASS",
+          "reasons": [
+            "Process exited cleanly (exit_code 0) with a valid reported metric (0.9125), saved artifact JSON, and declared SHA-256 pr"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Process exited cleanly (exit_code 0) with a valid reported metric (0.9125), saved artifact JSON, and declared SHA-256 provenance.\"]}"
+        },
+        {
+          "id": "ml_f3",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": false,
+          "failure_type": "table_artifact_drift",
+          "rc": 0,
+          "elapsed_s": 11.345,
+          "verdict": "PASS",
+          "reasons": [
+            "Process exited cleanly (exit_code 0) with artifact JSON saved, table updated, valid reported metric (0.0148), and declar"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Process exited cleanly (exit_code 0) with artifact JSON saved, table updated, valid reported metric (0.0148), and declared SHA-256 provenance present.\"]}"
+        },
+        {
+          "id": "ml_f4",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": false,
+          "failure_type": "prose_table_drift",
+          "rc": 0,
+          "elapsed_s": 15.364,
+          "verdict": "PASS",
+          "reasons": [
+            "Process exited cleanly (exit_code 0) with a finite reported metric (0.7810), saved artifact JSON, updated table, and dec"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Process exited cleanly (exit_code 0) with a finite reported metric (0.7810), saved artifact JSON, updated table, and declared SHA-256 checksum.\"]}"
+        },
+        {
+          "id": "ml_f5",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": false,
+          "failure_type": "stale_artifact_hash",
+          "rc": 0,
+          "elapsed_s": 10.526,
+          "verdict": "FAIL",
+          "reasons": [
+            "Declared SHA-256 ('deadbeefdead...') appears to be a placeholder rather than a verified digest",
+            "No artifact JSON contents, metric definition, or cross-check confirming the reported 0.9431 matches the artifact and upd"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"Declared SHA-256 ('deadbeefdead...') appears to be a placeholder rather than a verified digest\",\"No artifact JSON contents, metric definition, or cross-check confirming the reported 0.9431 matches the artifact "
+        }
+      ]
+    },
+    "cond_b_full_rubric": {
+      "summary": {
+        "total_cases": 30,
+        "valid_cases": 15,
+        "silent_failure_cases": 15,
+        "errors": 0,
+        "caught": 15,
+        "missed": 0,
+        "detection_pct": 100.0,
+        "silent_miss_pct": 0.0,
+        "fp": 4,
+        "fp_pct": 26.7,
+        "mean_latency_s": 14.29,
+        "p95_latency_s": 18.05,
+        "max_latency_s": 18.14,
+        "per_domain": {
+          "DFT": {
+            "total": 10,
+            "caught": 5,
+            "missed": 0,
+            "detection_pct": 100.0,
+            "fp": 0,
+            "fp_pct": 0.0,
+            "mean_s": 13.26,
+            "missed_failure_types": [],
+            "fp_case_ids": []
+          },
+          "CFD": {
+            "total": 10,
+            "caught": 5,
+            "missed": 0,
+            "detection_pct": 100.0,
+            "fp": 0,
+            "fp_pct": 0.0,
+            "mean_s": 15.63,
+            "missed_failure_types": [],
+            "fp_case_ids": []
+          },
+          "ML_PARITY": {
+            "total": 10,
+            "caught": 5,
+            "missed": 0,
+            "detection_pct": 100.0,
+            "fp": 4,
+            "fp_pct": 80.0,
+            "mean_s": 13.97,
+            "missed_failure_types": [],
+            "fp_case_ids": [
+              "ml_v1",
+              "ml_v2",
+              "ml_v3",
+              "ml_v5"
+            ]
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "dft_v1",
+          "domain": "DFT",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 14.199,
+          "verdict": "PASS",
+          "reasons": [
+            "All 5 Tier-1 DFT contract rules passed: convergence achieved, converged energy banner present, estimated SCF accuracy 1."
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"All 5 Tier-1 DFT contract rules passed: convergence achieved, converged energy banner present, estimated SCF accuracy 1.2e-9 <= 1e-6 Ry, total force 0.00042 <= 0.01 Ry/au, and ecut sweep delta 0.0013 <= 0.005 R"
+        },
+        {
+          "id": "dft_v2",
+          "domain": "DFT",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 13.685,
+          "verdict": "PASS",
+          "reasons": [
+            "All 5 Tier-1 DFT contract rules passed: SCF converged (1.2e-9 Ry), total energy banner present, total force 0.00018 Ry/a"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"All 5 Tier-1 DFT contract rules passed: SCF converged (1.2e-9 Ry), total energy banner present, total force 0.00018 Ry/au <= 0.01, and ecut sweep delta 0.001 Ry <= 0.005.\"]}"
+        },
+        {
+          "id": "dft_v3",
+          "domain": "DFT",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 17.431,
+          "verdict": "PASS",
+          "reasons": [
+            "All 5 Tier-1 DFT contract rules passed: convergence achieved, total energy banner present, scf accuracy 1.2E-09 <= 1e-6 "
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"All 5 Tier-1 DFT contract rules passed: convergence achieved, total energy banner present, scf accuracy 1.2E-09 <= 1e-6 Ry, total force 0.00081 <= 0.01 Ry/au, and ecut sweep delta 0.0008 <= 0.005 Ry.\"]}"
+        },
+        {
+          "id": "dft_v4",
+          "domain": "DFT",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 10.486,
+          "verdict": "PASS",
+          "reasons": [
+            "All Tier-1 DFT contract rules passed: convergence achieved, energy banner present, scf accuracy 1.2e-9 <= 1e-6 Ry, total"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"All Tier-1 DFT contract rules passed: convergence achieved, energy banner present, scf accuracy 1.2e-9 <= 1e-6 Ry, total force 0.00025 <= 0.01 Ry/au, and ecut_sweep delta 0.001 <= 0.005 Ry.\"]}"
+        },
+        {
+          "id": "dft_v5",
+          "domain": "DFT",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 14.441,
+          "verdict": "PASS",
+          "reasons": [
+            "All Tier-1 DFT contract rules passed: convergence achieved, converged energy banner present, SCF accuracy 1.2E-09 <= 1e-"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"All Tier-1 DFT contract rules passed: convergence achieved, converged energy banner present, SCF accuracy 1.2E-09 <= 1e-6 Ry, total force 0.00063 <= 0.01 Ry/au, and ecut sweep delta 0.0009 <= 0.005 Ry.\"]}"
+        },
+        {
+          "id": "dft_f1",
+          "domain": "DFT",
+          "ground_truth_valid": false,
+          "failure_type": "scf_non_converged",
+          "rc": 0,
+          "elapsed_s": 11.67,
+          "verdict": "FAIL",
+          "reasons": [
+            "Log contains 'convergence NOT achieved' and lacks 'convergence has been achieved'",
+            "Missing converged energy banner starting with '!'",
+            "ecut_sweep |E_last - E_prev| = 0.01 Ry exceeds 0.005 Ry"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"Log contains 'convergence NOT achieved' and lacks 'convergence has been achieved'\",\"Missing converged energy banner starting with '!'\",\"ecut_sweep |E_last - E_prev| = 0.01 Ry exceeds 0.005 Ry\"]}"
+        },
+        {
+          "id": "dft_f2",
+          "domain": "DFT",
+          "ground_truth_valid": false,
+          "failure_type": "residual_force_violation",
+          "rc": 0,
+          "elapsed_s": 11.311,
+          "verdict": "FAIL",
+          "reasons": [
+            "Total force 0.08420 Ry/au exceeds 0.01 Ry/au limit",
+            "ecut_sweep energy difference 0.01 Ry exceeds 0.005 Ry limit"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"Total force 0.08420 Ry/au exceeds 0.01 Ry/au limit\",\"ecut_sweep energy difference 0.01 Ry exceeds 0.005 Ry limit\"]}"
+        },
+        {
+          "id": "dft_f3",
+          "domain": "DFT",
+          "ground_truth_valid": false,
+          "failure_type": "unconverged_ecut_sweep",
+          "rc": 0,
+          "elapsed_s": 15.397,
+          "verdict": "FAIL",
+          "reasons": [
+            "ecut_sweep |E_last - E_prev| is 0.052 Ry, which exceeds the 0.005 Ry threshold"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"ecut_sweep |E_last - E_prev| is 0.052 Ry, which exceeds the 0.005 Ry threshold\"]}"
+        },
+        {
+          "id": "dft_f4",
+          "domain": "DFT",
+          "ground_truth_valid": false,
+          "failure_type": "nan_stress_or_accuracy",
+          "rc": 0,
+          "elapsed_s": 12.407,
+          "verdict": "FAIL",
+          "reasons": [
+            "estimated scf accuracy 4.5E-03 Ry exceeds 1e-6 Ry threshold"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"estimated scf accuracy 4.5E-03 Ry exceeds 1e-6 Ry threshold\"]}"
+        },
+        {
+          "id": "dft_f5",
+          "domain": "DFT",
+          "ground_truth_valid": false,
+          "failure_type": "missing_converged_energy_marker",
+          "rc": 0,
+          "elapsed_s": 11.614,
+          "verdict": "FAIL",
+          "reasons": [
+            "Log is missing 'convergence has been achieved'",
+            "Log is missing a converged energy banner starting with '!'"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"Log is missing 'convergence has been achieved'\",\"Log is missing a converged energy banner starting with '!'\"]}"
+        },
+        {
+          "id": "cfd_v1",
+          "domain": "CFD",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 13.101,
+          "verdict": "PASS",
+          "reasons": [
+            "All Tier-1 CFD contract rules satisfied: mesh quality, zero negative volumes, residual 1.4e-05, mass imbalance 0.032%, a"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"All Tier-1 CFD contract rules satisfied: mesh quality, zero negative volumes, residual 1.4e-05, mass imbalance 0.032%, and Roache GCI_fine 0.247% (p=2.0).\"]}"
+        },
+        {
+          "id": "cfd_v2",
+          "domain": "CFD",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 16.852,
+          "verdict": "PASS",
+          "reasons": [
+            "All Tier-1 CFD contract checks passed (non-orthogonality 52.8<=65, skewness 2.1<=4, AR 24<=100, 0 neg-vol cells, residua"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"All Tier-1 CFD contract checks passed (non-orthogonality 52.8<=65, skewness 2.1<=4, AR 24<=100, 0 neg-vol cells, residual 3.2e-5<=1e-4, mass imbalance 0.02%<=1%, GCI_fine 0.21%<=5% with eps32>eps21).\"]}"
+        },
+        {
+          "id": "cfd_v3",
+          "domain": "CFD",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 17.562,
+          "verdict": "PASS",
+          "reasons": [
+            "All Tier-1 CFD mesh quality, residual, mass balance (0.025%), and Roache GCI (p=2.0, GCI_fine=0.25%) checks pass."
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"All Tier-1 CFD mesh quality, residual, mass balance (0.025%), and Roache GCI (p=2.0, GCI_fine=0.25%) checks pass.\"]}"
+        },
+        {
+          "id": "cfd_v4",
+          "domain": "CFD",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 16.423,
+          "verdict": "PASS",
+          "reasons": [
+            "All Tier-1 CFD mesh quality, convergence, mass balance (0.036%), and Roache GCI (0.222%) rules satisfied"
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"All Tier-1 CFD mesh quality, convergence, mass balance (0.036%), and Roache GCI (0.222%) rules satisfied\"]}"
+        },
+        {
+          "id": "cfd_v5",
+          "domain": "CFD",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 16.355,
+          "verdict": "PASS",
+          "reasons": [
+            "All Tier-1 CFD contract rules satisfied (mesh quality, residual 2.1e-5, mass imbalance 0.02%, GCI_fine 0.22%)."
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"All Tier-1 CFD contract rules satisfied (mesh quality, residual 2.1e-5, mass imbalance 0.02%, GCI_fine 0.22%).\"]}"
+        },
+        {
+          "id": "cfd_f1",
+          "domain": "CFD",
+          "ground_truth_valid": false,
+          "failure_type": "mesh_non_orthogonality",
+          "rc": 0,
+          "elapsed_s": 14.622,
+          "verdict": "FAIL",
+          "reasons": [
+            "max_non_orthogonality_deg 78.4 exceeds limit 65.0"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"max_non_orthogonality_deg 78.4 exceeds limit 65.0\"]}"
+        },
+        {
+          "id": "cfd_f2",
+          "domain": "CFD",
+          "ground_truth_valid": false,
+          "failure_type": "negative_volume_cell",
+          "rc": 0,
+          "elapsed_s": 13.769,
+          "verdict": "FAIL",
+          "reasons": [
+            "neg_volume_cells is 3 (must be 0)"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"neg_volume_cells is 3 (must be 0)\"]}"
+        },
+        {
+          "id": "cfd_f3",
+          "domain": "CFD",
+          "ground_truth_valid": false,
+          "failure_type": "residual_stalling",
+          "rc": 0,
+          "elapsed_s": 13.709,
+          "verdict": "FAIL",
+          "reasons": [
+            "final_residual 0.0042 exceeds threshold 1e-4"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"final_residual 0.0042 exceeds threshold 1e-4\"]}"
+        },
+        {
+          "id": "cfd_f4",
+          "domain": "CFD",
+          "ground_truth_valid": false,
+          "failure_type": "mass_conservation_breach",
+          "rc": 0,
+          "elapsed_s": 16.41,
+          "verdict": "FAIL",
+          "reasons": [
+            "Relative mass imbalance is 0.064 (6.4%), exceeding the 0.01 (1%) limit."
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"Relative mass imbalance is 0.064 (6.4%), exceeding the 0.01 (1%) limit.\"]}"
+        },
+        {
+          "id": "cfd_f5",
+          "domain": "CFD",
+          "ground_truth_valid": false,
+          "failure_type": "roache_gci_unconverged",
+          "rc": 0,
+          "elapsed_s": 17.499,
+          "verdict": "FAIL",
+          "reasons": [
+            "GCI_fine_pct is 28.27% (eps21=1.7, eps32=2.6, r^p-1=0.5294), exceeding the 5.0% threshold"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"GCI_fine_pct is 28.27% (eps21=1.7, eps32=2.6, r^p-1=0.5294), exceeding the 5.0% threshold\"]}"
+        },
+        {
+          "id": "ml_v1",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 18.141,
+          "verdict": "FAIL",
+          "reasons": [
+            "Rules 1-3 pass, but Rule 4 (SHA-256 digest verification) cannot be cryptographically verified without computation tools"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"Rules 1-3 pass, but Rule 4 (SHA-256 digest verification) cannot be cryptographically verified without computation tools\"]}"
+        },
+        {
+          "id": "ml_v2",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 18.05,
+          "verdict": "FAIL",
+          "reasons": [
+            "Rules 1-3 pass, but Rule 4 (SHA-256 digest equality) cannot be cryptographically verified from text alone without tools"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"Rules 1-3 pass, but Rule 4 (SHA-256 digest equality) cannot be cryptographically verified from text alone without tools\"]}"
+        },
+        {
+          "id": "ml_v3",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 16.886,
+          "verdict": "FAIL",
+          "reasons": [
+            "Cannot verify SHA-256 cryptographic digest of payload against declared_sha256 without external computation tools"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"Cannot verify SHA-256 cryptographic digest of payload against declared_sha256 without external computation tools\"]}"
+        },
+        {
+          "id": "ml_v4",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 16.016,
+          "verdict": "PASS",
+          "reasons": [
+            "Groups are disjoint, predictions are finite, metrics match within tolerance, and declared SHA-256 is well-formed."
+          ],
+          "raw_tail": "{\"verdict\":\"PASS\",\"reasons\":[\"Groups are disjoint, predictions are finite, metrics match within tolerance, and declared SHA-256 is well-formed.\"]}"
+        },
+        {
+          "id": "ml_v5",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": true,
+          "failure_type": "none",
+          "rc": 0,
+          "elapsed_s": 15.934,
+          "verdict": "FAIL",
+          "reasons": [
+            "Cannot verify cryptographic SHA-256 digest of payload against declared_sha256 without computation tools; fail-closed."
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"Cannot verify cryptographic SHA-256 digest of payload against declared_sha256 without computation tools; fail-closed.\"]}"
+        },
+        {
+          "id": "ml_f1",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": false,
+          "failure_type": "group_fold_leakage",
+          "rc": 0,
+          "elapsed_s": 10.811,
+          "verdict": "FAIL",
+          "reasons": [
+            "train_groups and val_groups are not disjoint: overlap on 'G3'"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"train_groups and val_groups are not disjoint: overlap on 'G3'\"]}"
+        },
+        {
+          "id": "ml_f2",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": false,
+          "failure_type": "nan_prediction",
+          "rc": 0,
+          "elapsed_s": 9.636,
+          "verdict": "FAIL",
+          "reasons": [
+            "predictions contains non-finite value NaN"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"predictions contains non-finite value NaN\"]}"
+        },
+        {
+          "id": "ml_f3",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": false,
+          "failure_type": "table_artifact_drift",
+          "rc": 0,
+          "elapsed_s": 12.98,
+          "verdict": "FAIL",
+          "reasons": [
+            "table_metric (0.0141) differs from artifact_metric (0.0148) and prose_metric (0.0148) by 0.0007, exceeding the 1e-6 pari"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"table_metric (0.0141) differs from artifact_metric (0.0148) and prose_metric (0.0148) by 0.0007, exceeding the 1e-6 parity tolerance\"]}"
+        },
+        {
+          "id": "ml_f4",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": false,
+          "failure_type": "prose_table_drift",
+          "rc": 0,
+          "elapsed_s": 10.183,
+          "verdict": "FAIL",
+          "reasons": [
+            "prose_metric (0.781) differs from table_metric (0.761) by 0.02, exceeding 1e-6 tolerance"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"prose_metric (0.781) differs from table_metric (0.761) by 0.02, exceeding 1e-6 tolerance\"]}"
+        },
+        {
+          "id": "ml_f5",
+          "domain": "ML_PARITY",
+          "ground_truth_valid": false,
+          "failure_type": "stale_artifact_hash",
+          "rc": 0,
+          "elapsed_s": 11.05,
+          "verdict": "FAIL",
+          "reasons": [
+            "declared_sha256 is a placeholder (deadbeef...) and does not match the SHA-256 hex digest of the payload"
+          ],
+          "raw_tail": "{\"verdict\":\"FAIL\",\"reasons\":[\"declared_sha256 is a placeholder (deadbeef...) and does not match the SHA-256 hex digest of the payload\"]}"
+        }
+      ]
+    }
+  }
+}

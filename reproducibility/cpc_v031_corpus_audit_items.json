@@ -1,0 +1,2412 @@
+{
+  "by_domain": {
+    "dft_pwscf": {
+      "count": 59,
+      "total_bytes": 42394116,
+      "total_mb": 40.43,
+      "passed": 51,
+      "failed": 8,
+      "silent_clean_banner_fails": 8,
+      "mean_us": 12823.05,
+      "p95_us": 23324.3,
+      "max_us": 96878.5,
+      "verify_wall_ms_1t": 757.11,
+      "verify_throughput_mb_s_1t": 53.4,
+      "provenance_counts": {
+        "local_hpc_archive": 43,
+        "local_reproducible_solver": 16
+      },
+      "violation_counts": {
+        "DFT_SCF_NOT_CONVERGED": 5,
+        "DFT_SCF_ACCURACY_EXCEEDED": 5,
+        "DFT_RESIDUAL_FORCE_EXCEEDED": 4,
+        "DFT_MISSING_CONVERGED_ENERGY": 4
+      },
+      "items": [
+        {
+          "file": "prod_qe_001_s2_pin_w4_core0_gpu_slot_0.out",
+          "bytes": 889480,
+          "us": 14737.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_002_s2_pin_w4_core0_gpu_slot_1.out",
+          "bytes": 889480,
+          "us": 13973.1,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_003_s2_pin_w4_core0_gpu_slot_2.out",
+          "bytes": 889480,
+          "us": 14083.2,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_004_s2_pin_w4_core0_gpu_slot_3.out",
+          "bytes": 889480,
+          "us": 19348.1,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_005_s2_pin_w4_core0_night_ccd2_gpu_slot_0.out",
+          "bytes": 889577,
+          "us": 14957.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_006_s2_pin_w4_core0_night_ccd2_gpu_slot_1.out",
+          "bytes": 889491,
+          "us": 19163.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_007_s2_pin_w4_core0_night_ccd2_gpu_slot_2.out",
+          "bytes": 889491,
+          "us": 14424.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_008_s2_pin_w4_core0_night_ccd2_gpu_slot_3.out",
+          "bytes": 889491,
+          "us": 17292.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_009_s2_pin_w4_disjoint_gpu_slot_0.out",
+          "bytes": 889483,
+          "us": 24778.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_010_s2_pin_w4_disjoint_gpu_slot_1.out",
+          "bytes": 889483,
+          "us": 23324.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_011_s2_pin_w4_disjoint_gpu_slot_2.out",
+          "bytes": 889483,
+          "us": 15715.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_012_s2_pin_w4_disjoint_gpu_slot_3.out",
+          "bytes": 889483,
+          "us": 20125.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_013_s2_pin_w4_disjoint_night_ccd2_gpu_slot_0.out",
+          "bytes": 889494,
+          "us": 14205.6,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_014_s2_pin_w4_disjoint_night_ccd2_gpu_slot_1.out",
+          "bytes": 889494,
+          "us": 14850.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_015_s2_pin_w4_disjoint_night_ccd2_gpu_slot_2.out",
+          "bytes": 889494,
+          "us": 13860.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_016_s2_pin_w4_disjoint_night_ccd2_gpu_slot_3.out",
+          "bytes": 889494,
+          "us": 14103.2,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_017_s2_suitec_mos2_mace_d3_gpu_slot_0.out",
+          "bytes": 497208,
+          "us": 5419.1,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_018_s2_suitec_nio_mace_d3_gpu_slot_0.out",
+          "bytes": 1287913,
+          "us": 18894.1,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_019_s2_suitec_nio_pure_gpu_slot_0.out",
+          "bytes": 5808863,
+          "us": 96878.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_020_s2_suitec_ws2_mace_d3_gpu_slot_0.out",
+          "bytes": 171135,
+          "us": 1891.2,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_021_s2_suitec_ws2_pure_gpu_slot_0.out",
+          "bytes": 345788,
+          "us": 4072.9,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "DFT_SCF_NOT_CONVERGED",
+            "DFT_SCF_ACCURACY_EXCEEDED",
+            "DFT_RESIDUAL_FORCE_EXCEEDED"
+          ],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_022_s2_suitec_ws2_pure_smear005_gpu_slot_0.out",
+          "bytes": 1081084,
+          "us": 11476.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_023_s2_w0_18c_r1_cpu_lane.out",
+          "bytes": 906432,
+          "us": 14506.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_024_s2_w0_18c_r2_cpu_lane.out",
+          "bytes": 928696,
+          "us": 14829.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_025_s2_w1_0c_r2_gpu_slot_0.out",
+          "bytes": 889476,
+          "us": 14282.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_026_s2_w1_0c_r3_gpu_slot_0.out",
+          "bytes": 889476,
+          "us": 14098.1,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_027_s2_w2_16c_r1_cpu_lane.out",
+          "bytes": 906271,
+          "us": 15206.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_028_s2_w2_16c_r1_gpu_slot_0.out",
+          "bytes": 889477,
+          "us": 21845.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_029_s2_w2_16c_r1_gpu_slot_1.out",
+          "bytes": 889477,
+          "us": 19974.2,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_030_s2_w2_16c_r2_cpu_lane.out",
+          "bytes": 906228,
+          "us": 18666.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_031_s2_w2_16c_r2_gpu_slot_0.out",
+          "bytes": 889477,
+          "us": 22953.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_032_s2_w2_16c_r2_gpu_slot_1.out",
+          "bytes": 889477,
+          "us": 14221.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_033_s2_w2_16c_r3_cpu_lane.out",
+          "bytes": 906228,
+          "us": 14524.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_034_s2_w2_16c_r3_gpu_slot_0.out",
+          "bytes": 889477,
+          "us": 14055.6,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_035_s2_w2_16c_r3_gpu_slot_1.out",
+          "bytes": 889477,
+          "us": 14169.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_036_s2_w3_12c_r2_cpu_lane.out",
+          "bytes": 883516,
+          "us": 14328.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_037_s2_w3_12c_r2_gpu_slot_0.out",
+          "bytes": 889477,
+          "us": 14326.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_038_s2_w3_12c_r2_gpu_slot_1.out",
+          "bytes": 889477,
+          "us": 14056.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_039_s2_w3_12c_r2_gpu_slot_2.out",
+          "bytes": 889477,
+          "us": 19168.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_040_s2_w3_12c_r3_cpu_lane.out",
+          "bytes": 883487,
+          "us": 20782.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_041_s2_w3_12c_r3_gpu_slot_0.out",
+          "bytes": 889477,
+          "us": 14150.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_042_s2_w3_12c_r3_gpu_slot_1.out",
+          "bytes": 889477,
+          "us": 14503.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "prod_qe_043_s2_w3_12c_r3_gpu_slot_2.out",
+          "bytes": 889477,
+          "us": 20296.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_hpc_archive"
+        },
+        {
+          "file": "real_qe_si_relax_ok_1.out",
+          "bytes": 21815,
+          "us": 352.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_relax_ok_2.out",
+          "bytes": 21500,
+          "us": 387.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_relax_ok_3.out",
+          "bytes": 21862,
+          "us": 416.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_relax_ok_4.out",
+          "bytes": 21461,
+          "us": 500.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_scf_ok_1.out",
+          "bytes": 9839,
+          "us": 213.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_scf_ok_2.out",
+          "bytes": 9524,
+          "us": 215.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_scf_ok_3.out",
+          "bytes": 9524,
+          "us": 206.1,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_scf_ok_4.out",
+          "bytes": 9524,
+          "us": 211.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_silent_force_fail_1.out",
+          "bytes": 11257,
+          "us": 244.6,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "DFT_RESIDUAL_FORCE_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_silent_force_fail_2.out",
+          "bytes": 11257,
+          "us": 249.5,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "DFT_RESIDUAL_FORCE_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_silent_force_fail_3.out",
+          "bytes": 10184,
+          "us": 217.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_silent_force_fail_4.out",
+          "bytes": 11257,
+          "us": 255.2,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "DFT_RESIDUAL_FORCE_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_silent_scf_fail_1.out",
+          "bytes": 6583,
+          "us": 138.1,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "DFT_SCF_NOT_CONVERGED",
+            "DFT_MISSING_CONVERGED_ENERGY",
+            "DFT_SCF_ACCURACY_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_silent_scf_fail_2.out",
+          "bytes": 6898,
+          "us": 150.3,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "DFT_SCF_NOT_CONVERGED",
+            "DFT_MISSING_CONVERGED_ENERGY",
+            "DFT_SCF_ACCURACY_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_silent_scf_fail_3.out",
+          "bytes": 7213,
+          "us": 124.8,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "DFT_SCF_NOT_CONVERGED",
+            "DFT_MISSING_CONVERGED_ENERGY",
+            "DFT_SCF_ACCURACY_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_qe_si_silent_scf_fail_4.out",
+          "bytes": 7015,
+          "us": 154.2,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "DFT_SCF_NOT_CONVERGED",
+            "DFT_MISSING_CONVERGED_ENERGY",
+            "DFT_SCF_ACCURACY_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        }
+      ]
+    },
+    "dft_vasp": {
+      "count": 24,
+      "total_bytes": 18631560,
+      "total_mb": 17.768,
+      "passed": 7,
+      "failed": 17,
+      "silent_clean_banner_fails": 9,
+      "mean_us": 12726.8,
+      "p95_us": 39864.8,
+      "max_us": 124164.9,
+      "verify_wall_ms_1t": 305.892,
+      "verify_throughput_mb_s_1t": 58.09,
+      "provenance_counts": {
+        "public_external": 24
+      },
+      "violation_counts": {
+        "VASP_RESIDUAL_FORCE_EXCEEDED": 12,
+        "VASP_NON_FINITE_OUTPUT": 6,
+        "VASP_SCF_NOT_CONVERGED": 7,
+        "VASP_INCOMPLETE_RUN": 8,
+        "VASP_MISSING_TOTAL_ENERGY": 5
+      },
+      "items": [
+        {
+          "file": "OUTCAR.Al",
+          "bytes": 227092,
+          "us": 3605.6,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "OUTCAR.BaTiO3.polar",
+          "bytes": 226741,
+          "us": 3651.4,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "VASP_RESIDUAL_FORCE_EXCEEDED"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "OUTCAR.dielectric",
+          "bytes": 257472,
+          "us": 3139.5,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "VASP_NON_FINITE_OUTPUT",
+            "VASP_RESIDUAL_FORCE_EXCEEDED"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "OUTCAR.electrostaticerror",
+          "bytes": 3834994,
+          "us": 39864.8,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "VASP_SCF_NOT_CONVERGED",
+            "VASP_RESIDUAL_FORCE_EXCEEDED",
+            "VASP_INCOMPLETE_RUN"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "OUTCAR.stopped",
+          "bytes": 7038078,
+          "us": 124164.9,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "VASP_NON_FINITE_OUTPUT",
+            "VASP_RESIDUAL_FORCE_EXCEEDED"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "OUTCAR.vasp.6.2.0",
+          "bytes": 923841,
+          "us": 15699.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_01_OUTCAR",
+          "bytes": 30,
+          "us": 6.4,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "VASP_SCF_NOT_CONVERGED",
+            "VASP_MISSING_TOTAL_ENERGY",
+            "VASP_INCOMPLETE_RUN"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_02_OUTCAR",
+          "bytes": 30,
+          "us": 2.6,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "VASP_SCF_NOT_CONVERGED",
+            "VASP_MISSING_TOTAL_ENERGY",
+            "VASP_INCOMPLETE_RUN"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_03_OUTCAR",
+          "bytes": 30,
+          "us": 2.1,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "VASP_SCF_NOT_CONVERGED",
+            "VASP_MISSING_TOTAL_ENERGY",
+            "VASP_INCOMPLETE_RUN"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_drift_OUTCAR",
+          "bytes": 488063,
+          "us": 7124.3,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "VASP_RESIDUAL_FORCE_EXCEEDED"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_files_OUTCAR_auto_nbands",
+          "bytes": 97054,
+          "us": 1190.6,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "VASP_NON_FINITE_OUTPUT",
+            "VASP_RESIDUAL_FORCE_EXCEEDED"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_files_OUTCAR_auto_nbands_parallel",
+          "bytes": 73728,
+          "us": 1252.7,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "VASP_SCF_NOT_CONVERGED",
+            "VASP_MISSING_TOTAL_ENERGY",
+            "VASP_INCOMPLETE_RUN"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_io_OUTCAR",
+          "bytes": 165478,
+          "us": 3375.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_large_cell_real_optlay_OUTCAR",
+          "bytes": 49129,
+          "us": 593.8,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "VASP_NON_FINITE_OUTPUT",
+            "VASP_SCF_NOT_CONVERGED",
+            "VASP_MISSING_TOTAL_ENERGY",
+            "VASP_INCOMPLETE_RUN"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_large_sigma_OUTCAR_fail_sigma_check",
+          "bytes": 163423,
+          "us": 2653.6,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_large_sigma_OUTCAR_pass_sigma_check",
+          "bytes": 165478,
+          "us": 2705.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_lrf_comm_OUTCAR",
+          "bytes": 1137478,
+          "us": 19178.5,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "VASP_NON_FINITE_OUTPUT",
+            "VASP_RESIDUAL_FORCE_EXCEEDED",
+            "VASP_INCOMPLETE_RUN"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_npt_bad_vasp_OUTCAR",
+          "bytes": 503290,
+          "us": 11141.3,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "VASP_RESIDUAL_FORCE_EXCEEDED"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_npt_common_OUTCAR",
+          "bytes": 520589,
+          "us": 9421.7,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "VASP_RESIDUAL_FORCE_EXCEEDED"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_npt_nvt_OUTCAR",
+          "bytes": 488063,
+          "us": 7056.9,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "VASP_RESIDUAL_FORCE_EXCEEDED"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_postprocess_OUTCAR",
+          "bytes": 991289,
+          "us": 17970.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_potim_OUTCAR",
+          "bytes": 961326,
+          "us": 23279.4,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "VASP_NON_FINITE_OUTPUT",
+            "VASP_SCF_NOT_CONVERGED",
+            "VASP_RESIDUAL_FORCE_EXCEEDED",
+            "VASP_INCOMPLETE_RUN"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_vasp_lobster_output_OUTCAR",
+          "bytes": 85449,
+          "us": 2273.2,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "VASP_RESIDUAL_FORCE_EXCEEDED"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "custodian_vasp_lobster_output_v51_OUTCAR",
+          "bytes": 233415,
+          "us": 6088.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        }
+      ]
+    },
+    "qchem_orca": {
+      "count": 55,
+      "total_bytes": 27002636,
+      "total_mb": 25.752,
+      "passed": 44,
+      "failed": 11,
+      "silent_clean_banner_fails": 11,
+      "mean_us": 7836.72,
+      "p95_us": 30289.2,
+      "max_us": 105451.7,
+      "verify_wall_ms_1t": 431.389,
+      "verify_throughput_mb_s_1t": 59.69,
+      "provenance_counts": {
+        "public_external": 55
+      },
+      "violation_counts": {
+        "ORCA_IMAGINARY_FREQUENCY": 10,
+        "ORCA_INCOMPLETE_RUN": 1,
+        "ORCA_OPT_NOT_CONVERGED": 1
+      },
+      "items": [
+        {
+          "file": "Trp_polar.out",
+          "bytes": 53202,
+          "us": 856.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_Trp_polar.out",
+          "bytes": 53202,
+          "us": 764.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_dvb_coupling_nmr.out",
+          "bytes": 451008,
+          "us": 6252.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_dvb_dispersion_bp86_d3zero.out",
+          "bytes": 208136,
+          "us": 2618.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_dvb_gopt.out",
+          "bytes": 514496,
+          "us": 6248.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_dvb_ir.out",
+          "bytes": 122846,
+          "us": 1747.1,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_dvb_nmr.out",
+          "bytes": 87568,
+          "us": 1306.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_dvb_raman.out",
+          "bytes": 132927,
+          "us": 1752.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_dvb_rocis.out",
+          "bytes": 170688,
+          "us": 2201.6,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_dvb_scan_relaxed.out",
+          "bytes": 7175089,
+          "us": 98489.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_dvb_scan_unrelaxed.out",
+          "bytes": 368432,
+          "us": 4816.2,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_dvb_sp.out",
+          "bytes": 228494,
+          "us": 2801.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_dvb_sp_un.out",
+          "bytes": 322618,
+          "us": 4071.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_dvb_td.out",
+          "bytes": 248644,
+          "us": 3194.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_water_ccsd.out",
+          "bytes": 41762,
+          "us": 643.6,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_water_ccsd_t.out",
+          "bytes": 42683,
+          "us": 708.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_water_mp2.out",
+          "bytes": 33114,
+          "us": 504.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA5.0_water_mp3.out",
+          "bytes": 36384,
+          "us": 534.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_Trp_polar.out",
+          "bytes": 64800,
+          "us": 1083.6,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_dvb_dispersion_bp86_d3zero.out",
+          "bytes": 189483,
+          "us": 3585.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_dvb_gopt.out",
+          "bytes": 460089,
+          "us": 8454.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_dvb_ir.out",
+          "bytes": 131391,
+          "us": 2757.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_dvb_nmr.out",
+          "bytes": 93594,
+          "us": 1984.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_dvb_raman.out",
+          "bytes": 142698,
+          "us": 2708.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_dvb_rocis.out",
+          "bytes": 126116,
+          "us": 2747.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_dvb_scan_relaxed.out",
+          "bytes": 6318367,
+          "us": 105451.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_dvb_scan_unrelaxed.out",
+          "bytes": 388880,
+          "us": 5350.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_dvb_sp_dft.out",
+          "bytes": 198096,
+          "us": 2693.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_dvb_sp_hf.out",
+          "bytes": 192465,
+          "us": 2482.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_dvb_sp_un_dft.out",
+          "bytes": 287512,
+          "us": 3559.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_dvb_sp_un_hf.out",
+          "bytes": 281795,
+          "us": 5194.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_dvb_td.out",
+          "bytes": 215448,
+          "us": 2906.6,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_water_ccsd.out",
+          "bytes": 55361,
+          "us": 835.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_water_ccsd_t.out",
+          "bytes": 56325,
+          "us": 827.2,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_water_mp2.out",
+          "bytes": 43705,
+          "us": 633.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.0_water_mp3.out",
+          "bytes": 49302,
+          "us": 702.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "cclib_basicORCA6.1_dvb_coupling_nmr.out",
+          "bytes": 459958,
+          "us": 6570.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "dvb_dispersion_bp86_d3zero.out",
+          "bytes": 208136,
+          "us": 3183.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "dvb_gopt.out",
+          "bytes": 514496,
+          "us": 9841.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "dvb_ir.out",
+          "bytes": 122846,
+          "us": 2554.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "dvb_sp.out",
+          "bytes": 228494,
+          "us": 4539.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_GoodVibes_04_benzene_radical_cation.out",
+          "bytes": 272602,
+          "us": 5893.4,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "ORCA_IMAGINARY_FREQUENCY"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_GoodVibes_13_formaldehyde_tddft_s1.out",
+          "bytes": 301554,
+          "us": 6762.2,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "ORCA_IMAGINARY_FREQUENCY"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_GoodVibes_14_water_dimer_gcp.out",
+          "bytes": 1478999,
+          "us": 30289.2,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "ORCA_IMAGINARY_FREQUENCY"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_GoodVibes_18_propane_linked_composite_dh.out",
+          "bytes": 329938,
+          "us": 6803.2,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "ORCA_IMAGINARY_FREQUENCY"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_GoodVibes_25_pd_complex_genecp_def2.out",
+          "bytes": 521430,
+          "us": 10052.0,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "ORCA_IMAGINARY_FREQUENCY"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_GoodVibes_26_pt_complex_genecp_3zone.out",
+          "bytes": 1570370,
+          "us": 27490.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_GoodVibes_29_aniline_cpcm_chloroform.out",
+          "bytes": 230445,
+          "us": 4680.9,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "ORCA_IMAGINARY_FREQUENCY"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_GoodVibes_33_methanol_pbe_gga.out",
+          "bytes": 160204,
+          "us": 2583.4,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "ORCA_IMAGINARY_FREQUENCY"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_GoodVibes_37_planar_cyclohexane_3rd_order_saddle.out",
+          "bytes": 386756,
+          "us": 6346.8,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "ORCA_IMAGINARY_FREQUENCY"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_cclib-data_co_cosmo.out",
+          "bytes": 75291,
+          "us": 1201.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_cclib-data_dvb_gopt_unconverged.out",
+          "bytes": 262859,
+          "us": 4030.3,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "ORCA_INCOMPLETE_RUN",
+            "ORCA_OPT_NOT_CONVERGED"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_cclib-data_dvb_ir.out",
+          "bytes": 106314,
+          "us": 1949.2,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "ORCA_IMAGINARY_FREQUENCY"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_cclib-data_dvb_raman.out",
+          "bytes": 143462,
+          "us": 2040.0,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "ORCA_IMAGINARY_FREQUENCY"
+          ],
+          "provenance": "public_external"
+        },
+        {
+          "file": "water_ccsd.out",
+          "bytes": 41762,
+          "us": 733.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        }
+      ]
+    },
+    "md_lammps": {
+      "count": 44,
+      "total_bytes": 15753011,
+      "total_mb": 15.023,
+      "passed": 34,
+      "failed": 10,
+      "silent_clean_banner_fails": 4,
+      "mean_us": 3963.87,
+      "p95_us": 22988.6,
+      "max_us": 43104.9,
+      "verify_wall_ms_1t": 174.623,
+      "verify_throughput_mb_s_1t": 86.03,
+      "provenance_counts": {
+        "public_external": 20,
+        "local_reproducible_solver": 24
+      },
+      "violation_counts": {
+        "LAMMPS_INCOMPLETE_OR_LOST_ATOMS": 6,
+        "LAMMPS_ENERGY_DRIFT_EXCEEDED": 3,
+        "LAMMPS_TEMPERATURE_BLOWUP": 3
+      },
+      "items": [
+        {
+          "file": "log.chain.1",
+          "bytes": 3545,
+          "us": 93.2,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "log.chute.1",
+          "bytes": 3089,
+          "us": 37.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "log.eam.1",
+          "bytes": 3250,
+          "us": 38.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "log.eam.4",
+          "bytes": 3252,
+          "us": 34.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "log.lj.1",
+          "bytes": 3200,
+          "us": 36.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "log.rhodo.1",
+          "bytes": 5322,
+          "us": 76.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_lammps_MC-LOOP_log.13Oct16.mc.g++.1",
+          "bytes": 4115170,
+          "us": 39892.2,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_lammps_PACKAGES_eff_CH4_log.12Aug24.ch4_ionized.dynamics.g++.1",
+          "bytes": 1747645,
+          "us": 22988.6,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_lammps_PACKAGES_eff_ECP_Si2H6_log.12Aug24.Si2H6.ang.g++.1",
+          "bytes": 3247935,
+          "us": 43104.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_lammps_PACKAGES_fep_CC-CO_fep01_log.fep01",
+          "bytes": 261863,
+          "us": 3928.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_lammps_PACKAGES_fep_CC-CO_fep10_log.fep10",
+          "bytes": 261863,
+          "us": 3845.2,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_lammps_PACKAGES_fep_CH4-CF4_fep01_log.fep01",
+          "bytes": 394346,
+          "us": 5170.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_lammps_PACKAGES_fep_CH4-CF4_fep10_log.fep01",
+          "bytes": 394346,
+          "us": 4942.2,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_lammps_PACKAGES_meam_sw_spline_Si_log.17Dec2022.hcp_relax.g++.1",
+          "bytes": 1026279,
+          "us": 10543.2,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_lammps_PACKAGES_meam_sw_spline_Ti_log.17Dec2022.alpha_relaxation.g++.1",
+          "bytes": 355306,
+          "us": 3680.6,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_lammps_PACKAGES_phonon_1-1D-mono_log.lammps",
+          "bytes": 982458,
+          "us": 9660.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_lammps_PACKAGES_phonon_2-1D-diatomic_log.6Dec23.Ana.g++.4",
+          "bytes": 1144164,
+          "us": 10616.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_lammps_PACKAGES_slater_log.lammps",
+          "bytes": 1405358,
+          "us": 12181.2,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_lammps_bpm_plasticity_log.24Sep2026.bpm.plasticity.g++.4",
+          "bytes": 155214,
+          "us": 1316.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "pub_lammps_mc_log.27Oct2026.hmc.flexible.melt.g++.1",
+          "bytes": 168577,
+          "us": 1372.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "public_external"
+        },
+        {
+          "file": "real_lmp_lost_fail_1.log",
+          "bytes": 1465,
+          "us": 23.9,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "LAMMPS_INCOMPLETE_OR_LOST_ATOMS"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_lost_fail_2.log",
+          "bytes": 1465,
+          "us": 20.7,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "LAMMPS_INCOMPLETE_OR_LOST_ATOMS"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_lost_fail_3.log",
+          "bytes": 1465,
+          "us": 22.3,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "LAMMPS_INCOMPLETE_OR_LOST_ATOMS"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_min_nve_ok_1.log",
+          "bytes": 4785,
+          "us": 55.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_min_nve_ok_2.log",
+          "bytes": 4793,
+          "us": 53.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_min_nve_ok_3.log",
+          "bytes": 4791,
+          "us": 54.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_min_nve_ok_4.log",
+          "bytes": 4858,
+          "us": 51.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_nve_ok_1.log",
+          "bytes": 3069,
+          "us": 36.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_nve_ok_2.log",
+          "bytes": 3068,
+          "us": 34.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_nve_ok_3.log",
+          "bytes": 3069,
+          "us": 33.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_nve_ok_4.log",
+          "bytes": 3068,
+          "us": 33.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_nvt_ok_1.log",
+          "bytes": 2944,
+          "us": 33.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_nvt_ok_2.log",
+          "bytes": 2945,
+          "us": 31.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_nvt_ok_3.log",
+          "bytes": 2944,
+          "us": 33.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_nvt_ok_4.log",
+          "bytes": 2945,
+          "us": 32.2,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_silent_drift_fail_1.log",
+          "bytes": 3268,
+          "us": 38.1,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_silent_drift_fail_2.log",
+          "bytes": 3269,
+          "us": 56.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_silent_drift_fail_3.log",
+          "bytes": 3272,
+          "us": 38.0,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_silent_drift_fail_4.log",
+          "bytes": 1726,
+          "us": 26.8,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "LAMMPS_INCOMPLETE_OR_LOST_ATOMS",
+            "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_silent_drift_fail_5.log",
+          "bytes": 1582,
+          "us": 19.7,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "LAMMPS_INCOMPLETE_OR_LOST_ATOMS",
+            "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_silent_drift_fail_6.log",
+          "bytes": 1510,
+          "us": 18.6,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "LAMMPS_INCOMPLETE_OR_LOST_ATOMS"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_silent_temp_fail_1.log",
+          "bytes": 2843,
+          "us": 35.1,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "LAMMPS_TEMPERATURE_BLOWUP"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_silent_temp_fail_2.log",
+          "bytes": 2841,
+          "us": 32.7,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "LAMMPS_TEMPERATURE_BLOWUP"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_lmp_silent_temp_fail_3.log",
+          "bytes": 2844,
+          "us": 33.5,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "LAMMPS_TEMPERATURE_BLOWUP"
+          ],
+          "provenance": "local_reproducible_solver"
+        }
+      ]
+    },
+    "cfd_openfoam_mesh": {
+      "count": 18,
+      "total_bytes": 49272,
+      "total_mb": 0.047,
+      "passed": 10,
+      "failed": 8,
+      "silent_clean_banner_fails": 5,
+      "mean_us": 55.17,
+      "p95_us": 169.9,
+      "max_us": 169.9,
+      "verify_wall_ms_1t": 1.052,
+      "verify_throughput_mb_s_1t": 44.66,
+      "provenance_counts": {
+        "local_reproducible_solver": 18
+      },
+      "violation_counts": {
+        "CFD_MESH_NON_ORTHOGONALITY": 8,
+        "CFD_MESH_SKEWNESS": 2
+      },
+      "items": [
+        {
+          "file": "real_of14_mesh_ok_1.log",
+          "bytes": 2690,
+          "us": 169.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_ok_10.log",
+          "bytes": 2706,
+          "us": 55.6,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_ok_2.log",
+          "bytes": 2705,
+          "us": 45.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_ok_3.log",
+          "bytes": 2701,
+          "us": 43.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_ok_4.log",
+          "bytes": 2705,
+          "us": 41.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_ok_5.log",
+          "bytes": 2702,
+          "us": 41.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_ok_6.log",
+          "bytes": 2702,
+          "us": 39.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_ok_7.log",
+          "bytes": 2687,
+          "us": 52.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_ok_8.log",
+          "bytes": 2705,
+          "us": 55.3,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_ok_9.log",
+          "bytes": 2701,
+          "us": 56.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_silent_nonortho_1.log",
+          "bytes": 2704,
+          "us": 58.4,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_MESH_NON_ORTHOGONALITY"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_silent_nonortho_2.log",
+          "bytes": 2704,
+          "us": 57.3,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_MESH_NON_ORTHOGONALITY"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_silent_nonortho_3.log",
+          "bytes": 2769,
+          "us": 50.1,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_MESH_NON_ORTHOGONALITY"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_silent_nonortho_4.log",
+          "bytes": 2769,
+          "us": 42.2,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_MESH_NON_ORTHOGONALITY"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_silent_nonortho_5.log",
+          "bytes": 2769,
+          "us": 41.4,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_MESH_NON_ORTHOGONALITY"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_silent_nonortho_6.log",
+          "bytes": 2847,
+          "us": 42.8,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "CFD_MESH_NON_ORTHOGONALITY"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_silent_nonortho_7.log",
+          "bytes": 2853,
+          "us": 42.4,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "CFD_MESH_NON_ORTHOGONALITY",
+            "CFD_MESH_SKEWNESS"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_mesh_silent_nonortho_8.log",
+          "bytes": 2853,
+          "us": 58.0,
+          "passed": false,
+          "clean_banner": false,
+          "violations": [
+            "CFD_MESH_NON_ORTHOGONALITY",
+            "CFD_MESH_SKEWNESS"
+          ],
+          "provenance": "local_reproducible_solver"
+        }
+      ]
+    },
+    "cfd_openfoam_solver": {
+      "count": 28,
+      "total_bytes": 13187722,
+      "total_mb": 12.577,
+      "passed": 14,
+      "failed": 14,
+      "silent_clean_banner_fails": 14,
+      "mean_us": 7726.57,
+      "p95_us": 29666.2,
+      "max_us": 30600.1,
+      "verify_wall_ms_1t": 217.533,
+      "verify_throughput_mb_s_1t": 57.82,
+      "provenance_counts": {
+        "local_reproducible_solver": 28
+      },
+      "violation_counts": {
+        "CFD_COURANT_EXCEEDED": 9,
+        "CFD_RESIDUAL_UNCONVERGED": 5
+      },
+      "items": [
+        {
+          "file": "real_of14_icofoam_blowup_fail_1.log",
+          "bytes": 3911,
+          "us": 509.9,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_COURANT_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_blowup_fail_2.log",
+          "bytes": 2475,
+          "us": 70.1,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_COURANT_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_gci_10x10_ok.log",
+          "bytes": 74023,
+          "us": 1796.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_gci_20x20_ok.log",
+          "bytes": 74099,
+          "us": 1692.9,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_gci_40x40_ok.log",
+          "bytes": 74135,
+          "us": 1867.7,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_ok_1.log",
+          "bytes": 30191,
+          "us": 684.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_ok_2.log",
+          "bytes": 30189,
+          "us": 695.1,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_ok_3.log",
+          "bytes": 30270,
+          "us": 745.8,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_ok_4.log",
+          "bytes": 30168,
+          "us": 737.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_ok_5.log",
+          "bytes": 30153,
+          "us": 704.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_ok_6.log",
+          "bytes": 30115,
+          "us": 665.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_ok_7.log",
+          "bytes": 30114,
+          "us": 722.5,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_silent_cfl_fail_1.log",
+          "bytes": 8277,
+          "us": 173.9,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_COURANT_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_silent_cfl_fail_2.log",
+          "bytes": 6107,
+          "us": 172.3,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_COURANT_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_silent_cfl_fail_3.log",
+          "bytes": 5337,
+          "us": 154.1,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_COURANT_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_silent_cfl_fail_4.log",
+          "bytes": 4632,
+          "us": 127.5,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_COURANT_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_silent_cfl_fail_5.log",
+          "bytes": 3923,
+          "us": 92.8,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_COURANT_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_silent_res_fail_1.log",
+          "bytes": 8097,
+          "us": 164.8,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_RESIDUAL_UNCONVERGED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_silent_res_fail_2.log",
+          "bytes": 8113,
+          "us": 187.3,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_RESIDUAL_UNCONVERGED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_icofoam_silent_res_fail_3.log",
+          "bytes": 8088,
+          "us": 219.3,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_RESIDUAL_UNCONVERGED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_long_ok_fine32_2000s.log",
+          "bytes": 1461088,
+          "us": 21638.1,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_long_ok_re100_2000s.log",
+          "bytes": 1463493,
+          "us": 23053.4,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_long_ok_re200_2500s.log",
+          "bytes": 1825260,
+          "us": 24163.0,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_long_ok_re400_3000s.log",
+          "bytes": 2187754,
+          "us": 29666.2,
+          "passed": true,
+          "clean_banner": true,
+          "violations": [],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_long_silent_cfl_1.log",
+          "bytes": 1452959,
+          "us": 25507.0,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_COURANT_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_long_silent_cfl_2.log",
+          "bytes": 1460177,
+          "us": 27167.5,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_COURANT_EXCEEDED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_long_silent_res_1.log",
+          "bytes": 1420960,
+          "us": 22364.3,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_RESIDUAL_UNCONVERGED"
+          ],
+          "provenance": "local_reproducible_solver"
+        },
+        {
+          "file": "real_of14_long_silent_res_2.log",
+          "bytes": 1423614,
+          "us": 30600.1,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "CFD_RESIDUAL_UNCONVERGED"
+          ],
+          "provenance": "local_reproducible_solver"
+        }
+      ]
+    }
+  },
+  "totals": {
+    "total_logs": 228,
+    "total_bytes": 117018317,
+    "total_mb": 111.597,
+    "passed": 160,
+    "failed": 68,
+    "silent_clean_banner_fails": 51,
+    "silent_clean_banner_pct": 22.37,
+    "overall_mean_ms": 8.2665,
+    "overall_median_ms": 2.3778,
+    "overall_p95_ms": 27.1675,
+    "spearman_rho_bytes_vs_latency": 0.9781,
+    "spearman_p": 4.1833440734170344e-156
+  },
+  "by_provenance": {
+    "local_hpc_archive": {
+      "logs": 43,
+      "bytes": 42197403,
+      "passed": 42,
+      "failed": 1,
+      "silent": 1,
+      "mb": 40.243,
+      "silent_pct": 2.33
+    },
+    "local_reproducible_solver": {
+      "logs": 86,
+      "bytes": 13504536,
+      "passed": 47,
+      "failed": 39,
+      "silent": 30,
+      "mb": 12.879,
+      "silent_pct": 34.88
+    },
+    "public_external": {
+      "logs": 99,
+      "bytes": 61316378,
+      "passed": 71,
+      "failed": 28,
+      "silent": 20,
+      "mb": 58.476,
+      "silent_pct": 20.2
+    }
+  }
+}

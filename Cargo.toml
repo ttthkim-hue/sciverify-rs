@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/sciverify-core",
+    "crates/sciverify-dft",
+    "crates/sciverify-cfd",
+    "crates/sciverify-ml",
+    "crates/sciverify-cli",
+]
+
+[workspace.package]
+version = "0.3.1"
+edition = "2021"
+license = "MIT"

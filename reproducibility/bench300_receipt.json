@@ -1,0 +1,62 @@
+{
+  "benchmark": "sciverify_bench_300x100",
+  "version": "0.3.1",
+  "all_assertions_passed": true,
+  "unique_cases": 300,
+  "repeats": 100,
+  "total_checks": 30000,
+  "total_ms": 109.052,
+  "overall_mean_us": 3.331,
+  "overall_p95_us": 5.7,
+  "overall_max_us": 214.7,
+  "domains": {
+    "dft_pwscf": {
+      "cases": 50,
+      "detection_pct": 100.0,
+      "fp_pct": 0.0,
+      "mean_us": 5.349,
+      "p95_us": 8.1,
+      "max_us": 214.7
+    },
+    "dft_vasp": {
+      "cases": 50,
+      "detection_pct": 100.0,
+      "fp_pct": 0.0,
+      "mean_us": 3.703,
+      "p95_us": 4.5,
+      "max_us": 192.0
+    },
+    "qchem_orca": {
+      "cases": 50,
+      "detection_pct": 100.0,
+      "fp_pct": 0.0,
+      "mean_us": 3.624,
+      "p95_us": 6.4,
+      "max_us": 155.7
+    },
+    "md_lammps": {
+      "cases": 50,
+      "detection_pct": 100.0,
+      "fp_pct": 0.0,
+      "mean_us": 2.814,
+      "p95_us": 4.4,
+      "max_us": 169.4
+    },
+    "cfd_openfoam": {
+      "cases": 50,
+      "detection_pct": 100.0,
+      "fp_pct": 0.0,
+      "mean_us": 2.846,
+      "p95_us": 3.2,
+      "max_us": 157.2
+    },
+    "ml_parity": {
+      "cases": 50,
+      "detection_pct": 100.0,
+      "fp_pct": 0.0,
+      "mean_us": 1.652,
+      "p95_us": 1.8,
+      "max_us": 181.2
+    }
+  }
+}

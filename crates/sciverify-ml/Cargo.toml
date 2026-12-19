@@ -1,0 +1,9 @@
+[package]
+name = "sciverify-ml"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Sub-millisecond deterministic ML data-leakage, finiteness, 3-way numeric parity, and SHA-256 provenance verifier."
+
+[dependencies]
+sciverify-core = { path = "../sciverify-core" }

@@ -1,0 +1,17 @@
+{
+  "grid_10": {
+    "cells": 100,
+    "mean_speed_mps": 0.18212041,
+    "center_ux_mps": -0.190916
+  },
+  "grid_20": {
+    "cells": 400,
+    "mean_speed_mps": 0.18659118,
+    "center_ux_mps": -0.203842
+  },
+  "grid_40": {
+    "cells": 1600,
+    "mean_speed_mps": 0.18807931,
+    "center_ux_mps": -0.205921
+  }
+}

@@ -1,0 +1,9 @@
+[package]
+name = "sciverify-dft"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Sub-millisecond deterministic DFT/DFT+U convergence and physical sanity verifier (Quantum ESPRESSO pw.x)."
+
+[dependencies]
+sciverify-core = { path = "../sciverify-core" }

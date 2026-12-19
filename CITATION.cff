@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "sciverify-rs: A deterministic physical contract verifier for automated computational physics workflows"
+message: "If you use sciverify-rs in your research or workflow pipelines, please cite it using this metadata."
+type: software
+version: "0.3.1"
+date-released: "2026-12-19"
+license: MIT
+repository-code: "https://github.com/ttthkim-hue/sciverify-rs"
+authors:
+  - family-names: Kim
+    given-names: Tae-hyung
+    orcid: "https://orcid.org/0009-0003-5047-7501"
+    email: "ttthkim@gmail.com"
+    affiliation: "Independent Researcher, Republic of Korea"
+keywords:
+  - computational physics
+  - deterministic verification
+  - scientific workflows
+  - Model Context Protocol
+  - RO-Crate
+  - Rust

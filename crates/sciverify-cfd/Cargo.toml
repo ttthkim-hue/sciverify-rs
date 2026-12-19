@@ -1,0 +1,9 @@
+[package]
+name = "sciverify-cfd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Sub-millisecond deterministic CFD mesh, residual, conservation, and Roache 3-grid GCI verifier (OpenFOAM)."
+
+[dependencies]
+sciverify-core = { path = "../sciverify-core" }

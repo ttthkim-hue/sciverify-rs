@@ -1,0 +1,37 @@
+name: CI (Zero-Dependency Rust & Python RLVR)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  rust-and-python:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run all workspace unit & integration tests
+        run: cargo test --workspace
+      - name: Run 30,000-check canonical Rust release benchmark
+        run: cargo test --release -p sciverify-cli --test bench_30case -- --nocapture
+      - name: Run built-in 30,000-check bench-300
+        run: cargo run --release -p sciverify-cli -- bench-300
+      - name: Run built-in 6,000-check self-bench
+        run: cargo run --release -p sciverify-cli -- self-bench
+      - name: Verify stdio MCP handshake
+        shell: bash
+        run: |
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize"}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n' \
+            | ./target/release/sciverify mcp-stdio
+      - name: Verify Python RLVR reward wrapper
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Smoke-test Python RLVR adapter
+        run: |
+          python -c "import sys, tempfile, pathlib; sys.path.insert(0, 'python'); from sciverify import rlvr_verifiable_reward; d=pathlib.Path(tempfile.mkdtemp()); a=d/'ok.out'; a.write_text('estimated scf accuracy < 1.0E-09 Ry\nconvergence has been achieved\n! total energy = -10.0 Ry\nTotal force = 0.0001 Ry/au\nJOB DONE.\n'); b=d/'bad.out'; b.write_text('convergence NOT achieved\nJOB DONE.\n'); assert rlvr_verifiable_reward([a, b]) == [1.0, 0.0]; print('RLVR_OK')"
