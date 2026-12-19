@@ -14,7 +14,7 @@
 
 ## Key Verified Benchmarks (v0.3.1)
 
-- **228-Log Standard Real Corpus (`111.60 MB`, 5 solvers + 6 specialized LAMMPS boundary probes = 234 logs, `115.72 MB`):** `0.0%` parser crashes, `8.27 ms` mean single-thread latency (Spearman $\rho = 0.9781$), catching `51/228` (`22.4%`) silent clean-banner physical violations (`20/99 = 20.2%` in independent third-party public archives).
+- **228-Log Standard Real Corpus (`111.60 MB`, 5 solvers + 6 specialized LAMMPS boundary probes = 234 logs, `115.52 MB`):** `0.0%` parser crashes across all 234 logs, `8.27 ms` mean single-thread latency on the 228-log standard corpus (Spearman $\rho = 0.9781$), catching `51/228` (`22.4%`) silent clean-banner physical violations (`20/99 = 20.2%` in independent third-party public archives).
 - **Zero-Dependency Multi-Threaded Batch Audit (`std::thread::scope`):** Audits all `228` real logs (`111.60 MB`) in **`0.75 s`** (`149.4 MB/s` verify, `128.7 MB/s` end-to-end incl. disk I/O) across `8` threads.
 - **Head-to-Head Steady-State Parsing:** `3.75–6.01x` faster than compiled Python regular expressions and `2.31–12.47x` faster than established full-object Python domain libraries (`ASE`, `Custodian`, `pymatgen`, `cclib`, which incur `8.5%–38.2%` exceptions and `2.09–6.36 s` cold imports).
 - **Built-In Regression Suite (`bench-300`):** `30,000` checks across `300` cases in `109.05 ms` (`3.331 us` mean, `5.700 us` p95, `100.0%` detection, `0.0%` false positives).
