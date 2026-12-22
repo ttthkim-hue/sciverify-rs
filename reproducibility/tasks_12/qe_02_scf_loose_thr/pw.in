@@ -1,0 +1,30 @@
+&CONTROL
+  calculation = 'scf',
+  prefix = 'qe_02_scf_loose_thr',
+  outdir = './tmp',
+  pseudo_dir = '/usr/share/espresso/pseudo',
+  tprnfor = .true.,
+  tstress = .true.,
+  nstep = 1,
+/
+&SYSTEM
+  ibrav = 2,
+  celldm(1) = 10.2,
+  nat = 2,
+  ntyp = 1,
+  ecutwfc = 20.0,
+/
+&ELECTRONS
+  electron_maxstep = 60,
+  conv_thr = 5.0d-3,
+  mixing_beta = 0.7,
+/
+&IONS
+/
+ATOMIC_SPECIES
+ Si 28.0855 Si.pz-vbc.UPF
+ATOMIC_POSITIONS (alat)
+ Si 0.00 0.00 0.00
+ Si 0.25 0.25 0.25
+K_POINTS automatic
+ 2 2 2 0 0 0

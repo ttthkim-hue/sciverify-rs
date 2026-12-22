@@ -469,9 +469,13 @@ fn format_json_f64(v: f64) -> String {
     }
     let av = v.abs();
     if av < 1.0e-3 || av >= 1.0e9 {
-        format!("{:.6e}", v)
+        return format!("{:e}", v);
+    }
+    let s = v.to_string();
+    if s.contains('.') || s.contains('e') || s.contains('E') {
+        s
     } else {
-        format!("{:.6}", v)
+        format!("{}.0", s)
     }
 }
 
@@ -534,7 +538,7 @@ mod tests {
         let j = receipt.to_json();
         assert!(j.contains("\"domain\":\"dft_pwscf\""));
         assert!(j.contains("\"passed\":true"));
-        assert!(j.contains("\"final_residual\":9.056850e-8"), "Expected sci notation, got: {}", j);
+        assert!(j.contains("\"final_residual\":9.05685e-8"), "Expected sci notation, got: {}", j);
         let roc = receipt.to_rocrate_json("pw.out");
         assert!(roc.contains("https://w3id.org/ro/crate/1.1"));
         assert!(roc.contains(&receipt.artifact_sha256));

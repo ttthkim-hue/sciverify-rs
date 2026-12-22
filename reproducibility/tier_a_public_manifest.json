@@ -1,0 +1,848 @@
+{
+  "schema": "sciverify.tier_a_public_manifest.v1",
+  "version": "0.4.2",
+  "standard_tier_a_count": 99,
+  "non_classical_probe_count": 6,
+  "items": [
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_01_OUTCAR",
+      "is_non_classical_probe": false,
+      "bytes": 30,
+      "sha256": "2e8721f82e7e0d19ab008da7b2a4e4fdc175a83f7daa47d27bd6627b989e8013",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_02_OUTCAR",
+      "is_non_classical_probe": false,
+      "bytes": 30,
+      "sha256": "2e8721f82e7e0d19ab008da7b2a4e4fdc175a83f7daa47d27bd6627b989e8013",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_03_OUTCAR",
+      "is_non_classical_probe": false,
+      "bytes": 30,
+      "sha256": "2e8721f82e7e0d19ab008da7b2a4e4fdc175a83f7daa47d27bd6627b989e8013",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_drift_OUTCAR",
+      "is_non_classical_probe": false,
+      "bytes": 488063,
+      "sha256": "baa8a2f211da5890f9a56a7d575ea8dce6f6796c2d79a134fedc1c9388234555",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_files_OUTCAR_auto_nbands",
+      "is_non_classical_probe": false,
+      "bytes": 97054,
+      "sha256": "793b626941087619b170b269e3787e2ae1740e5c0b6a9b0b84e818d20555c4b7",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_files_OUTCAR_auto_nbands_parallel",
+      "is_non_classical_probe": false,
+      "bytes": 73728,
+      "sha256": "ddfb43dfdb1762ac0f6c6d403a04871bcaab9c806fa487e6c74bc4935eb42974",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_io_OUTCAR",
+      "is_non_classical_probe": false,
+      "bytes": 165478,
+      "sha256": "ce14e7e3efba7367a37b27a81993679991fe2e047a1fa1c53fb78ebbcb422e62",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_large_cell_real_optlay_OUTCAR",
+      "is_non_classical_probe": false,
+      "bytes": 49129,
+      "sha256": "99f130178c65e6d94c1ba842360d0c4053d8ac847fc390af96bf6ddcc805c163",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_large_sigma_OUTCAR_fail_sigma_check",
+      "is_non_classical_probe": false,
+      "bytes": 163423,
+      "sha256": "75cefd6eb22e625e48c6b0d5e47ae9675ae5ef1bc0af2aad437f9a486c820634",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_large_sigma_OUTCAR_pass_sigma_check",
+      "is_non_classical_probe": false,
+      "bytes": 165478,
+      "sha256": "ce14e7e3efba7367a37b27a81993679991fe2e047a1fa1c53fb78ebbcb422e62",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_lrf_comm_OUTCAR",
+      "is_non_classical_probe": false,
+      "bytes": 1137478,
+      "sha256": "6e17de39832a40f90be2a82247635225cee848d28dc9ee42ac5a67b8c45d9772",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_npt_bad_vasp_OUTCAR",
+      "is_non_classical_probe": false,
+      "bytes": 503290,
+      "sha256": "3f04cb6e9b8a9db5a3aa21432492988e1e02d47898bd20cfea4358516bf6b8e2",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_npt_common_OUTCAR",
+      "is_non_classical_probe": false,
+      "bytes": 520589,
+      "sha256": "c6061afc24c149eb8186591c2cb5df3ec8c8f7014f10ada2575fb86477774133",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_npt_nvt_OUTCAR",
+      "is_non_classical_probe": false,
+      "bytes": 488063,
+      "sha256": "baa8a2f211da5890f9a56a7d575ea8dce6f6796c2d79a134fedc1c9388234555",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_postprocess_OUTCAR",
+      "is_non_classical_probe": false,
+      "bytes": 991289,
+      "sha256": "4f7e38295e7b8428a4c2f8a0513cfef74823a1548b15ec2aaed08b2d8d57c8cb",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_potim_OUTCAR",
+      "is_non_classical_probe": false,
+      "bytes": 961326,
+      "sha256": "4ad54560cbcf96f1565892f9c8b8a33204e88a6e844d937bbcdb4003090ae9ce",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_vasp_lobster_output_OUTCAR",
+      "is_non_classical_probe": false,
+      "bytes": 85449,
+      "sha256": "291533f8136aef4e54e5eddae2333f436e78d2cb7ca9ec73500e1ccfa85e27c0",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "custodian_vasp_lobster_output_v51_OUTCAR",
+      "is_non_classical_probe": false,
+      "bytes": 233415,
+      "sha256": "4b00bf902e2ba200ac9cfddc0e6cdac19503d69b6f0607611953ecd6a012b71f",
+      "upstream_repo": "https://github.com/materialsproject/custodian"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "OUTCAR.Al",
+      "is_non_classical_probe": false,
+      "bytes": 227092,
+      "sha256": "02068c13eab5d7ca8a3cdadca046884eaf453a1e8a09f0c97f6abf52605663a3",
+      "upstream_repo": "https://github.com/materialsproject/pymatgen"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "OUTCAR.BaTiO3.polar",
+      "is_non_classical_probe": false,
+      "bytes": 226741,
+      "sha256": "e9bb82fa9497f24597fb4455c6f255b9a156a22e56af38a7125dddda4b35a92f",
+      "upstream_repo": "https://github.com/materialsproject/pymatgen"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "OUTCAR.dielectric",
+      "is_non_classical_probe": false,
+      "bytes": 257472,
+      "sha256": "ddeb46b93502c1a154daf707d36e3f3180ed47c7fa0d7d310b69116cb9e2e870",
+      "upstream_repo": "https://github.com/materialsproject/pymatgen"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "OUTCAR.electrostaticerror",
+      "is_non_classical_probe": false,
+      "bytes": 3834994,
+      "sha256": "2024b5d368617f99ea07a7ad23e26ffc1cfbd38c8f079ab241fc3cf4a2421c23",
+      "upstream_repo": "https://github.com/materialsproject/pymatgen"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "OUTCAR.stopped",
+      "is_non_classical_probe": false,
+      "bytes": 7038078,
+      "sha256": "cb888161576b80dc282d5c64bb6a9922f12dd1855c12a8b129919a46b77b16c0",
+      "upstream_repo": "https://github.com/materialsproject/pymatgen"
+    },
+    {
+      "cohort": "dft_vasp",
+      "filename": "OUTCAR.vasp.6.2.0",
+      "is_non_classical_probe": false,
+      "bytes": 923841,
+      "sha256": "f82efc746b1bb1142a490cf04853be63c0b0672dd6053ebc8cfdf2e00eec4e35",
+      "upstream_repo": "https://github.com/materialsproject/pymatgen"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "log.chain.1",
+      "is_non_classical_probe": false,
+      "bytes": 3545,
+      "sha256": "a370065ea6da05f8dad8b7eb32f2da09b3a430d82bdadc9d275742983ad0515e",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "log.chute.1",
+      "is_non_classical_probe": false,
+      "bytes": 3089,
+      "sha256": "e7af085b2a58254a3d8d5f7e4997c9db162b8bb9f9ba069bc0de626bbb36b478",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "log.eam.1",
+      "is_non_classical_probe": false,
+      "bytes": 3250,
+      "sha256": "7f2d04518301e454495a9d87efd7967471f275a326b59dc3c6c123d32cd87c5e",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "log.eam.4",
+      "is_non_classical_probe": false,
+      "bytes": 3252,
+      "sha256": "90648756d7e85a6d90a387c32d0b4a983e53409799da993e0c9c95244b83c35c",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "log.lj.1",
+      "is_non_classical_probe": false,
+      "bytes": 3200,
+      "sha256": "1a121e450ff4f64df419e29d21982fc88a9791e8662f27e8598df566e8263aaa",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "log.rhodo.1",
+      "is_non_classical_probe": false,
+      "bytes": 5322,
+      "sha256": "01384b049ebbd73a0237bc9edb07143c57709610754e504942b26e28397ea528",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "pub_lammps_bpm_plasticity_log.24Sep2026.bpm.plasticity.g++.4",
+      "is_non_classical_probe": false,
+      "bytes": 155214,
+      "sha256": "fd07f732c0667464b26126fa1303e5b3f97aae8d42fc316b907aa3f352ca677a",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "pub_lammps_MC-LOOP_log.13Oct16.mc.g++.1",
+      "is_non_classical_probe": false,
+      "bytes": 4115170,
+      "sha256": "90064fa0df5e22272992a9b2042fbf6c00ba6e9a1227759f4be13ab5bc1fc4e5",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "pub_lammps_mc_log.27Oct2026.hmc.flexible.melt.g++.1",
+      "is_non_classical_probe": false,
+      "bytes": 168577,
+      "sha256": "f5a295e22c88dbfd65405892800eedf08b60e5458c4995e0b8a4de8f0d8d9c36",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "pub_lammps_PACKAGES_eff_CH4_log.12Aug24.ch4_ionized.dynamics.g++.1",
+      "is_non_classical_probe": false,
+      "bytes": 1747645,
+      "sha256": "da0c7aa3ed601c3a6a800258b412f074e36dd59fded27e2faa034ef3aaceded6",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "pub_lammps_PACKAGES_eff_ECP_Si2H6_log.12Aug24.Si2H6.ang.g++.1",
+      "is_non_classical_probe": false,
+      "bytes": 3247935,
+      "sha256": "28a8a435e5aac643faae2bc186b813a7e5fc46715a853d4a6f8d3b9266afc2e8",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "pub_lammps_PACKAGES_fep_CC-CO_fep01_log.fep01",
+      "is_non_classical_probe": false,
+      "bytes": 261863,
+      "sha256": "972dad6dd987301593b7fe34e14f1e94dd3b0ba5d57248cdd69f5895e30407cc",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "pub_lammps_PACKAGES_fep_CC-CO_fep10_log.fep10",
+      "is_non_classical_probe": false,
+      "bytes": 261863,
+      "sha256": "22196869761b4c8d5a2ff07970e2774f5cec3f3636458104752d8ee4f4652932",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "pub_lammps_PACKAGES_fep_CH4-CF4_fep01_log.fep01",
+      "is_non_classical_probe": false,
+      "bytes": 394346,
+      "sha256": "46d7a8f166532beb4a7e50f1e935d5ac1fb573de987fc0796c10df9985616f71",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "pub_lammps_PACKAGES_fep_CH4-CF4_fep10_log.fep01",
+      "is_non_classical_probe": false,
+      "bytes": 394346,
+      "sha256": "58013e2ceaa646f9977a8e6ca47bdf8d3c5b75dbedc205f6e9cefcd7bd329ff2",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "pub_lammps_PACKAGES_meam_sw_spline_Si_log.17Dec2022.hcp_relax.g++.1",
+      "is_non_classical_probe": false,
+      "bytes": 1026279,
+      "sha256": "26c598c34a6c1bf6da7658e3c888aea5eaa1f310ddaaf27b74faed77a3ecc6b4",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "pub_lammps_PACKAGES_meam_sw_spline_Ti_log.17Dec2022.alpha_relaxation.g++.1",
+      "is_non_classical_probe": false,
+      "bytes": 355306,
+      "sha256": "6b3805ea24ea0c7758785fba7bdb1b6c96cf79b17906b324f61212ed3a15df00",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "pub_lammps_PACKAGES_phonon_1-1D-mono_log.lammps",
+      "is_non_classical_probe": false,
+      "bytes": 982458,
+      "sha256": "7ada8d80cf7eaa320b52f711656c769c2c2b6f63b8fb37d8980899f7a685d811",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "pub_lammps_PACKAGES_phonon_2-1D-diatomic_log.6Dec23.Ana.g++.4",
+      "is_non_classical_probe": false,
+      "bytes": 1144164,
+      "sha256": "a04fbfb86d0327f4efbb1d9f70d3bef2aec8c42a6da4faeb5cc2c0387c495c45",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps",
+      "filename": "pub_lammps_PACKAGES_slater_log.lammps",
+      "is_non_classical_probe": false,
+      "bytes": 1405358,
+      "sha256": "b3042229186513f02101bc8644cd1a0ef4884d787332c88796d19ed5ab6b3845",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps_specialized_probes",
+      "filename": "pub_lammps_PACKAGES_cgdna_lj_units_oxDNA3_unique_bp_log.30Mar2026.dsring2.g++.8",
+      "is_non_classical_probe": true,
+      "bytes": 1517575,
+      "sha256": "e1d8f31f94be3b8183dcd2d093c4314bc9b3c7b988cee4d31185eb883d7b3a64",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps_specialized_probes",
+      "filename": "pub_lammps_PACKAGES_cgdna_real_units_oxDNA3_unique_bp_log.30Mar2026.dsring2.g++.8",
+      "is_non_classical_probe": true,
+      "bytes": 1514295,
+      "sha256": "bf2c36dd84bf59b8fe56c0e19a88d082b15f89ad746f9941c3bf4831172fa645",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps_specialized_probes",
+      "filename": "pub_lammps_PACKAGES_eff_fixed-core_C2H6_log.01Feb25.C2H6fc.ang.g++.4",
+      "is_non_classical_probe": true,
+      "bytes": 168837,
+      "sha256": "cab74829abdcf372690d83243bf3ed8919618a78f21406d49d9eb4eb631a16a3",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps_specialized_probes",
+      "filename": "pub_lammps_PACKAGES_eff_fixed-core_CH4_log.01Feb25.CH4fc.bohr.g++.4",
+      "is_non_classical_probe": true,
+      "bytes": 655149,
+      "sha256": "27e3a9415f21b11b8ece06417ca451b1926f8e13508eb6deb57e51aa07df7db5",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps_specialized_probes",
+      "filename": "pub_lammps_PACKAGES_fep_C7inEthanol_fep01_log.insertion",
+      "is_non_classical_probe": true,
+      "bytes": 130983,
+      "sha256": "e0cc461c0dc08f55a6f5ca486b12a8732974e55b5ef1fcbf685a572c1dee0287",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "md_lammps_specialized_probes",
+      "filename": "pub_lammps_PACKAGES_fep_C7inEthanol_fep10_log.deletion",
+      "is_non_classical_probe": true,
+      "bytes": 130982,
+      "sha256": "b99f0a8f916c9353431d28f39cf57a2afe69d774aa5d1b88d36ed20bc57da351",
+      "upstream_repo": "https://github.com/lammps/lammps"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_dvb_coupling_nmr.out",
+      "is_non_classical_probe": false,
+      "bytes": 451008,
+      "sha256": "c2724e866bbe743301d073de8e1e383cd6f99bd373e0be0d9466f4aa21f6d176",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_dvb_dispersion_bp86_d3zero.out",
+      "is_non_classical_probe": false,
+      "bytes": 208136,
+      "sha256": "b4dea1d7f13b3cd4b158ea55f6650739ef46c977673d1f8eda36410eda7da18a",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_dvb_gopt.out",
+      "is_non_classical_probe": false,
+      "bytes": 514496,
+      "sha256": "e5a2b2c0edbcd93119b11754e0551c496ce61e65002c047fb91fe246bb3fa703",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_dvb_ir.out",
+      "is_non_classical_probe": false,
+      "bytes": 122846,
+      "sha256": "deb64567281a4673849812a63fc7b1147c33d1c4ad3b67f6b3bf7ec03ab1046c",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_dvb_nmr.out",
+      "is_non_classical_probe": false,
+      "bytes": 87568,
+      "sha256": "6e17dbee1abe31ef283ff1b1c2c55f7ff22934b7f6886bdb0e920cd1b114b5cc",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_dvb_raman.out",
+      "is_non_classical_probe": false,
+      "bytes": 132927,
+      "sha256": "956e9a7989c8fc917ef358f57423286d7228f59fff18f159e25c19e71e3181e8",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_dvb_rocis.out",
+      "is_non_classical_probe": false,
+      "bytes": 170688,
+      "sha256": "3a0d8c6ad8e584a8631dcde5ee80033cd06ead9372744720e5fa71da03690830",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_dvb_scan_relaxed.out",
+      "is_non_classical_probe": false,
+      "bytes": 7175089,
+      "sha256": "1ee2a9a2e62d78730b6835084e7e05918f483c1d630bd22fcdb8551084064e27",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_dvb_scan_unrelaxed.out",
+      "is_non_classical_probe": false,
+      "bytes": 368432,
+      "sha256": "651e3f4deb2727d3aee9d3010a76933a76773f8a9edea800af46ce50c74ed33b",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_dvb_sp.out",
+      "is_non_classical_probe": false,
+      "bytes": 228494,
+      "sha256": "7064620f5de86ce6b4b51397ac46100306138871c31109df3ef2a44c21fb2aba",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_dvb_sp_un.out",
+      "is_non_classical_probe": false,
+      "bytes": 322618,
+      "sha256": "894d9daf3fb5d8202a3d10d0d11672e7b3c354eea50f3f45488847251c60ae3b",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_dvb_td.out",
+      "is_non_classical_probe": false,
+      "bytes": 248644,
+      "sha256": "b4262a21e11ea441551f465f4ae04aee0d4f9ddf35e6a94c0309400c924f17f6",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_Trp_polar.out",
+      "is_non_classical_probe": false,
+      "bytes": 53202,
+      "sha256": "9fc5e7e9d12e363c830c9023bf512adeb1cefbbfa722ccfd710732cff7a34113",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_water_ccsd.out",
+      "is_non_classical_probe": false,
+      "bytes": 41762,
+      "sha256": "9d4d8e295d145d96903cb90c891f9750b0082fc9bb6166841343166b85953531",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_water_ccsd_t.out",
+      "is_non_classical_probe": false,
+      "bytes": 42683,
+      "sha256": "9dfdb8499052843ce97cdbe1ef0f674653b8e0c4a60d699e457876d9059e1ca6",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_water_mp2.out",
+      "is_non_classical_probe": false,
+      "bytes": 33114,
+      "sha256": "102d7006b82f1a22bde669ef96c44698e7401d1d0ce38939b4acce6e36f63789",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA5.0_water_mp3.out",
+      "is_non_classical_probe": false,
+      "bytes": 36384,
+      "sha256": "f2054f9144ee80a603700bfe0411b2d8ee5a1906cae4faa15c63938c187d707a",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_dvb_dispersion_bp86_d3zero.out",
+      "is_non_classical_probe": false,
+      "bytes": 189483,
+      "sha256": "498ad1529669a18713bdeaebfd89bf0ec92f5fa0c6110fbb9db9476bbd5af1db",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_dvb_gopt.out",
+      "is_non_classical_probe": false,
+      "bytes": 460089,
+      "sha256": "3f1722c8807dc5198f978119056cec1e16a02bca80ea0ef21d1d222ea0871c07",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_dvb_ir.out",
+      "is_non_classical_probe": false,
+      "bytes": 131391,
+      "sha256": "fe363d324d008cdba083402280ab9a2731665c8a14e1ea37540e7b4c4d996b08",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_dvb_nmr.out",
+      "is_non_classical_probe": false,
+      "bytes": 93594,
+      "sha256": "954323f5438758482ce5ce8d954808ec87a0314e19740c4286eb209f075d9679",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_dvb_raman.out",
+      "is_non_classical_probe": false,
+      "bytes": 142698,
+      "sha256": "3fe60a75fc691c43cbfed85583d505597fc62505adceaefcc910f3f064ba1a04",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_dvb_rocis.out",
+      "is_non_classical_probe": false,
+      "bytes": 126116,
+      "sha256": "d7e9eb37c2a65b975e44ebd05a0714deb6ce2d953ddca3aa49b9108de6891954",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_dvb_scan_relaxed.out",
+      "is_non_classical_probe": false,
+      "bytes": 6318367,
+      "sha256": "80a3ee5233866b47d873ce661eac7d1c64a8710c0172bbaa8ca0127892a73b32",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_dvb_scan_unrelaxed.out",
+      "is_non_classical_probe": false,
+      "bytes": 388880,
+      "sha256": "a250359be9d7092bb53152767ffbe3628fc0e867b2f2eff51ca59c7d5242d608",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_dvb_sp_dft.out",
+      "is_non_classical_probe": false,
+      "bytes": 198096,
+      "sha256": "992b0ddb02cf6abb937c7dae8b5a741eb7d1b4acae79a2e4d22162974542c469",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_dvb_sp_hf.out",
+      "is_non_classical_probe": false,
+      "bytes": 192465,
+      "sha256": "49a7bd26041f2761a35de385ff636571b79b5b7229940ee7fdfc56eb83447cf5",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_dvb_sp_un_dft.out",
+      "is_non_classical_probe": false,
+      "bytes": 287512,
+      "sha256": "05da3eb11c7030fb788f3b92398f432fb5b08a61f365137b7f9cc54088748b68",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_dvb_sp_un_hf.out",
+      "is_non_classical_probe": false,
+      "bytes": 281795,
+      "sha256": "af97224fd51e0b498df87a1b8a016af6bb8ddb10eb823501b5f63610052e3de2",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_dvb_td.out",
+      "is_non_classical_probe": false,
+      "bytes": 215448,
+      "sha256": "83f7efb587c941ea6a5ce2b9edc63eb1df5feeaf8ec4f527c70331a1fd95154a",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_Trp_polar.out",
+      "is_non_classical_probe": false,
+      "bytes": 64800,
+      "sha256": "a89828c04a34592660edaaee5a63051fe57a6c6080f814d1a714b867a41db4a9",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_water_ccsd.out",
+      "is_non_classical_probe": false,
+      "bytes": 55361,
+      "sha256": "3b8a8b8a97d0aff74d04a58b237cc284a04256281ed1d01b5d478836ef6820b1",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_water_ccsd_t.out",
+      "is_non_classical_probe": false,
+      "bytes": 56325,
+      "sha256": "3b5b9d31f1ad5a70c405a787a73a4658b8324c8408da329c7e94758cb15a656d",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_water_mp2.out",
+      "is_non_classical_probe": false,
+      "bytes": 43705,
+      "sha256": "7c27896ef6f70bbd8463109347ca027e377221474e0ad4a2ce85b854101dd04e",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.0_water_mp3.out",
+      "is_non_classical_probe": false,
+      "bytes": 49302,
+      "sha256": "b835d8e7d1a8044af306795bc2ddd3ae03e10525e574a3808f974f47db6fa4dd",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "cclib_basicORCA6.1_dvb_coupling_nmr.out",
+      "is_non_classical_probe": false,
+      "bytes": 459958,
+      "sha256": "988d0549c7eca4c4bcde6ed06d661c6a944819e6014b0d74190d0011ba17b592",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "dvb_dispersion_bp86_d3zero.out",
+      "is_non_classical_probe": false,
+      "bytes": 208136,
+      "sha256": "b4dea1d7f13b3cd4b158ea55f6650739ef46c977673d1f8eda36410eda7da18a",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "dvb_gopt.out",
+      "is_non_classical_probe": false,
+      "bytes": 514496,
+      "sha256": "e5a2b2c0edbcd93119b11754e0551c496ce61e65002c047fb91fe246bb3fa703",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "dvb_ir.out",
+      "is_non_classical_probe": false,
+      "bytes": 122846,
+      "sha256": "deb64567281a4673849812a63fc7b1147c33d1c4ad3b67f6b3bf7ec03ab1046c",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "dvb_sp.out",
+      "is_non_classical_probe": false,
+      "bytes": 228494,
+      "sha256": "7064620f5de86ce6b4b51397ac46100306138871c31109df3ef2a44c21fb2aba",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "pub_cclib-data_co_cosmo.out",
+      "is_non_classical_probe": false,
+      "bytes": 75291,
+      "sha256": "6220f2263063586a583c8f92202eeccc1f11ba71e1487e09e987abcaf6217623",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "pub_cclib-data_dvb_gopt_unconverged.out",
+      "is_non_classical_probe": false,
+      "bytes": 262859,
+      "sha256": "72492a79fba713955de3310800726ca7ed0d940b6ecf6b9626dc4f4faab16a77",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "pub_cclib-data_dvb_ir.out",
+      "is_non_classical_probe": false,
+      "bytes": 106314,
+      "sha256": "1bab922161e1c00a5bf156b2ce5947ea2f6676a2285ab905be5fac70c73cf785",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "pub_cclib-data_dvb_raman.out",
+      "is_non_classical_probe": false,
+      "bytes": 143462,
+      "sha256": "93047e4e5977e5e412595c28455686a886cf3e109ee995523785e2d9c72a18b9",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "pub_GoodVibes_04_benzene_radical_cation.out",
+      "is_non_classical_probe": false,
+      "bytes": 272602,
+      "sha256": "5642397618902cc75289f5aaf4da85fa3f8b1bb9dac4424c008432d462919e8b",
+      "upstream_repo": "https://github.com/patonlab/GoodVibes"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "pub_GoodVibes_13_formaldehyde_tddft_s1.out",
+      "is_non_classical_probe": false,
+      "bytes": 301554,
+      "sha256": "ee8a38d4b94efbc4d26935d946349441c11723d6c58124b618b34cc8d43d616c",
+      "upstream_repo": "https://github.com/patonlab/GoodVibes"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "pub_GoodVibes_14_water_dimer_gcp.out",
+      "is_non_classical_probe": false,
+      "bytes": 1478999,
+      "sha256": "57f19f73cda8362fadbf460d3994904eb2f9ab683c4608b2ba050eed425de8b3",
+      "upstream_repo": "https://github.com/patonlab/GoodVibes"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "pub_GoodVibes_18_propane_linked_composite_dh.out",
+      "is_non_classical_probe": false,
+      "bytes": 329938,
+      "sha256": "06f8d96415c0d260774991f32ba0686611201e67dcb5e6afc3d4b4e311020414",
+      "upstream_repo": "https://github.com/patonlab/GoodVibes"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "pub_GoodVibes_25_pd_complex_genecp_def2.out",
+      "is_non_classical_probe": false,
+      "bytes": 521430,
+      "sha256": "c35d441b7523656943a11b2a9286f467749e57f2432f283b87fc03796e181b4d",
+      "upstream_repo": "https://github.com/patonlab/GoodVibes"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "pub_GoodVibes_26_pt_complex_genecp_3zone.out",
+      "is_non_classical_probe": false,
+      "bytes": 1570370,
+      "sha256": "73cd88c58f6f3d87f187f90b4ac4f493b8a4fda59011338917163e591ea90c54",
+      "upstream_repo": "https://github.com/patonlab/GoodVibes"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "pub_GoodVibes_29_aniline_cpcm_chloroform.out",
+      "is_non_classical_probe": false,
+      "bytes": 230445,
+      "sha256": "a7e5c5dc065fdf4f1a741555f2c203847f77853b07caf584d441abf54409f969",
+      "upstream_repo": "https://github.com/patonlab/GoodVibes"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "pub_GoodVibes_33_methanol_pbe_gga.out",
+      "is_non_classical_probe": false,
+      "bytes": 160204,
+      "sha256": "bdcdb81e033c5214374e029778a3d9ea263f43fb11362fd8489fd72458eb9c9b",
+      "upstream_repo": "https://github.com/patonlab/GoodVibes"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "pub_GoodVibes_37_planar_cyclohexane_3rd_order_saddle.out",
+      "is_non_classical_probe": false,
+      "bytes": 386756,
+      "sha256": "0ee6f0c2456f36e1d1b10ad9a949be23f745d037f4bf689179a64cc08ac94246",
+      "upstream_repo": "https://github.com/patonlab/GoodVibes"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "Trp_polar.out",
+      "is_non_classical_probe": false,
+      "bytes": 53202,
+      "sha256": "9fc5e7e9d12e363c830c9023bf512adeb1cefbbfa722ccfd710732cff7a34113",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    },
+    {
+      "cohort": "qchem_orca",
+      "filename": "water_ccsd.out",
+      "is_non_classical_probe": false,
+      "bytes": 41762,
+      "sha256": "9d4d8e295d145d96903cb90c891f9750b0082fc9bb6166841343166b85953531",
+      "upstream_repo": "https://github.com/cclib/cclib-data"
+    }
+  ]
+}

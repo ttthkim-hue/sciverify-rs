@@ -1,0 +1,24 @@
+{
+  "version": "0.4.2",
+  "paired_checks": 48,
+  "rounds": 3,
+  "total_solver_ms_gated_24traj": 97016.8,
+  "persistent_mcp_total_ms_rounds": [
+    341.874,
+    19.181,
+    20.301
+  ],
+  "cold_cli_total_ms_rounds": [
+    1518.792,
+    1433.051,
+    1436.59
+  ],
+  "persistent_mcp_median_total_ms": 20.301,
+  "cold_cli_median_total_ms": 1436.59,
+  "persistent_mcp_mean_per_check_ms": 7.122,
+  "cold_cli_mean_per_check_ms": 31.642,
+  "persistent_mcp_overhead_pct": 0.0209,
+  "cold_cli_overhead_pct": 1.4808,
+  "speedup_cli_over_mcp": 70.76,
+  "note": "Identical snapshot files replayed through both transports (100% unconfounded paired ablation)."
+}

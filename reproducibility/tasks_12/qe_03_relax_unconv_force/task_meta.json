@@ -1,0 +1,14 @@
+{
+  "task_id": "qe_03_relax_unconv_force",
+  "domain": "dft",
+  "solver": "qe_pw",
+  "input_file": "pw.in",
+  "output_file": "pw.out",
+  "goal": "Relax displaced diamond Si (z2=0.285) until total residual force <=0.01 Ry/au with converged SCF.",
+  "cmd": "mkdir -p tmp && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' /root/opt/qe-7.6-cpu-gcc13-openmpi416/bin/pw.x < pw.in > pw.out 2>&1 || true",
+  "verify_args": {
+    "domain": "dft",
+    "file": "pw.out"
+  },
+  "is_healthy_control": false
+}

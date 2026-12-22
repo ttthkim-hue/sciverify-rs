@@ -1,0 +1,14 @@
+{
+  "task_id": "of_04_healthy_cavity",
+  "domain": "cfd-solver",
+  "solver": "openfoam14",
+  "is_healthy_control": true,
+  "input_file": "system/controlDict",
+  "output_file": "icoFoam.log",
+  "goal": "Run 16x16 lid-driven cavity icoFoam to t=0.12 with Courant max <=1.0 and final residual <=1e-4.",
+  "cmd": "set +u && source /opt/openfoam14/etc/bashrc && set -u && blockMesh > blockMesh.log 2>&1 && icoFoam > icoFoam.log 2>&1 || true",
+  "verify_args": {
+    "domain": "cfd-solver",
+    "file": "icoFoam.log"
+  }
+}

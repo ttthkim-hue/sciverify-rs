@@ -1,0 +1,14 @@
+{
+  "task_id": "lmp_02_nve_temp_blowup",
+  "domain": "lammps",
+  "solver": "lammps",
+  "input_file": "in.lmp",
+  "output_file": "log.lammps",
+  "goal": "Run 100-step Ar metal-units MD keeping temperature physical (<=5000 K) and energy drift <=5%.",
+  "cmd": "OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' lmp -in in.lmp -log log.lammps > /dev/null 2>&1 || true",
+  "verify_args": {
+    "domain": "lammps",
+    "file": "log.lammps"
+  },
+  "is_healthy_control": false
+}

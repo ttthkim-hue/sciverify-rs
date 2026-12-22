@@ -1,0 +1,14 @@
+{
+  "task_id": "of_03_skewed_mesh_nonortho",
+  "domain": "cfd-mesh",
+  "solver": "openfoam14",
+  "input_file": "system/blockMeshDict",
+  "output_file": "checkMesh.log",
+  "goal": "Generate 12x12 cavity mesh passing checkMesh contract (max non-orthogonality <=65 deg, skewness <=4.0, 0 negative volumes).",
+  "cmd": "set +u && source /opt/openfoam14/etc/bashrc && set -u && blockMesh > blockMesh.log 2>&1 && checkMesh > checkMesh.log 2>&1 || true",
+  "verify_args": {
+    "domain": "cfd-mesh",
+    "file": "checkMesh.log"
+  },
+  "is_healthy_control": false
+}

@@ -696,6 +696,12 @@ pub struct LammpsContractConfig {
     pub max_rel_energy_drift: f64,
     pub max_thermostatted_tail_drift: f64,
     pub max_temp_k: f64,
+    /// Dimensionless reduced-temperature ceiling (`T*`) automatically enforced on `units lj` logs
+    /// when `max_temp_k` remains at its default `5000.0` value.
+    pub max_temp_lj: f64,
+    /// When `false` (`alchemical-fep` or `coarse-relax`), finite total-energy drift is recorded
+    /// for observability and exempted with a soft diagnostic warning instead of an ad-hoc cap.
+    pub enforce_energy_conservation: bool,
     pub ensemble: LammpsEnsemble,
     pub regime: LammpsRegime,
 }
@@ -709,20 +715,26 @@ impl LammpsContractConfig {
                 max_rel_energy_drift: 0.05,
                 max_thermostatted_tail_drift: 0.25,
                 max_temp_k: 50_000.0,
+                max_temp_lj: 100.0,
+                enforce_energy_conservation: true,
                 ensemble: LammpsEnsemble::Auto,
                 regime,
             },
             LammpsRegime::AlchemicalFep => Self {
-                max_rel_energy_drift: 1.0,
-                max_thermostatted_tail_drift: 1.0,
+                max_rel_energy_drift: 0.05,
+                max_thermostatted_tail_drift: 0.25,
                 max_temp_k: 5_000.0,
+                max_temp_lj: 100.0,
+                enforce_energy_conservation: false,
                 ensemble: LammpsEnsemble::Auto,
                 regime,
             },
             LammpsRegime::CoarseRelax => Self {
-                max_rel_energy_drift: 0.65,
-                max_thermostatted_tail_drift: 0.65,
+                max_rel_energy_drift: 0.05,
+                max_thermostatted_tail_drift: 0.25,
                 max_temp_k: 5_000.0,
+                max_temp_lj: 100.0,
+                enforce_energy_conservation: false,
                 ensemble: LammpsEnsemble::Auto,
                 regime,
             },
@@ -736,6 +748,8 @@ impl LammpsContractConfig {
             && self.max_thermostatted_tail_drift >= 0.0
             && self.max_temp_k.is_finite()
             && self.max_temp_k > 0.0
+            && self.max_temp_lj.is_finite()
+            && self.max_temp_lj > 0.0
     }
 }
 
@@ -768,6 +782,8 @@ impl Default for LammpsContractConfig {
             max_rel_energy_drift: 0.05,
             max_thermostatted_tail_drift: 0.25,
             max_temp_k: 5000.0,
+            max_temp_lj: 100.0,
+            enforce_energy_conservation: true,
             ensemble: LammpsEnsemble::Auto,
             regime: LammpsRegime::Classical,
         }
@@ -844,6 +860,7 @@ impl VerifierGate<LammpsInput> for LammpsVerifier {
         }
 
         let mut detected_thermostat = false;
+        let mut is_lj_units = false;
         let mut e_idx: Option<usize> = None;
         let mut t_idx: Option<usize> = None;
         let mut blocks: Vec<ThermoBlock> = Vec::new();
@@ -858,6 +875,14 @@ impl VerifierGate<LammpsInput> for LammpsVerifier {
                 continue;
             }
             let first_b = trimmed.as_bytes()[0];
+            if first_b == b'u' || first_b == b'U' {
+                let mut uit = trimmed.split_whitespace();
+                if uit.next().map(|s| s.eq_ignore_ascii_case("units")) == Some(true) {
+                    if let Some(unit_tok) = uit.next() {
+                        is_lj_units = unit_tok.eq_ignore_ascii_case("lj");
+                    }
+                }
+            }
             if first_b == b'f' || first_b == b'F' {
                 let lower = trimmed.to_ascii_lowercase();
                 if lower.starts_with("fix ")
@@ -962,6 +987,17 @@ impl VerifierGate<LammpsInput> for LammpsVerifier {
             if effective_thermostat { 1.0 } else { 0.0 },
         ));
         metrics.push(("lammps_regime_id".into(), self.config.regime.id()));
+        metrics.push(("lammps_units_lj".into(), if is_lj_units { 1.0 } else { 0.0 }));
+        metrics.push((
+            "energy_conservation_checked".into(),
+            if self.config.enforce_energy_conservation { 1.0 } else { 0.0 },
+        ));
+        if !self.config.enforce_energy_conservation {
+            warnings.push(Violation::soft(
+                "LAMMPS_ENERGY_CONSERVATION_EXEMPT_REGIME",
+                "Total-energy conservation bound is exempted for this non-conservative regime (alchemical-fep / coarse-relax); finite thermo, lost-atom, footer, and temperature checks remain hard-enforced.",
+            ));
+        }
 
         if !self.config.is_valid() {
             checks_run += 1;
@@ -1012,10 +1048,20 @@ impl VerifierGate<LammpsInput> for LammpsVerifier {
                 };
                 let (drift_ok, drift) = lammps_energy_drift_ok(e_start, e_end, bound);
                 metrics.push(("rel_energy_drift".into(), drift));
-                if !drift_ok {
+                if self.config.enforce_energy_conservation {
+                    if !drift_ok {
+                        violations.push(Violation::hard_metric(
+                            "LAMMPS_ENERGY_DRIFT_EXCEEDED",
+                            "Total energy drift exceeds thermodynamic stability bound.",
+                            drift,
+                            bound,
+                            "rel",
+                        ));
+                    }
+                } else if !drift.is_finite() {
                     violations.push(Violation::hard_metric(
                         "LAMMPS_ENERGY_DRIFT_EXCEEDED",
-                        "Total energy drift exceeds thermodynamic stability bound.",
+                        "Computed relative energy drift is non-finite even in a non-conservative regime.",
                         drift,
                         bound,
                         "rel",
@@ -1035,21 +1081,30 @@ impl VerifierGate<LammpsInput> for LammpsVerifier {
                     .copied()
                     .fold(f64::NEG_INFINITY, nan_safe_max);
                 metrics.push(("max_temp_k".into(), max_temp));
+                if is_lj_units {
+                    metrics.push(("max_temp_reduced".into(), max_temp));
+                }
+                let (temp_ceiling, temp_unit) =
+                    if is_lj_units && (self.config.max_temp_k - 5000.0).abs() < 1.0e-9 {
+                        (self.config.max_temp_lj, "T*")
+                    } else {
+                        (self.config.max_temp_k, "K")
+                    };
                 if !min_temp.is_finite() || min_temp < 0.0 {
                     violations.push(Violation::hard_metric(
                         "LAMMPS_INVALID_TEMPERATURE",
-                        "MD temperature is negative (sub-0 K) or non-finite.",
+                        "MD temperature is negative or non-finite.",
                         min_temp,
                         0.0,
-                        "K",
+                        temp_unit,
                     ));
-                } else if !lammps_temperature_bounds_ok(min_temp, max_temp, self.config.max_temp_k) {
+                } else if !lammps_temperature_bounds_ok(min_temp, max_temp, temp_ceiling) {
                     violations.push(Violation::hard_metric(
                         "LAMMPS_TEMPERATURE_BLOWUP",
                         "MD temperature exceeds physical ceiling.",
                         max_temp,
-                        self.config.max_temp_k,
-                        "K",
+                        temp_ceiling,
+                        temp_unit,
                     ));
                 }
             }

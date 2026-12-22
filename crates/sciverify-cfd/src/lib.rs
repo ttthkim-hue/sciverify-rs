@@ -158,6 +158,10 @@ pub struct CfdInput {
     pub final_residual: f64,
     pub mass_flow_in: Option<f64>,
     pub mass_flow_out: Option<f64>,
+    /// Raw outward-normal signed patch fluxes (e.g., OpenFOAM `surfaceFieldValue`), where
+    /// balanced flow satisfies `signed_flux_in + signed_flux_out == 0`.
+    pub signed_flux_in: Option<f64>,
+    pub signed_flux_out: Option<f64>,
     pub three_grid_gci: Option<ThreeGridGci>,
     pub courant_max: Option<f64>,
     pub continuity_err: Option<f64>,
@@ -178,6 +182,8 @@ impl Default for CfdInput {
             final_residual: 0.0,
             mass_flow_in: None,
             mass_flow_out: None,
+            signed_flux_in: None,
+            signed_flux_out: None,
             three_grid_gci: None,
             courant_max: None,
             continuity_err: None,
@@ -285,8 +291,38 @@ pub fn parse_openfoam_postprocessing_last(text: &str, col_idx: usize) -> Option<
     last_val
 }
 
-/// Parse inlet/outlet OpenFOAM `surfaceFieldValue` patch-flux files into positive magnitudes
-/// `(abs(inlet_flux), abs(outlet_flux))` for mass-conservation verification.
+/// Pure, Kani-verified signed patch-flux admissibility precheck (division-free for exact CBMC proofs).
+/// Rejects non-finite fluxes, invalid negative tolerance, and any same-sign non-zero outward-normal
+/// mass source/sink (`q_in` and `q_out` both positive or both negative).
+#[inline]
+pub fn openfoam_signed_flux_precheck_ok(q_in: f64, q_out: f64, max_imb: f64) -> bool {
+    if !q_in.is_finite() || !q_out.is_finite() || !max_imb.is_finite() || max_imb < 0.0 {
+        return false;
+    }
+    if q_in != 0.0 && q_out != 0.0 && q_in.is_sign_positive() == q_out.is_sign_positive() {
+        return false;
+    }
+    true
+}
+
+/// Pure scale-invariant signed patch-flux imbalance ratio:
+/// `|q_in + q_out| / max(|q_in|, |q_out|)` computed via pre-scaling to prevent overflow.
+/// Returns `0.0` for balanced opposite-sign flux (`q_in == -q_out`), `>= 1.0` for any
+/// same-sign non-zero source/sink pair (e.g., `2.0` for `+q, +q`), and `NaN` on non-finite input.
+#[inline]
+pub fn openfoam_signed_flux_imbalance(q_in: f64, q_out: f64) -> f64 {
+    if !q_in.is_finite() || !q_out.is_finite() {
+        return f64::NAN;
+    }
+    let scale = q_in.abs().max(q_out.abs());
+    if scale == 0.0 {
+        return 0.0;
+    }
+    ((q_in / scale) + (q_out / scale)).abs()
+}
+
+/// Parse inlet/outlet OpenFOAM `surfaceFieldValue` patch-flux files preserving raw signs
+/// `(q_in, q_out)` so outward-normal mass conservation checks reject same-sign mass sources.
 pub fn parse_openfoam_flux_pair(
     inlet_text: &str,
     outlet_text: &str,
@@ -294,7 +330,34 @@ pub fn parse_openfoam_flux_pair(
 ) -> Option<(f64, f64)> {
     let m_in = parse_openfoam_postprocessing_last(inlet_text, col_idx)?;
     let m_out = parse_openfoam_postprocessing_last(outlet_text, col_idx)?;
-    Some((m_in.abs(), m_out.abs()))
+    Some((m_in, m_out))
+}
+
+/// Build a standalone native disk-parsed CFD patch-flux receipt directly from two OpenFOAM
+/// `surfaceFieldValue` `.dat` files and an optional solver log (no 3-grid GCI inputs required).
+pub fn verify_cfd_flux_native(
+    inlet_flux_text: &str,
+    outlet_flux_text: &str,
+    col_idx: usize,
+    solver_log_text: Option<&str>,
+    config: CfdContractConfig,
+) -> GateReceipt {
+    let mut inp = CfdVerifier::input_from_logs(None, solver_log_text, 0.0);
+    if let Some((qi, qo)) = parse_openfoam_flux_pair(inlet_flux_text, outlet_flux_text, col_idx) {
+        inp.signed_flux_in = Some(qi);
+        inp.signed_flux_out = Some(qo);
+    } else {
+        inp.signed_flux_in = Some(f64::NAN);
+        inp.signed_flux_out = Some(f64::NAN);
+    }
+    let mut raw = Vec::new();
+    raw.extend_from_slice(inlet_flux_text.as_bytes());
+    raw.extend_from_slice(outlet_flux_text.as_bytes());
+    if let Some(st) = solver_log_text {
+        raw.extend_from_slice(st.as_bytes());
+    }
+    inp.raw_payload_bytes = Some(raw);
+    CfdVerifier::new(config).verify(&inp)
 }
 
 /// Build a native disk-parsed CFD receipt from three OpenFOAM `postProcessing/` QoI files,
@@ -321,12 +384,12 @@ pub fn verify_cfd_gci_native(
         refinement_ratio_r,
     });
     if let (Some(it), Some(ot)) = (inlet_flux_text, outlet_flux_text) {
-        if let Some((mi, mo)) = parse_openfoam_flux_pair(it, ot, col_idx) {
-            inp.mass_flow_in = Some(mi);
-            inp.mass_flow_out = Some(mo);
+        if let Some((qi, qo)) = parse_openfoam_flux_pair(it, ot, col_idx) {
+            inp.signed_flux_in = Some(qi);
+            inp.signed_flux_out = Some(qo);
         } else {
-            inp.mass_flow_in = Some(f64::NAN);
-            inp.mass_flow_out = Some(f64::NAN);
+            inp.signed_flux_in = Some(f64::NAN);
+            inp.signed_flux_out = Some(f64::NAN);
         }
     }
     let mut raw = Vec::new();
@@ -662,24 +725,40 @@ impl VerifierGate<CfdInput> for CfdVerifier {
             }
         }
 
-        // Check 8: Mass-flux conservation (scale-aware for microfluidic regimes & NaN-safe)
-        if let (Some(m_in), Some(m_out)) = (input.mass_flow_in, input.mass_flow_out) {
+        // Check 8: Mass-flux conservation (signed outward-normal preferred; scale-invariant & NaN-safe)
+        if let (Some(qi), Some(qo)) = (input.signed_flux_in, input.signed_flux_out) {
             checks_run += 1;
-            let rel_err = if !m_in.is_finite() || !m_out.is_finite() {
+            let pre_ok = openfoam_signed_flux_precheck_ok(qi, qo, self.config.max_mass_imbalance_ratio);
+            let rel_err = openfoam_signed_flux_imbalance(qi, qo);
+            metrics.push(("signed_flux_in".to_string(), qi));
+            metrics.push(("signed_flux_out".to_string(), qo));
+            metrics.push(("mass_imbalance_ratio".to_string(), rel_err));
+            if !pre_ok || !cfd_scalar_metric_ok(rel_err, 0.0, self.config.max_mass_imbalance_ratio) {
+                violations.push(Violation::hard_metric(
+                    "CFD_MASS_CONSERVATION_BREACH",
+                    "Signed patch-flux imbalance (|q_in + q_out| / max(|q_in|, |q_out|)) exceeds conservation limit or has identical sign (mass source/sink).",
+                    rel_err,
+                    self.config.max_mass_imbalance_ratio,
+                    "ratio",
+                ));
+            }
+        } else if let (Some(m_in), Some(m_out)) = (input.mass_flow_in, input.mass_flow_out) {
+            checks_run += 1;
+            let rel_err = if !m_in.is_finite() || !m_out.is_finite() || m_in < 0.0 || m_out < 0.0 {
                 f64::NAN
             } else {
                 let scale = m_in.abs().max(m_out.abs());
                 if scale == 0.0 {
                     0.0
                 } else {
-                    (m_in - m_out).abs() / scale.max(1.0e-30)
+                    ((m_in / scale) - (m_out / scale)).abs()
                 }
             };
             metrics.push(("mass_imbalance_ratio".to_string(), rel_err));
             if !cfd_scalar_metric_ok(rel_err, 0.0, self.config.max_mass_imbalance_ratio) {
                 violations.push(Violation::hard_metric(
                     "CFD_MASS_CONSERVATION_BREACH",
-                    "Inlet-outlet mass flux imbalance exceeds conservation limit.",
+                    "Inlet-outlet mass flux imbalance exceeds conservation limit (or contains negative/non-finite magnitude).",
                     rel_err,
                     self.config.max_mass_imbalance_ratio,
                     "ratio",
@@ -923,6 +1002,25 @@ mod kani_proofs {
             assert!(fs.is_finite() && fs > 0.0);
             assert!(max_gci.is_finite() && max_gci >= 0.0);
             assert!((fine >= medium && medium >= coarse) || (fine <= medium && medium <= coarse));
+        }
+    }
+
+    #[kani::proof]
+    fn proof_openfoam_signed_flux_rejects_same_sign_source() {
+        let q_in: f64 = kani::any();
+        let q_out: f64 = kani::any();
+        let max_imb: f64 = kani::any();
+        if openfoam_signed_flux_precheck_ok(q_in, q_out, max_imb) {
+            assert!(q_in.is_finite() && q_out.is_finite() && max_imb.is_finite() && max_imb >= 0.0);
+            if q_in != 0.0 && q_out != 0.0 {
+                assert!(q_in.is_sign_positive() != q_out.is_sign_positive());
+            }
+        }
+        // Explicitly confirm same-sign non-zero pairs are always rejected even with huge tolerance
+        if q_in.is_finite() && q_out.is_finite() && q_in != 0.0 && q_out != 0.0
+            && q_in.is_sign_positive() == q_out.is_sign_positive()
+        {
+            assert!(!openfoam_signed_flux_precheck_ok(q_in, q_out, max_imb));
         }
     }
 }

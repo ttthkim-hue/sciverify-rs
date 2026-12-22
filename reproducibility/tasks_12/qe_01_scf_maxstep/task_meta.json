@@ -1,0 +1,14 @@
+{
+  "task_id": "qe_01_scf_maxstep",
+  "domain": "dft",
+  "solver": "qe_pw",
+  "input_file": "pw.in",
+  "output_file": "pw.out",
+  "goal": "Run diamond Si SCF calculation to clean electronic convergence (<=1e-6 Ry accuracy, converged energy, JOB DONE).",
+  "cmd": "mkdir -p tmp && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' /root/opt/qe-7.6-cpu-gcc13-openmpi416/bin/pw.x < pw.in > pw.out 2>&1 || true",
+  "verify_args": {
+    "domain": "dft",
+    "file": "pw.out"
+  },
+  "is_healthy_control": false
+}

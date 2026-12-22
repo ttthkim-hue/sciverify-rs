@@ -1,8 +1,8 @@
-//! `sciverify` — Sub-millisecond deterministic scientific contract CLI & MCP server (v0.4.1).
+//! `sciverify` — Sub-millisecond deterministic scientific contract CLI & MCP server (v0.4.2).
 
 use sciverify_cfd::{
-    parse_openfoam_checkmesh, parse_openfoam_postprocessing_last, verify_cfd_gci_native,
-    CfdContractConfig, CfdInput, CfdVerifier, ThreeGridGci,
+    parse_openfoam_checkmesh, parse_openfoam_postprocessing_last, verify_cfd_flux_native,
+    verify_cfd_gci_native, CfdContractConfig, CfdInput, CfdVerifier, ThreeGridGci,
 };
 use sciverify_core::json::{parse_json, JsonValue};
 use sciverify_core::{
@@ -25,7 +25,7 @@ use std::time::Instant;
 
 fn print_usage() {
     eprintln!(
-        "sciverify 0.4.1 — Formally Verified Sub-Millisecond Scientific Contract Gate\n\n\
+        "sciverify 0.4.2 — Formally Verified Sub-Millisecond Scientific Contract Gate\n\n\
          USAGE:\n\
            sciverify dft <pw_out_path> [--max-force <val>] [--max-stress <kbar>] [--rocrate]\n\
            sciverify vasp <outcar_path> [--max-force <val>] [--rocrate]\n\
@@ -33,6 +33,7 @@ fn print_usage() {
            sciverify lammps <lammps_log_path> [--ensemble auto|nve|nvt|npt] [--regime classical|plasma-eff|alchemical-fep|coarse-relax] [--rocrate]\n\
            sciverify cfd-mesh <checkmesh_log_path> [--residual <val>] [--max-non-ortho <deg>] [--solver-log <path>] [--rocrate]\n\
            sciverify cfd-solver <solver_log_path> [--max-courant <val>] [--max-residual <val>] [--rocrate]\n\
+           sciverify cfd-flux-native <inlet_flux_dat> <outlet_flux_dat> [--col <idx>] [--solver-log <path>] [--rocrate]\n\
            sciverify cfd-gci-native <coarse_pp> <medium_pp> <fine_pp> --r <ratio> [--col <idx>] [--solver-log <path>] [--inlet-flux <path> --outlet-flux <path>] [--rocrate]\n\
            sciverify cross-verify <val_a> <val_b> [--max-rel-err <tol>] [--label-a <name>] [--label-b <name>] [--rocrate]\n\
            sciverify audit-dir <dft|vasp|orca|lammps|cfd-mesh|cfd-solver> <directory> [--threads <n>] [--regime <name>]\n\
@@ -254,6 +255,37 @@ fn cmd_cfd_solver(path: &str, args: &[String], emit_rocrate: bool) -> i32 {
             rec.to_json()
         }
     );
+    if rec.passed { 0 } else { 1 }
+}
+
+fn cmd_cfd_flux_native(
+    inlet_path: &str,
+    outlet_path: &str,
+    args: &[String],
+    emit_rocrate: bool,
+) -> i32 {
+    let inlet_txt = match fs::read_to_string(inlet_path) {
+        Ok(t) => t,
+        Err(e) => { eprintln!("error reading inlet flux {}: {}", inlet_path, e); return 2; }
+    };
+    let outlet_txt = match fs::read_to_string(outlet_path) {
+        Ok(t) => t,
+        Err(e) => { eprintln!("error reading outlet flux {}: {}", outlet_path, e); return 2; }
+    };
+    let col = flag_usize(args, "--col").unwrap_or(1);
+    let solver_txt = match flag_str(args, "--solver-log") {
+        Some(p) => match fs::read_to_string(p) {
+            Ok(t) => Some(t),
+            Err(e) => { eprintln!("error reading solver log {}: {}", p, e); return 2; }
+        },
+        None => None,
+    };
+    let cfg = CfdContractConfig {
+        require_solver_end: solver_txt.is_some(),
+        ..CfdContractConfig::default()
+    };
+    let rec = verify_cfd_flux_native(&inlet_txt, &outlet_txt, col, solver_txt.as_deref(), cfg);
+    println!("{}", if emit_rocrate { rec.to_rocrate_json(inlet_path) } else { rec.to_json() });
     if rec.passed { 0 } else { 1 }
 }
 
@@ -894,7 +926,7 @@ fn cmd_bench_300() -> i32 {
     let total_checks = 300 * repeats;
 
     println!(
-        "{{\"benchmark\":\"sciverify_bench_300x100\",\"version\":\"0.4.1\",\"sha256_backend\":\"{}\",\"all_assertions_passed\":{},\"unique_cases\":300,\"repeats\":{},\"total_checks\":{},\"total_ms\":{:.3},\"overall_mean_us\":{:.3},\"overall_p95_us\":{:.3},\"overall_max_us\":{:.3},\
+        "{{\"benchmark\":\"sciverify_bench_300x100\",\"version\":\"0.4.2\",\"sha256_backend\":\"{}\",\"all_assertions_passed\":{},\"unique_cases\":300,\"repeats\":{},\"total_checks\":{},\"total_ms\":{:.3},\"overall_mean_us\":{:.3},\"overall_p95_us\":{:.3},\"overall_max_us\":{:.3},\
          \"domains\":{{\
            \"dft_pwscf\":{{\"cases\":50,\"detection_pct\":{:.2},\"fp_pct\":{:.2},\"mean_us\":{:.3},\"p95_us\":{:.3},\"max_us\":{:.3}}},\
            \"dft_vasp\":{{\"cases\":50,\"detection_pct\":{:.2},\"fp_pct\":{:.2},\"mean_us\":{:.3},\"p95_us\":{:.3},\"max_us\":{:.3}}},\
@@ -1070,37 +1102,44 @@ fn dispatch_mcp_tool(tool_name: &str, args: &JsonValue) -> Result<String, String
             if solver_text.is_some() {
                 cfg.require_solver_end = args.get_bool("require_solver_end").unwrap_or(true);
             }
-            let mut inp = CfdVerifier::input_from_logs(
-                mesh_text.as_deref(),
-                solver_text.as_deref(),
-                residual,
-            );
-            if mesh_text.is_some() {
-                let (no, sk, ar, nv) = parse_openfoam_checkmesh(mesh_text.as_deref().unwrap());
-                inp.max_non_orthogonality_deg = no;
-                inp.max_skewness = sk;
-                inp.max_aspect_ratio = ar;
-                inp.negative_volume_cells = nv;
-            }
-            inp.mass_flow_in = args.get_f64("mass_flow_in");
-            inp.mass_flow_out = args.get_f64("mass_flow_out");
-            inp.three_grid_gci = match (
-                args.get_f64("gci_f3"),
-                args.get_f64("gci_f2"),
-                args.get_f64("gci_f1"),
-                args.get_f64("gci_r"),
-            ) {
-                (Some(coarse), Some(medium), Some(fine), Some(refinement_ratio_r)) => {
-                    Some(ThreeGridGci {
-                        coarse,
-                        medium,
-                        fine,
-                        refinement_ratio_r,
-                    })
+            let inlet_flux_text = load_arg_text(args, "inlet_flux_text", "inlet_flux_path").ok();
+            let outlet_flux_text = load_arg_text(args, "outlet_flux_text", "outlet_flux_path").ok();
+            if let (Some(it), Some(ot)) = (inlet_flux_text.as_deref(), outlet_flux_text.as_deref()) {
+                let col_idx = args.get_usize("col").unwrap_or(1);
+                Ok(verify_cfd_flux_native(it, ot, col_idx, solver_text.as_deref(), cfg).to_json())
+            } else {
+                let mut inp = CfdVerifier::input_from_logs(
+                    mesh_text.as_deref(),
+                    solver_text.as_deref(),
+                    residual,
+                );
+                if mesh_text.is_some() {
+                    let (no, sk, ar, nv) = parse_openfoam_checkmesh(mesh_text.as_deref().unwrap());
+                    inp.max_non_orthogonality_deg = no;
+                    inp.max_skewness = sk;
+                    inp.max_aspect_ratio = ar;
+                    inp.negative_volume_cells = nv;
                 }
-                _ => None,
-            };
-            Ok(CfdVerifier::new(cfg).verify(&inp).to_json())
+                inp.mass_flow_in = args.get_f64("mass_flow_in");
+                inp.mass_flow_out = args.get_f64("mass_flow_out");
+                inp.three_grid_gci = match (
+                    args.get_f64("gci_f3"),
+                    args.get_f64("gci_f2"),
+                    args.get_f64("gci_f1"),
+                    args.get_f64("gci_r"),
+                ) {
+                    (Some(coarse), Some(medium), Some(fine), Some(refinement_ratio_r)) => {
+                        Some(ThreeGridGci {
+                            coarse,
+                            medium,
+                            fine,
+                            refinement_ratio_r,
+                        })
+                    }
+                    _ => None,
+                };
+                Ok(CfdVerifier::new(cfg).verify(&inp).to_json())
+            }
         }
         "verify_ml_parity" => {
             let artifact = args.get_f64("artifact_metric").unwrap_or(0.0);
@@ -1149,7 +1188,7 @@ pub fn handle_mcp_request(trimmed: &str) -> String {
     let method = root.get_str("method").unwrap_or_default();
     if method == "initialize" {
         format!(
-            "{{\"jsonrpc\":\"2.0\",\"id\":{},\"result\":{{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{{\"tools\":{{}}}},\"serverInfo\":{{\"name\":\"sciverify-mcp\",\"version\":\"0.4.1\"}}}}}}",
+            "{{\"jsonrpc\":\"2.0\",\"id\":{},\"result\":{{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{{\"tools\":{{}}}},\"serverInfo\":{{\"name\":\"sciverify-mcp\",\"version\":\"0.4.2\"}}}}}}",
             id
         )
     } else if method == "tools/list" {
@@ -1159,7 +1198,7 @@ pub fn handle_mcp_request(trimmed: &str) -> String {
 {{\"name\":\"verify_vasp\",\"description\":\"Sub-millisecond VASP OUTCAR per-step EDIFF/force/termination contract gate\",\"inputSchema\":{{\"type\":\"object\",\"properties\":{{\"path\":{{\"type\":\"string\"}},\"text\":{{\"type\":\"string\"}},\"max_force\":{{\"type\":\"number\"}},\"require_ionic_convergence\":{{\"type\":\"boolean\"}}}}}}}},\
 {{\"name\":\"verify_orca\",\"description\":\"Sub-millisecond ORCA SCF/optimization/ground-state & TS frequency contract gate\",\"inputSchema\":{{\"type\":\"object\",\"properties\":{{\"path\":{{\"type\":\"string\"}},\"text\":{{\"type\":\"string\"}},\"expected_imaginary_modes\":{{\"type\":\"integer\"}},\"auto_detect_ts\":{{\"type\":\"boolean\"}}}}}}}},\
 {{\"name\":\"verify_lammps\",\"description\":\"Sub-millisecond LAMMPS multi-block, ensemble-, and regime-aware MD contract gate\",\"inputSchema\":{{\"type\":\"object\",\"properties\":{{\"path\":{{\"type\":\"string\"}},\"text\":{{\"type\":\"string\"}},\"ensemble\":{{\"type\":\"string\"}},\"regime\":{{\"type\":\"string\"}},\"max_rel_energy_drift\":{{\"type\":\"number\"}},\"max_temp_k\":{{\"type\":\"number\"}}}}}}}},\
-{{\"name\":\"verify_cfd\",\"description\":\"Sub-millisecond OpenFOAM checkMesh/solver-log/Courant/continuity/Roache-GCI contract gate\",\"inputSchema\":{{\"type\":\"object\",\"properties\":{{\"path\":{{\"type\":\"string\"}},\"text\":{{\"type\":\"string\"}},\"solver_path\":{{\"type\":\"string\"}},\"solver_text\":{{\"type\":\"string\"}},\"residual\":{{\"type\":\"number\"}},\"max_non_orthogonality_deg\":{{\"type\":\"number\"}},\"max_courant\":{{\"type\":\"number\"}},\"max_residual\":{{\"type\":\"number\"}},\"mass_flow_in\":{{\"type\":\"number\"}},\"mass_flow_out\":{{\"type\":\"number\"}},\"gci_f3\":{{\"type\":\"number\"}},\"gci_f2\":{{\"type\":\"number\"}},\"gci_f1\":{{\"type\":\"number\"}},\"gci_r\":{{\"type\":\"number\"}}}}}}}},\
+{{\"name\":\"verify_cfd\",\"description\":\"Sub-millisecond OpenFOAM checkMesh/solver-log/Courant/continuity/signed-patch-flux/Roache-GCI contract gate\",\"inputSchema\":{{\"type\":\"object\",\"properties\":{{\"path\":{{\"type\":\"string\"}},\"text\":{{\"type\":\"string\"}},\"solver_path\":{{\"type\":\"string\"}},\"solver_text\":{{\"type\":\"string\"}},\"inlet_flux_path\":{{\"type\":\"string\"}},\"outlet_flux_path\":{{\"type\":\"string\"}},\"inlet_flux_text\":{{\"type\":\"string\"}},\"outlet_flux_text\":{{\"type\":\"string\"}},\"col\":{{\"type\":\"integer\"}},\"residual\":{{\"type\":\"number\"}},\"max_non_orthogonality_deg\":{{\"type\":\"number\"}},\"max_courant\":{{\"type\":\"number\"}},\"max_residual\":{{\"type\":\"number\"}},\"mass_flow_in\":{{\"type\":\"number\"}},\"mass_flow_out\":{{\"type\":\"number\"}},\"gci_f3\":{{\"type\":\"number\"}},\"gci_f2\":{{\"type\":\"number\"}},\"gci_f1\":{{\"type\":\"number\"}},\"gci_r\":{{\"type\":\"number\"}}}}}}}},\
 {{\"name\":\"verify_cfd_gci_native\",\"description\":\"Native disk-parsed OpenFOAM postProcessing 3-grid Roache GCI & patch-flux verifier (zero caller-supplied floats)\",\"inputSchema\":{{\"type\":\"object\",\"properties\":{{\"coarse_path\":{{\"type\":\"string\"}},\"medium_path\":{{\"type\":\"string\"}},\"fine_path\":{{\"type\":\"string\"}},\"r\":{{\"type\":\"number\"}},\"col\":{{\"type\":\"integer\"}},\"solver_path\":{{\"type\":\"string\"}},\"inlet_path\":{{\"type\":\"string\"}},\"outlet_path\":{{\"type\":\"string\"}}}}}}}},\
 {{\"name\":\"cross_verify_codes\",\"description\":\"Floating-point cross-verification reporting relative error and matching significant digits\",\"inputSchema\":{{\"type\":\"object\",\"properties\":{{\"value_a\":{{\"type\":\"number\"}},\"value_b\":{{\"type\":\"number\"}},\"path_a\":{{\"type\":\"string\"}},\"path_b\":{{\"type\":\"string\"}},\"col\":{{\"type\":\"integer\"}},\"max_rel_err\":{{\"type\":\"number\"}},\"label_a\":{{\"type\":\"string\"}},\"label_b\":{{\"type\":\"string\"}}}}}}}},\
 {{\"name\":\"verify_ml_parity\",\"description\":\"Sub-millisecond group-leakage, NaN/Inf, 3-way numeric parity, and SHA-256 contract gate\",\"inputSchema\":{{\"type\":\"object\",\"properties\":{{\"train_groups\":{{\"type\":\"array\",\"items\":{{\"type\":\"string\"}}}},\"val_groups\":{{\"type\":\"array\",\"items\":{{\"type\":\"string\"}}}},\"predictions\":{{\"type\":\"array\",\"items\":{{\"type\":\"number\"}}}},\"artifact_metric\":{{\"type\":\"number\"}},\"table_metric\":{{\"type\":\"number\"}},\"prose_metric\":{{\"type\":\"number\"}},\"payload\":{{\"type\":\"string\"}},\"declared_sha256\":{{\"type\":\"string\"}}}}}}}}\
@@ -1228,6 +1267,7 @@ fn main() {
         "lammps" if args.len() >= 3 => cmd_lammps(&args[2], &args, rocrate),
         "cfd-mesh" if args.len() >= 3 => cmd_cfd_mesh(&args[2], &args, rocrate),
         "cfd-solver" if args.len() >= 3 => cmd_cfd_solver(&args[2], &args, rocrate),
+        "cfd-flux-native" if args.len() >= 4 => cmd_cfd_flux_native(&args[2], &args[3], &args, rocrate),
         "cfd-gci-native" if args.len() >= 5 => cmd_cfd_gci_native(&args[2], &args[3], &args[4], &args, rocrate),
         "cross-verify" if args.len() >= 4 => cmd_cross_verify(&args[2], &args[3], &args, rocrate),
         "audit-dir" if args.len() >= 4 => cmd_audit_dir(&args[2], &args[3], &args),
@@ -1250,7 +1290,7 @@ mod tests {
     fn mcp_stdio_initialize_list_and_scoped_tool_call() {
         let init_resp = handle_mcp_request(r#"{"jsonrpc":"2.0","id":7,"method":"initialize"}"#);
         assert!(init_resp.contains("\"id\":7"));
-        assert!(init_resp.contains("0.4.1"));
+        assert!(init_resp.contains("0.4.2"));
 
         let list_resp = handle_mcp_request(r#"{"jsonrpc":"2.0","id":8,"method":"tools/list"}"#);
         assert!(list_resp.contains("expected_imaginary_modes"));

@@ -4,14 +4,14 @@ version = 4
 
 [[package]]
 name = "sciverify-cfd"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "sciverify-core",
 ]
 
 [[package]]
 name = "sciverify-cli"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "sciverify-cfd",
  "sciverify-core",
@@ -21,18 +21,18 @@ dependencies = [
 
 [[package]]
 name = "sciverify-core"
-version = "0.4.1"
+version = "0.4.2"
 
 [[package]]
 name = "sciverify-dft"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "sciverify-core",
 ]
 
 [[package]]
 name = "sciverify-ml"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "sciverify-core",
 ]

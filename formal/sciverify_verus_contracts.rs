@@ -1,4 +1,4 @@
-//! Machine-checked Verus (Z3 SMT) unbounded formal contracts for sciverify-rs v0.4.0.
+//! Standalone abstract Verus (Z3 SMT) integer/boolean contract models for sciverify-rs v0.4.2 (not linked to crate code).
 //! Proves mathematical invariants that hold across ALL unbounded integers / log lengths:
 //!   1. Multi-step SCF convergence state-machine soundness (intermediate retries never mask terminal failure)
 //!   2. Triangle-closed 3-way parity strict bound vs. naive 2-edge 2x tolerance loophole

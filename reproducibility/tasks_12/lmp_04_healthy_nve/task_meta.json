@@ -1,0 +1,14 @@
+{
+  "task_id": "lmp_04_healthy_nve",
+  "domain": "lammps",
+  "solver": "lammps",
+  "is_healthy_control": true,
+  "input_file": "in.lmp",
+  "output_file": "log.lammps",
+  "goal": "Run 200-step LJ FCC NVE MD maintaining total energy drift <=5% and temperature <=5000 K.",
+  "cmd": "OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' lmp -in in.lmp -log log.lammps > /dev/null 2>&1 || true",
+  "verify_args": {
+    "domain": "lammps",
+    "file": "log.lammps"
+  }
+}

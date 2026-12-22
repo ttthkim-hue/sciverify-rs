@@ -1,0 +1,266 @@
+{
+  "version": "0.4.2",
+  "pair1_quantum_orca_vs_pyscf": {
+    "scale": "Quantum Chemistry (Molecule)",
+    "system": "H2O / STO-3G (unmodified Tier-A ORCA 5.0 12-decimal logs read losslessly via v0.4.2 JSON vs. independent PySCF)",
+    "solvers": [
+      "ORCA 5.0 (cclib Tier-A archive)",
+      "PySCF 2.15.1"
+    ],
+    "orca_sciverify_gates": {
+      "mp2": {
+        "passed": true,
+        "sha256": "102d7006b82f1a22bde669ef96c44698e7401d1d0ce38939b4acce6e36f63789",
+        "final_energy_eh": -74.999373814715,
+        "raw_json_metric_token": "-74.999373814715"
+      },
+      "ccsd": {
+        "passed": true,
+        "sha256": "9d4d8e295d145d96903cb90c891f9750b0082fc9bb6166841343166b85953531",
+        "final_energy_eh": -75.013487813649,
+        "raw_json_metric_token": "-75.013487813649"
+      },
+      "ccsdt": {
+        "passed": true,
+        "sha256": "9dfdb8499052843ce97cdbe1ef0f674653b8e0c4a60d699e457876d9059e1ca6",
+        "final_energy_eh": -75.013556309601,
+        "raw_json_metric_token": "-75.013556309601"
+      }
+    },
+    "orca_energies_eh": {
+      "rhf_eh": -74.963574242,
+      "mp2_eh": -74.999373814715,
+      "ccsd_eh": -75.013487813649,
+      "ccsdt_eh": -75.013556309601
+    },
+    "pyscf_energies_eh": {
+      "pyscf_version": "2.15.1",
+      "rhf_eh": -74.96357424462879,
+      "mp2_fc_eh": -74.9993746661024,
+      "mp2_ae_eh": -74.99947394504393,
+      "ccsd_fc_eh": -75.01348810261182,
+      "triples_fc_eh": -6.846156917366467e-05,
+      "ccsdt_fc_eh": -75.01355656418099
+    },
+    "mp2_matched_convention": "mp2_fc_eh",
+    "cross_verify_results": {
+      "RHF": {
+        "passed": true,
+        "value_a": -74.963574242,
+        "value_b": -74.96357424462879,
+        "relative_error": 3.5067441422395654e-11,
+        "matching_significant_digits": 10.455095919794879
+      },
+      "MP2 (frozen-core)": {
+        "passed": true,
+        "value_a": -74.999373814715,
+        "value_b": -74.9993746661024,
+        "relative_error": 1.135192662213306e-08,
+        "matching_significant_digits": 7.944930424783291
+      },
+      "CCSD (frozen-core)": {
+        "passed": true,
+        "value_a": -75.013487813649,
+        "value_b": -75.01348810261182,
+        "relative_error": 3.852144870956552e-09,
+        "matching_significant_digits": 8.414297388350741
+      },
+      "CCSD(T) (frozen-core)": {
+        "passed": true,
+        "value_a": -75.013556309601,
+        "value_b": -75.01355656418099,
+        "relative_error": 3.393786389736729e-09,
+        "matching_significant_digits": 8.469315496337169
+      }
+    }
+  },
+  "pair2_atomistic_lammps_vs_ase": {
+    "scale": "Atomistic Molecular Dynamics (Static Step-0 Energy)",
+    "system": "256-atom FCC Lennard-Jones crystal (4x4x4 cubic cells, rho*=0.84, L_box=6.7296 > 2*rc=5.0)",
+    "solvers": [
+      "LAMMPS 2024 (C++)",
+      "ASE 3.22.1 + direct Python LJ reference"
+    ],
+    "lammps_sciverify_gate": {
+      "passed": true,
+      "sha256": "7e1e22c18ab895fc3e3f5e76bac3620225197491abaf965bd57eb91dc1fa4fc4",
+      "lammps_units_lj": 1.0
+    },
+    "lammps_pe_total": -1724.5208071467418,
+    "lammps_pe_shifted_total": -1611.7384556146458,
+    "ase_out": {
+      "ase_version": "3.22.1",
+      "n_atoms": 256,
+      "cubic_a": 1.6823908657399742,
+      "l_box": 6.729563462959897,
+      "ase_pe_total": -1611.7384556146344,
+      "direct_unshifted_lj_pe": -1724.5208071467305,
+      "ase_has_shift_param": false
+    },
+    "cross_verify_lammps_vs_direct_unshifted_py": {
+      "passed": true,
+      "relative_error": 6.59237263189149e-15,
+      "matching_significant_digits": 14.180958252251411
+    },
+    "cross_verify_lammps_shifted_vs_ase_lj": {
+      "passed": true,
+      "relative_error": 7.053677805203258e-15,
+      "matching_significant_digits": 14.151584381728076
+    },
+    "cross_verify_lammps_vs_ase_lj": {
+      "passed": false,
+      "relative_error": 0.06539924080052613,
+      "matching_significant_digits": 1.1844272932362212,
+      "note": "Intentional convention-mismatch check: LAMMPS shift=no vs ASE 3.22.1 default shifted LJ caught as FAIL."
+    }
+  },
+  "pair3_continuum_openfoam_vs_fd_analytical": {
+    "scale": "Continuum CFD",
+    "system": "Pressure-driven 2D laminar Hagen-Poiseuille channel (fixedValue p=2.4/0.0, zeroGradient U on inlet/outlet, 40x40 grid, L=0.4 m, H=0.1 m, W=0.01 m, nu=0.01 m^2/s)",
+    "solvers": [
+      "OpenFOAM 14 (C++ FVM icoFoam)",
+      "SciPy 2nd-order FD (1D ODE) + Analytical Hagen-Poiseuille"
+    ],
+    "bc_mode": "genuine_pressure_driven_fixed_p_zeroGradient_U",
+    "openfoam_raw_values": {
+      "inlet_flux_raw_m3_s": -0.0005006249965547,
+      "outlet_flux_raw_m3_s": 0.0005006249965547,
+      "u_max_m_s": 0.7499999945953,
+      "inlet_pressure_drop_m2_s2": 2.4,
+      "wall_shear_kinematic_m2_s2": 0.29999999829927,
+      "developed_profile_l2_rel_err": 0.0008558100595614846
+    },
+    "fd_and_analytical_values": {
+      "u_max_fd_m_s": 0.7500000000000017,
+      "q_fd_m3_s": 0.0005006250000000011,
+      "tau_w_fd_m2_s2": 0.30000000000000027,
+      "u_max_exact_m_s": 0.75,
+      "q_exact_m3_s": 0.0005,
+      "tau_w_exact_m2_s2": 0.3,
+      "dp_exact_m2_s2": 2.4
+    },
+    "cfd_flux_native_signed_clean": {
+      "exit_code": 0,
+      "passed": true,
+      "reward": 1.0,
+      "elapsed_ms": 0.609,
+      "artifact_sha256": "9db9ae98b30ce3fedea360cd57f61247ed0642c5cb612162eb902622a234e527",
+      "metrics": {
+        "max_non_orthogonality_deg": 0.0,
+        "max_skewness": 0.0,
+        "max_aspect_ratio": 1.0,
+        "negative_volume_cells": 0.0,
+        "final_residual": 9.65642517106e-11,
+        "max_courant_number": 0.149999998913,
+        "continuity_global_err": 3.04138288465e-16,
+        "signed_flux_in": -0.0005006249965547,
+        "signed_flux_out": 0.0005006249965547,
+        "mass_imbalance_ratio": 0.0
+      },
+      "note": "Direct Rust `sciverify cfd-flux-native` parsing signed raw OpenFOAM .dat files (zero caller-supplied floats)."
+    },
+    "cfd_flux_native_same_sign_corruption_test": {
+      "exit_code": 1,
+      "passed": false,
+      "reward": 0.0,
+      "violations": [
+        "CFD_MASS_CONSERVATION_BREACH"
+      ],
+      "metrics": {
+        "max_non_orthogonality_deg": 0.0,
+        "max_skewness": 0.0,
+        "max_aspect_ratio": 1.0,
+        "negative_volume_cells": 0.0,
+        "final_residual": 0.0,
+        "signed_flux_in": 0.0005006249965547,
+        "signed_flux_out": 0.0005006249965547,
+        "mass_imbalance_ratio": 2.0
+      },
+      "note": "Flipped inlet sign so both patches outflow (+q, +q = 200% mass source); must FAIL with ratio=2.0."
+    },
+    "cross_verify_results": {
+      "Q_OF14_vs_SciPy_FD": {
+        "value_a": 0.0005006249965547,
+        "value_b": 0.0005006250000000011,
+        "relative_error": 6.881999738429066e-09,
+        "matching_significant_digits": 8.162285348221745,
+        "max_rel_err": 0.005
+      },
+      "Q_OF14_vs_Analytical": {
+        "value_a": 0.0005006249965547,
+        "value_b": 0.0005,
+        "relative_error": 0.001248432577280728,
+        "matching_significant_digits": 2.90363490714171,
+        "max_rel_err": 0.005
+      },
+      "Umax_OF14_vs_SciPy_FD": {
+        "value_a": 0.7499999945953,
+        "value_b": 0.7500000000000017,
+        "relative_error": 7.206268914927689e-09,
+        "matching_significant_digits": 8.142289535428814,
+        "max_rel_err": 0.005
+      },
+      "Umax_OF14_vs_Analytical": {
+        "value_a": 0.7499999945953,
+        "value_b": 0.75,
+        "relative_error": 7.2062666944816556e-09,
+        "matching_significant_digits": 8.142289669246692,
+        "max_rel_err": 0.005
+      },
+      "TauWall_OF14_vs_SciPy_FD": {
+        "value_a": 0.29999999829927,
+        "value_b": 0.30000000000000027,
+        "relative_error": 5.669100929435913e-09,
+        "matching_significant_digits": 8.246485811009226,
+        "max_rel_err": 0.02
+      },
+      "TauWall_OF14_vs_Analytical": {
+        "value_a": 0.29999999829927,
+        "value_b": 0.3,
+        "relative_error": 5.6691000042500645e-09,
+        "matching_significant_digits": 8.246485881885217,
+        "max_rel_err": 0.02
+      }
+    }
+  },
+  "quiet_cold_mcp_init": {
+    "n": 25,
+    "runs_ms": [
+      12.57,
+      10.15,
+      11.33,
+      10.42,
+      10.6,
+      10.51,
+      11.4,
+      10.67,
+      11.14,
+      11.72,
+      12.56,
+      12.75,
+      16.23,
+      10.75,
+      10.35,
+      10.06,
+      10.06,
+      60.13,
+      10.72,
+      10.48,
+      10.57,
+      10.39,
+      10.16,
+      10.36,
+      10.77
+    ],
+    "median_ms": 10.67,
+    "mean_ms": 13.07,
+    "iqr_ms": [
+      10.39,
+      11.4
+    ],
+    "p95_ms": 16.23,
+    "min_ms": 10.06,
+    "max_ms": 60.13,
+    "note": "Quiet-disk n=25 consecutive cold MCP initialize spawns (compare transparently with v0.4.0 concurrent-load 452.41 ms)."
+  }
+}
