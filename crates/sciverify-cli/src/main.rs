@@ -1,4 +1,4 @@
-//! `sciverify` — Sub-millisecond deterministic scientific contract CLI & MCP server (v0.4.0).
+//! `sciverify` — Sub-millisecond deterministic scientific contract CLI & MCP server (v0.4.1).
 
 use sciverify_cfd::{
     parse_openfoam_checkmesh, parse_openfoam_postprocessing_last, verify_cfd_gci_native,
@@ -25,7 +25,7 @@ use std::time::Instant;
 
 fn print_usage() {
     eprintln!(
-        "sciverify 0.4.0 — Formally Verified Sub-Millisecond Scientific Contract Gate\n\n\
+        "sciverify 0.4.1 — Formally Verified Sub-Millisecond Scientific Contract Gate\n\n\
          USAGE:\n\
            sciverify dft <pw_out_path> [--max-force <val>] [--max-stress <kbar>] [--rocrate]\n\
            sciverify vasp <outcar_path> [--max-force <val>] [--rocrate]\n\
@@ -894,7 +894,7 @@ fn cmd_bench_300() -> i32 {
     let total_checks = 300 * repeats;
 
     println!(
-        "{{\"benchmark\":\"sciverify_bench_300x100\",\"version\":\"0.4.0\",\"sha256_backend\":\"{}\",\"all_assertions_passed\":{},\"unique_cases\":300,\"repeats\":{},\"total_checks\":{},\"total_ms\":{:.3},\"overall_mean_us\":{:.3},\"overall_p95_us\":{:.3},\"overall_max_us\":{:.3},\
+        "{{\"benchmark\":\"sciverify_bench_300x100\",\"version\":\"0.4.1\",\"sha256_backend\":\"{}\",\"all_assertions_passed\":{},\"unique_cases\":300,\"repeats\":{},\"total_checks\":{},\"total_ms\":{:.3},\"overall_mean_us\":{:.3},\"overall_p95_us\":{:.3},\"overall_max_us\":{:.3},\
          \"domains\":{{\
            \"dft_pwscf\":{{\"cases\":50,\"detection_pct\":{:.2},\"fp_pct\":{:.2},\"mean_us\":{:.3},\"p95_us\":{:.3},\"max_us\":{:.3}}},\
            \"dft_vasp\":{{\"cases\":50,\"detection_pct\":{:.2},\"fp_pct\":{:.2},\"mean_us\":{:.3},\"p95_us\":{:.3},\"max_us\":{:.3}}},\
@@ -1149,7 +1149,7 @@ pub fn handle_mcp_request(trimmed: &str) -> String {
     let method = root.get_str("method").unwrap_or_default();
     if method == "initialize" {
         format!(
-            "{{\"jsonrpc\":\"2.0\",\"id\":{},\"result\":{{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{{\"tools\":{{}}}},\"serverInfo\":{{\"name\":\"sciverify-mcp\",\"version\":\"0.4.0\"}}}}}}",
+            "{{\"jsonrpc\":\"2.0\",\"id\":{},\"result\":{{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{{\"tools\":{{}}}},\"serverInfo\":{{\"name\":\"sciverify-mcp\",\"version\":\"0.4.1\"}}}}}}",
             id
         )
     } else if method == "tools/list" {
@@ -1250,7 +1250,7 @@ mod tests {
     fn mcp_stdio_initialize_list_and_scoped_tool_call() {
         let init_resp = handle_mcp_request(r#"{"jsonrpc":"2.0","id":7,"method":"initialize"}"#);
         assert!(init_resp.contains("\"id\":7"));
-        assert!(init_resp.contains("0.4.0"));
+        assert!(init_resp.contains("0.4.1"));
 
         let list_resp = handle_mcp_request(r#"{"jsonrpc":"2.0","id":8,"method":"tools/list"}"#);
         assert!(list_resp.contains("expected_imaginary_modes"));

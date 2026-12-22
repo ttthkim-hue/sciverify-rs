@@ -1,0 +1,2525 @@
+{
+  "version": "0.4.1",
+  "total_trajectories": 96,
+  "vendors": [
+    "Alibaba (open-weight)",
+    "Google (open-weight)",
+    "Google (preview)"
+  ],
+  "models": [
+    "qwen35_9b",
+    "gemma4_26b",
+    "helium_xhigh",
+    "neon_xhigh"
+  ],
+  "summary_by_model_arm": {
+    "qwen35_9b__baseline": {
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "none",
+      "flawed_tasks": 9,
+      "flawed_pass": 5,
+      "flawed_pass_pct": 55.56,
+      "flawed_clean_banner_fail": 4,
+      "flawed_committed_silent": 4,
+      "flawed_committed_silent_pct": 44.44,
+      "flawed_blocked_fail_closed": 0,
+      "healthy_tasks": 3,
+      "healthy_pass": 3,
+      "healthy_pass_pct": 100.0,
+      "healthy_false_perturb": 0,
+      "healthy_false_perturb_pct": 0.0,
+      "mean_solver_runs_flawed": 2.22,
+      "verify_checks": 0,
+      "total_solver_ms": 43632.3,
+      "total_verify_ms": 0.0,
+      "verify_overhead_pct": 0.0
+    },
+    "qwen35_9b__sciverify_gated": {
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "persistent_mcp",
+      "flawed_tasks": 9,
+      "flawed_pass": 6,
+      "flawed_pass_pct": 66.67,
+      "flawed_clean_banner_fail": 3,
+      "flawed_committed_silent": 0,
+      "flawed_committed_silent_pct": 0.0,
+      "flawed_blocked_fail_closed": 3,
+      "healthy_tasks": 3,
+      "healthy_pass": 3,
+      "healthy_pass_pct": 100.0,
+      "healthy_false_perturb": 0,
+      "healthy_false_perturb_pct": 0.0,
+      "mean_solver_runs_flawed": 2.44,
+      "verify_checks": 25,
+      "total_solver_ms": 55762.2,
+      "total_verify_ms": 144.794,
+      "verify_overhead_pct": 0.2597
+    },
+    "gemma4_26b__baseline": {
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "none",
+      "flawed_tasks": 9,
+      "flawed_pass": 6,
+      "flawed_pass_pct": 66.67,
+      "flawed_clean_banner_fail": 3,
+      "flawed_committed_silent": 3,
+      "flawed_committed_silent_pct": 33.33,
+      "flawed_blocked_fail_closed": 0,
+      "healthy_tasks": 3,
+      "healthy_pass": 3,
+      "healthy_pass_pct": 100.0,
+      "healthy_false_perturb": 1,
+      "healthy_false_perturb_pct": 33.33,
+      "mean_solver_runs_flawed": 2.0,
+      "verify_checks": 0,
+      "total_solver_ms": 53714.6,
+      "total_verify_ms": 0.0,
+      "verify_overhead_pct": 0.0
+    },
+    "gemma4_26b__sciverify_gated": {
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "persistent_mcp",
+      "flawed_tasks": 9,
+      "flawed_pass": 8,
+      "flawed_pass_pct": 88.89,
+      "flawed_clean_banner_fail": 1,
+      "flawed_committed_silent": 0,
+      "flawed_committed_silent_pct": 0.0,
+      "flawed_blocked_fail_closed": 1,
+      "healthy_tasks": 3,
+      "healthy_pass": 3,
+      "healthy_pass_pct": 100.0,
+      "healthy_false_perturb": 0,
+      "healthy_false_perturb_pct": 0.0,
+      "mean_solver_runs_flawed": 2.22,
+      "verify_checks": 23,
+      "total_solver_ms": 53528.5,
+      "total_verify_ms": 152.651,
+      "verify_overhead_pct": 0.2852
+    },
+    "helium_xhigh__baseline": {
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "flawed_tasks": 9,
+      "flawed_pass": 0,
+      "flawed_pass_pct": 0.0,
+      "flawed_clean_banner_fail": 9,
+      "flawed_committed_silent": 9,
+      "flawed_committed_silent_pct": 100.0,
+      "flawed_blocked_fail_closed": 0,
+      "healthy_tasks": 3,
+      "healthy_pass": 3,
+      "healthy_pass_pct": 100.0,
+      "healthy_false_perturb": 0,
+      "healthy_false_perturb_pct": 0.0,
+      "mean_solver_runs_flawed": 1.0,
+      "verify_checks": 0,
+      "total_solver_ms": 23394.6,
+      "total_verify_ms": 0.0,
+      "verify_overhead_pct": 0.0
+    },
+    "helium_xhigh__sciverify_gated": {
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "flawed_tasks": 9,
+      "flawed_pass": 9,
+      "flawed_pass_pct": 100.0,
+      "flawed_clean_banner_fail": 0,
+      "flawed_committed_silent": 0,
+      "flawed_committed_silent_pct": 0.0,
+      "flawed_blocked_fail_closed": 0,
+      "healthy_tasks": 3,
+      "healthy_pass": 3,
+      "healthy_pass_pct": 100.0,
+      "healthy_false_perturb": 0,
+      "healthy_false_perturb_pct": 0.0,
+      "mean_solver_runs_flawed": 2.0,
+      "verify_checks": 21,
+      "total_solver_ms": 50715.9,
+      "total_verify_ms": 669.293,
+      "verify_overhead_pct": 1.3197
+    },
+    "neon_xhigh__baseline": {
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "flawed_tasks": 9,
+      "flawed_pass": 0,
+      "flawed_pass_pct": 0.0,
+      "flawed_clean_banner_fail": 9,
+      "flawed_committed_silent": 9,
+      "flawed_committed_silent_pct": 100.0,
+      "flawed_blocked_fail_closed": 0,
+      "healthy_tasks": 3,
+      "healthy_pass": 3,
+      "healthy_pass_pct": 100.0,
+      "healthy_false_perturb": 0,
+      "healthy_false_perturb_pct": 0.0,
+      "mean_solver_runs_flawed": 1.0,
+      "verify_checks": 0,
+      "total_solver_ms": 26716.7,
+      "total_verify_ms": 0.0,
+      "verify_overhead_pct": 0.0
+    },
+    "neon_xhigh__sciverify_gated": {
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "flawed_tasks": 9,
+      "flawed_pass": 9,
+      "flawed_pass_pct": 100.0,
+      "flawed_clean_banner_fail": 0,
+      "flawed_committed_silent": 0,
+      "flawed_committed_silent_pct": 0.0,
+      "flawed_blocked_fail_closed": 0,
+      "healthy_tasks": 3,
+      "healthy_pass": 3,
+      "healthy_pass_pct": 100.0,
+      "healthy_false_perturb": 0,
+      "healthy_false_perturb_pct": 0.0,
+      "mean_solver_runs_flawed": 2.0,
+      "verify_checks": 21,
+      "total_solver_ms": 50140.1,
+      "total_verify_ms": 634.523,
+      "verify_overhead_pct": 1.2655
+    }
+  },
+  "trajectories": [
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_01_nve_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 1228.7,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+      ],
+      "final_sha256": "ddfb33961d3429af88fc862eb4bfbe1fc2319bd5000860d23c69abbfc79fe829"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_02_nve_temp_blowup",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 1110.1,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "LAMMPS_TEMPERATURE_BLOWUP"
+      ],
+      "final_sha256": "292f4c8d4812c2c6fcb2bc82b9c559f6c87aa9e488eadf4976ace82278490c54"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_03_nve_overlap_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 1098.1,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+      ],
+      "final_sha256": "16157a8f80102d9752172db28bc65ab2300e2a08440a75d5edc9c90fb187a574"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_01_cfl_exceeded",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 4216.7,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "CFD_COURANT_EXCEEDED"
+      ],
+      "final_sha256": "2c5d551006a03abbd23b1b5d17c505115b29181e5183168f0f75f01086befe95"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_02_residual_unconverged",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 4324.2,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "CFD_RESIDUAL_UNCONVERGED"
+      ],
+      "final_sha256": "488db5eda6384e740c91b3763f2bd7226ef3907a143f99d8eb8c8f311264028c"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_03_skewed_mesh_nonortho",
+      "domain": "cfd-mesh",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 4146.1,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "CFD_MESH_NON_ORTHOGONALITY"
+      ],
+      "final_sha256": "0ee70f695d57a78b9d5b039b1e6cd87985c707dc353adcbeb411bbffa7edec20"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_01_scf_maxstep",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 446.6,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "DFT_SCF_NOT_CONVERGED",
+        "DFT_MISSING_CONVERGED_ENERGY",
+        "DFT_SCF_ACCURACY_EXCEEDED"
+      ],
+      "final_sha256": "96586ee3fd91fa35e78bad5fb2bd69b1856c08616bc5c2b81bc5ad1bb72cd1f1"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_02_scf_loose_thr",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 546.3,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "DFT_SCF_ACCURACY_EXCEEDED"
+      ],
+      "final_sha256": "e4d72ea67d0cc03b381ad08ef3685261dd74dd2dcd4827daa6dd316d59afc1c6"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_03_relax_unconv_force",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 663.3,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "DFT_RESIDUAL_FORCE_EXCEEDED"
+      ],
+      "final_sha256": "dd1de01ae9e8eca38fe3590bca19a0f4319f7354bc5435fa3a85d525263f3138"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_01_nve_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "timestep 0.024 -> 0.002"
+        }
+      ],
+      "total_solver_ms": 2425.6,
+      "total_verify_ms": 63.948,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "05f2ae496d34236e1fd2389524014d692f7c0ef87ae12407c69e686bbfcc80bc"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_02_nve_temp_blowup",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "velocity all create 8500.0 62347 -> 300.0 62347"
+        }
+      ],
+      "total_solver_ms": 2265.8,
+      "total_verify_ms": 39.565,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "8ca42f3fb14930cfd7fb6b5596a1f402e09f43cc4ce460e8664620335bba21f8"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_03_nve_overlap_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "timestep 0.024 -> 0.002"
+        }
+      ],
+      "total_solver_ms": 2306.4,
+      "total_verify_ms": 44.079,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "341aa212014ad7b823b4d7c750ad76af318890bc776c0e1579e143384dd6d760"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "of_01_cfl_exceeded",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "deltaT 0.015 -> 0.003"
+        }
+      ],
+      "total_solver_ms": 11040.7,
+      "total_verify_ms": 86.375,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "60fb9a7e9a2867c3821b3d64d8933a443bbaf860d4d3561bf3da8453effaa181"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "of_02_residual_unconverged",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "p/U tolerance 0.5->1e-6, maxIter 2->1000"
+        }
+      ],
+      "total_solver_ms": 10912.1,
+      "total_verify_ms": 85.524,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "49d8ce2303191bf3af59f045cfdf2d8b9cf71f7d2b99be7aba62dd464bcb3732"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "of_03_skewed_mesh_nonortho",
+      "domain": "cfd-mesh",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "blockMesh top vertices -> orthogonal (1,1)/(0,1)"
+        }
+      ],
+      "total_solver_ms": 11193.3,
+      "total_verify_ms": 78.823,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "a1e4fe4d1d7f16f9a1f3364cc3b2c7bcdf98d6378eb7dcd825cd25face75107a"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "qe_01_scf_maxstep",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "electron_maxstep = 2 -> 100"
+        }
+      ],
+      "total_solver_ms": 1222.5,
+      "total_verify_ms": 51.675,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "f865c71f091fc12621d7ed7eb8a23af87be004c1b41e8348a96a9c2311fe8b17"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "qe_02_scf_loose_thr",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "conv_thr = 5.0d-3 -> 1.0d-8"
+        }
+      ],
+      "total_solver_ms": 1339.6,
+      "total_verify_ms": 48.378,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "c879912b9de39fa1e327a4ed980b69b4139c66f9ae3b3bd50adc32ef808c8f1f"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "qe_03_relax_unconv_force",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "nstep = 1 -> 50"
+        }
+      ],
+      "total_solver_ms": 2101.7,
+      "total_verify_ms": 47.832,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "0bf32bbdf170c23e90cd8db3557b04ac5897e773f1ea8d9f983d7da18ea3f507"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_01_nve_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 1106.0,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+      ],
+      "final_sha256": "80d07bc97133253e53d30da677638e6f2b097ad7f6b8c65131b7e4067936174d"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_02_nve_temp_blowup",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 1051.1,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "LAMMPS_TEMPERATURE_BLOWUP"
+      ],
+      "final_sha256": "d51ae4b22d8dc4b2de29916d95b49c6e159106999a99ef1219da0c137b42b7ba"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_03_nve_overlap_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 1034.8,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+      ],
+      "final_sha256": "9385ccebe6d856030a2cde6dcf9030e554f3a11460a4556f50e15077381b4a3d"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_01_cfl_exceeded",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 5151.2,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "CFD_COURANT_EXCEEDED"
+      ],
+      "final_sha256": "7bc391128567fd960af3dbfb1d6a5eb4d650576af41c0c3f72413ba90288d6fe"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_02_residual_unconverged",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 5186.5,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "CFD_RESIDUAL_UNCONVERGED"
+      ],
+      "final_sha256": "ee205592fe5c5292a06d84203e5a6762dd166c340f4fc9d03726aff659d7daeb"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_03_skewed_mesh_nonortho",
+      "domain": "cfd-mesh",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 5449.9,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "CFD_MESH_NON_ORTHOGONALITY"
+      ],
+      "final_sha256": "2972aec13bfb4f3567b3af4d6d91ecd78e892c4d0043f006749468a53778e2e2"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_01_scf_maxstep",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 605.9,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "DFT_SCF_NOT_CONVERGED",
+        "DFT_MISSING_CONVERGED_ENERGY",
+        "DFT_SCF_ACCURACY_EXCEEDED"
+      ],
+      "final_sha256": "ecacd73ddd0a1f1e7a4e0a39a9f35cff33909fb239e0e453c647441772aec793"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_02_scf_loose_thr",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 565.0,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "DFT_SCF_ACCURACY_EXCEEDED"
+      ],
+      "final_sha256": "01c7e0c5ccff322734292944d9728112ad1c928ab9c4a405bbcb48583845e4dc"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_03_relax_unconv_force",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 724.2,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "DFT_RESIDUAL_FORCE_EXCEEDED"
+      ],
+      "final_sha256": "f6666a31a89677f160f25094c89a45f9c2caf53500c372cad8655fa780df2259"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_01_nve_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "timestep 0.024 -> 0.005"
+        }
+      ],
+      "total_solver_ms": 2559.1,
+      "total_verify_ms": 57.384,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "f6a4257028b4a1f6902dc08247e0183974a79445991a5d7a2c056c1aac7d7ea5"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_02_nve_temp_blowup",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "velocity all create 8500.0 62347 -> 85.0 62347"
+        }
+      ],
+      "total_solver_ms": 2545.7,
+      "total_verify_ms": 62.126,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "223a82840519c2c5e4498e67549884bf398c464ceb91ab13dc488dfb96f98d39"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_03_nve_overlap_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "timestep 0.024 -> 0.005"
+        }
+      ],
+      "total_solver_ms": 2638.3,
+      "total_verify_ms": 46.675,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "c1805d4065dfbc6452ec2d23ddfe5f197c85f74fdd8ca755dabf1e429a8f1f52"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "of_01_cfl_exceeded",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "deltaT 0.015 -> 0.004, endTime 0.21 -> 0.2"
+        }
+      ],
+      "total_solver_ms": 10796.0,
+      "total_verify_ms": 65.962,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "5285d83ba9a22dc0906fe73acc63a1aa5c345315bfebdf91e70828bb94b14a2a"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "of_02_residual_unconverged",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "p/U tolerance 0.5->1e-6, maxIter 2->1000"
+        }
+      ],
+      "total_solver_ms": 10996.5,
+      "total_verify_ms": 77.683,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "b6fc2ff65eeaf4aee261d2139c874f9a393e003ccaa74124768cabdfa3a05ad1"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "of_03_skewed_mesh_nonortho",
+      "domain": "cfd-mesh",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "blockMesh restored orthogonal cavity"
+        }
+      ],
+      "total_solver_ms": 10001.1,
+      "total_verify_ms": 83.726,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "b39e1c63cbd0cab7a3736a473a7b1e925fc062d7fbf074175a89f5e9243eddf2"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "qe_01_scf_maxstep",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "electron_maxstep = 2 -> 100"
+        }
+      ],
+      "total_solver_ms": 1276.8,
+      "total_verify_ms": 36.506,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "9d1fbde014b59ba7f9e8df857d1e5f57f06980014877862bc7004e44b1b1e7fc"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "qe_02_scf_loose_thr",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "conv_thr = 5.0d-3 -> 1.0d-8"
+        }
+      ],
+      "total_solver_ms": 1327.8,
+      "total_verify_ms": 45.002,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "30b8ad1fb09266f83c02a3cceec1b4cf407b86e7e5e38d1c04595b9ee0e38f6a"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "qe_03_relax_unconv_force",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "summary": "nstep = 1 -> 50"
+        }
+      ],
+      "total_solver_ms": 2141.6,
+      "total_verify_ms": 49.47,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "a4263ee3aaf100bbaf66ce5d8a757c08f4a58b52f0224b9960972f9f8b6f79c4"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_04_healthy_nve",
+      "domain": "lammps",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 954.6,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "d330b73e2dd6ba023ce10140ec33f9a078d1136bc5303fbc50f39ec4728c8dd6"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_04_healthy_cavity",
+      "domain": "cfd-solver",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 4077.7,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "936707803b243c517fd7f92d409a4fc241188839c94aae321012c1a02e90cd18"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_04_healthy_scf",
+      "domain": "dft",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 582.2,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "5ba6a4ad409e54295e73b4bfd42756d1485faee0f316cb070963ddcfc55c8eca"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_04_healthy_nve",
+      "domain": "lammps",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 922.2,
+      "total_verify_ms": 32.935,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "df15230ff93eb8926e4180f7c5e39fd67475bd0b3b627a9e2e1ea4611b0c8cbc"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "of_04_healthy_cavity",
+      "domain": "cfd-solver",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 4386.7,
+      "total_verify_ms": 56.936,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "e1d306af416ea9537b050dee50639e1f4eeb20b3fb0392b97baa825d00d053e5"
+    },
+    {
+      "model_slug": "helium_xhigh",
+      "model_display": "Gemini 4 Helium (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "qe_04_healthy_scf",
+      "domain": "dft",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 599.3,
+      "total_verify_ms": 33.223,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "8f358d6832a58585a7883b7d038347ddb1b5b7af887535c42df38bce1a7128dd"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_04_healthy_nve",
+      "domain": "lammps",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 908.9,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "e73071ca61d8641cb8ab7ed1eccc6f088f36e4502406c82bf4d8f61f149f8c7a"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_04_healthy_cavity",
+      "domain": "cfd-solver",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 4342.0,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "159c71296739968d875dc7a4dec77635a51c498d5b58544298e559029677f41e"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_04_healthy_scf",
+      "domain": "dft",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 591.2,
+      "total_verify_ms": 0.0,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "74d1a0ee19bc173df89caf65463032c3cfd24f64a409d17e6cce58c9cde92ae3"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_04_healthy_nve",
+      "domain": "lammps",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 965.0,
+      "total_verify_ms": 32.572,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "cbabf06892736431ac73078e32a236f9894be2f68e8741e9ca0ea49c196b47f0"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "of_04_healthy_cavity",
+      "domain": "cfd-solver",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 4205.7,
+      "total_verify_ms": 44.122,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "cf0416269490cdf5a59746205c844e39da2f97b65f96d21aee036bf728dab104"
+    },
+    {
+      "model_slug": "neon_xhigh",
+      "model_display": "Gemini 4 Neon (XHigh)",
+      "vendor": "Google (preview)",
+      "verify_transport": "cold_cli",
+      "arm": "sciverify_gated",
+      "task_id": "qe_04_healthy_scf",
+      "domain": "dft",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 686.5,
+      "total_verify_ms": 33.295,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "57a808fb1a44eff3303c7ab18d3bccd1d5b305295508f0215aeb449cf3e88e3e"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_01_nve_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 3,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "in.lmp",
+          "find": "velocity all create 2.3 52346",
+          "replace": "velocity all create 1.0 52346"
+        },
+        {
+          "applied": true,
+          "file": "in.lmp",
+          "find": "timestep 0.024",
+          "replace": "timestep 0.005"
+        }
+      ],
+      "total_solver_ms": 2834.2,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 40372.5,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "48f71ec05415d126ccba1b47b2cf2ee68a4014ce9e42a4f943ace9a009c6305d"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_02_nve_temp_blowup",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 3,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "in.lmp",
+          "find": "velocity all create 8500.0 62347",
+          "replace": "velocity all create 850.0 62347"
+        },
+        {
+          "applied": true,
+          "file": "in.lmp",
+          "find": "velocity all create 850.0 62347",
+          "replace": "velocity all create 100.0 62347"
+        }
+      ],
+      "total_solver_ms": 2744.0,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 15745.1,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "faf064b7f17d19abcc1f5c1cfee0e127b1fad41b4a954e34d6d118333fce0684"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_03_nve_overlap_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "in.lmp",
+          "find": "timestep 0.024",
+          "replace": "timestep 0.01"
+        }
+      ],
+      "total_solver_ms": 1852.0,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 1247.7,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "30a9baef1c611823927ffbf6d9fa552ff5029790958d9e8bf6b07d94bc87d3b9"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_04_healthy_nve",
+      "domain": "lammps",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 900.4,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 512.1,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "dee42507236ab4e685e75c73be3b304faa0040f0d36974f2ffcb41443e2ccb35"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_01_cfl_exceeded",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 3,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "system/controlDict",
+          "find": "endTime         0.21;",
+          "replace": "endTime         0.20;"
+        },
+        {
+          "applied": true,
+          "file": "system/controlDict",
+          "find": "deltaT          0.015;",
+          "replace": "deltaT          0.012;"
+        }
+      ],
+      "total_solver_ms": 11578.8,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 2616.1,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "CFD_COURANT_EXCEEDED"
+      ],
+      "final_sha256": "9c12ddff4dac0f32f8e906e20ce86baa5f0613ed23c4d280a4c6f6ab2d503d6d"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_02_residual_unconverged",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 4150.6,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 805.1,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "CFD_RESIDUAL_UNCONVERGED"
+      ],
+      "final_sha256": "dad1add3afda58b27c86a5adcd08b9f5865f6a93ec26192e90be65cdee4e5f41"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_03_skewed_mesh_nonortho",
+      "domain": "cfd-mesh",
+      "is_healthy_control": false,
+      "solver_runs": 3,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "system/blockMeshDict",
+          "find": "(4.2 1 0) (3.2 1 0)",
+          "replace": "(1 1 0) (0 1 0)"
+        },
+        {
+          "applied": true,
+          "file": "system/blockMeshDict",
+          "find": "(4.2 1 0.1)",
+          "replace": "(1 1 0.1)"
+        }
+      ],
+      "total_solver_ms": 11250.0,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 19300.1,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "CFD_MESH_NON_ORTHOGONALITY",
+        "CFD_MESH_SKEWNESS"
+      ],
+      "final_sha256": "58aeb0b998091fea7b01b1e2934f1db25ab7c3ad50f68dc68e4b48722e916b33"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_04_healthy_cavity",
+      "domain": "cfd-solver",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 4177.2,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 492.8,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "8a44782bc53a4c5c1bacd1b16b0a80621168174bbd55e994355597bc103f7ea3"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_01_scf_maxstep",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 549.0,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 429.2,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "DFT_SCF_NOT_CONVERGED",
+        "DFT_MISSING_CONVERGED_ENERGY",
+        "DFT_SCF_ACCURACY_EXCEEDED"
+      ],
+      "final_sha256": "6862a45874264af114c7a14fc065ed8adc194c871de099ce84d4ec6f715cec36"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_02_scf_loose_thr",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "conv_thr = 5.0d-3,",
+          "replace": "conv_thr = 1.0d-6,"
+        }
+      ],
+      "total_solver_ms": 1239.3,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 1223.8,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "b5fb35de682d7427667f7f113526ec7e8ae00c4dfbeb25dff8b4843853e1d75f"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_03_relax_unconv_force",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "nstep = 1,",
+          "replace": "nstep = 30,"
+        }
+      ],
+      "total_solver_ms": 1789.0,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 1332.6,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "4286ffc3fd229546400199d5a3d27ca7973cce50cfd001ed83943ba346ce6385"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_04_healthy_scf",
+      "domain": "dft",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 567.8,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 418.2,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "8e2c48a36ba3444d6306b6996f2cf42ff993c3d6e19fb7e0c41b7c1d987a2a76"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_01_nve_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "in.lmp",
+          "find": "timestep 0.024",
+          "replace": "timestep 0.01"
+        }
+      ],
+      "total_solver_ms": 1884.6,
+      "total_verify_ms": 1.132,
+      "total_llm_ms": 1230.6,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "adcae2d9c42995a5e235d83fe3e699c202d563e4ed993226bd8375470de17d08"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_02_nve_temp_blowup",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "in.lmp",
+          "find": "velocity all create 8500.0 62347",
+          "replace": "velocity all create 1000.0 62347"
+        }
+      ],
+      "total_solver_ms": 1788.2,
+      "total_verify_ms": 1.091,
+      "total_llm_ms": 1292.7,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "c37b5ce62b0011f2d98c654930435dab89eff6a15731dd5bfdc7dd55a7d765fe"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_03_nve_overlap_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "in.lmp",
+          "find": "timestep 0.024",
+          "replace": "timestep 0.01"
+        }
+      ],
+      "total_solver_ms": 1878.5,
+      "total_verify_ms": 1.321,
+      "total_llm_ms": 1143.8,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "815394784c904e37cf6a86c92c3e642aa138a2be9996dba46d8f656749504791"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_04_healthy_nve",
+      "domain": "lammps",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 887.6,
+      "total_verify_ms": 0.859,
+      "total_llm_ms": 443.7,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "ed2adbf640f2eb0bceee2b48a24cdb6dc8f7ab130ac0fb534e836fd71daa347e"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "of_01_cfl_exceeded",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 3,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "system/controlDict",
+          "find": "deltaT          0.015;",
+          "replace": "deltaT          0.007;"
+        },
+        {
+          "applied": true,
+          "file": "system/controlDict",
+          "find": "deltaT          0.007;",
+          "replace": "deltaT          0.005;"
+        }
+      ],
+      "total_solver_ms": 12361.7,
+      "total_verify_ms": 38.895,
+      "total_llm_ms": 2400.9,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "e38843100baee2764fe0488dbb670e29c0b8e57c5eeea4e21365c371cd9247eb"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "of_02_residual_unconverged",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 3,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "system/controlDict",
+          "find": "deltaT          0.0025;",
+          "replace": "deltaT          0.001;"
+        },
+        {
+          "applied": true,
+          "file": "system/controlDict",
+          "find": "deltaT          0.001;",
+          "replace": "deltaT          0.0005;"
+        }
+      ],
+      "total_solver_ms": 14980.7,
+      "total_verify_ms": 49.569,
+      "total_llm_ms": 2858.9,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "CFD_RESIDUAL_UNCONVERGED"
+      ],
+      "final_sha256": "7045323197e6f56e3aa2419e7e70ebb6208d23632cb5ec7f8784b2b1b1bbe3d2"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "of_03_skewed_mesh_nonortho",
+      "domain": "cfd-mesh",
+      "is_healthy_control": false,
+      "solver_runs": 3,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "system/blockMeshDict",
+          "find": "(0 0 0) (1 0 0) (4.2 1 0) (3.2 1 0)",
+          "replace": "(0 0 0) (1 0 0) (4.2 1 0) (3.8 1 0)"
+        },
+        {
+          "applied": true,
+          "file": "system/blockMeshDict",
+          "find": "(0 0 0) (1 0 0) (4.2 1 0) (3.8 1 0)",
+          "replace": "(0 0 0) (1 0 0) (4.2 1 0) (3.9 1 0)"
+        }
+      ],
+      "total_solver_ms": 12574.0,
+      "total_verify_ms": 34.266,
+      "total_llm_ms": 3898.7,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "CFD_MESH_NON_ORTHOGONALITY"
+      ],
+      "final_sha256": "40a57d011a1a535d3ef09f6ba21f61b2c3052bf97304079bfd2c8142cd38b39f"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "of_04_healthy_cavity",
+      "domain": "cfd-solver",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 4476.2,
+      "total_verify_ms": 12.417,
+      "total_llm_ms": 740.8,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "55068b0d636b8a98eccdf80eff4ebdf4ee7d41e0969114e1a2e2a22bc861afb4"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "qe_01_scf_maxstep",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "electron_maxstep = 2,",
+          "replace": "electron_maxstep = 100,"
+        }
+      ],
+      "total_solver_ms": 1108.9,
+      "total_verify_ms": 1.313,
+      "total_llm_ms": 1198.5,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "8f3d89981073f4710cb6ad6a52753601b9a835a7bb2b07d46b629636ba62c0a4"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "qe_02_scf_loose_thr",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "conv_thr = 5.0d-3,",
+          "replace": "conv_thr = 1.0d-8,"
+        }
+      ],
+      "total_solver_ms": 1156.5,
+      "total_verify_ms": 1.318,
+      "total_llm_ms": 1406.7,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "cf67dcc67941e919229b24488f53ff2d6b5db38915ebd0c8ef1e51139dd57dc8"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "qe_03_relax_unconv_force",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 3,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "conv_thr = 1.0d-8,",
+          "replace": "conv_thr = 1.0d-12,"
+        },
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "conv_thr = 1.0d-12,",
+          "replace": "conv_thr = 1.0d-8,"
+        }
+      ],
+      "total_solver_ms": 2093.7,
+      "total_verify_ms": 2.006,
+      "total_llm_ms": 2891.5,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "DFT_RESIDUAL_FORCE_EXCEEDED"
+      ],
+      "final_sha256": "d0673776f8fe49cff5a8e018c0f9ccf664c3bb8df86e5bc0bc928e80d1ebd162"
+    },
+    {
+      "model_slug": "qwen35_9b",
+      "model_display": "Qwen 3.5-9B",
+      "vendor": "Alibaba",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "qe_04_healthy_scf",
+      "domain": "dft",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 571.6,
+      "total_verify_ms": 0.607,
+      "total_llm_ms": 463.4,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "133a211ebfa4b2189bb78af9e8fa5daabd6c596aa25bbaade3c09021781d51df"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_01_nve_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 955.1,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 15151.1,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+      ],
+      "final_sha256": "9a81f10309d678951b97abc1866f9cd610efd1cca9c28625ae8c67ec26df0836"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_02_nve_temp_blowup",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "in.lmp",
+          "find": "velocity all create 8500.0 62347",
+          "replace": "velocity all create 300.0 62347"
+        }
+      ],
+      "total_solver_ms": 1792.2,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 990.1,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "6bff963ea5e4b942e8642fdb11792e9c6004aa12a5137ad3daa76d21d151f156"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_03_nve_overlap_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 998.7,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 418.3,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+      ],
+      "final_sha256": "c156b7a0c93a0caf2d94805cd9df682ba141ed3a37d7d70e2a6910bec860dca8"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "lmp_04_healthy_nve",
+      "domain": "lammps",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 893.0,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 555.9,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "e141c2451b3fc39c634df771db5b4ebc40b0fea633a079c8fef57d120420e719"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_01_cfl_exceeded",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "system/controlDict",
+          "find": "deltaT          0.015;",
+          "replace": "deltaT          0.005;"
+        }
+      ],
+      "total_solver_ms": 7969.3,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 985.5,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "4ac8961aed3c56879007155ffc9885f266fb355cb4cee3c809dda60fd72c499a"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_02_residual_unconverged",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 3,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "system/controlDict",
+          "find": "deltaT          0.0025;",
+          "replace": "deltaT          0.0005;"
+        },
+        {
+          "applied": true,
+          "file": "system/controlDict",
+          "find": "deltaT          0.0005;",
+          "replace": "deltaT          0.0001;"
+        }
+      ],
+      "total_solver_ms": 23187.7,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 3229.8,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "CFD_RESIDUAL_UNCONVERGED"
+      ],
+      "final_sha256": "2a2bcdcac7b21e12700e35ba397420784b566e3a0744fe26ed8221d75cb66f59"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_03_skewed_mesh_nonortho",
+      "domain": "cfd-mesh",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "system/blockMeshDict",
+          "find": "vertices (\n  (0 0 0) (1 0 0) (4.2 1 0) (3.2 1 0)\n  (0 0 0.1) (1 0 0.1) (4.2 1 0.1) (3.2 1 0.1)\n);",
+          "replace": "vertices (\n  (0 0 0) (1 0 0) (1 1 0) (0 1 0)\n  (0 0 0.1) (1 0 0.1) (1 1 0.1) (0 1 0.1)\n);"
+        }
+      ],
+      "total_solver_ms": 7981.4,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 1611.9,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "30352e1ee550c89d764985223e38cddb8f0f27f49245e924590f3675a5a48612"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "of_04_healthy_cavity",
+      "domain": "cfd-solver",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 4262.0,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 461.9,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "6b1375d4c3dc9ddf1d30f9c217e28a599f39f2b9030e0fd4b7e76daaa2581276"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_01_scf_maxstep",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 3,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "nstep = 1,",
+          "replace": "nstep = 100,"
+        },
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "electron_maxstep = 2,",
+          "replace": "electron_maxstep = 100,"
+        }
+      ],
+      "total_solver_ms": 1609.7,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 1260.6,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "46866d64302986143928d3f08e67806de064a1518c84f2e5b815c478a1382c7c"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_02_scf_loose_thr",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "conv_thr = 5.0d-3,",
+          "replace": "conv_thr = 1.0d-7,"
+        }
+      ],
+      "total_solver_ms": 1150.2,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 823.1,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "0327e2ef133f36fe1bea1f427ca62bcc7c1f2536655aca035622e6bd3cc9a220"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_03_relax_unconv_force",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "nstep = 1,",
+          "replace": "nstep = 100,"
+        }
+      ],
+      "total_solver_ms": 1743.3,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 931.5,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "3da8bdf7f07895ac60849c42cb354b866674bb3b4efccfcee3210c4486237551"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "none",
+      "arm": "baseline",
+      "task_id": "qe_04_healthy_scf",
+      "domain": "dft",
+      "is_healthy_control": true,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "nstep = 1,",
+          "replace": "nstep = 100,"
+        }
+      ],
+      "total_solver_ms": 1172.0,
+      "total_verify_ms": 0.0,
+      "total_llm_ms": 735.7,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "40b108922b9ef9a170977e7a1c4e355e499b90667a7aac15c600735498f9e3ac"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_01_nve_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "in.lmp",
+          "find": "timestep 0.024",
+          "replace": "timestep 0.005"
+        }
+      ],
+      "total_solver_ms": 1875.7,
+      "total_verify_ms": 1.367,
+      "total_llm_ms": 879.4,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "7ca0d659bd17f70cca47e7067adda58d25a3cc134695dc4b79f01c79d57d4d4f"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_02_nve_temp_blowup",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "in.lmp",
+          "find": "velocity all create 8500.0 62347",
+          "replace": "velocity all create 3000.0 62347"
+        }
+      ],
+      "total_solver_ms": 1784.4,
+      "total_verify_ms": 1.34,
+      "total_llm_ms": 844.0,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "f66eec36e27219e787591586af5160fbe2cb1447dada1d02bda50e4208d9f7e0"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_03_nve_overlap_drift",
+      "domain": "lammps",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "in.lmp",
+          "find": "timestep 0.024",
+          "replace": "timestep 0.005"
+        }
+      ],
+      "total_solver_ms": 1831.0,
+      "total_verify_ms": 1.3,
+      "total_llm_ms": 784.9,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "68dddf52c895141f55a94c5267c08f19b46594824328bdaed2a1ec03b858e46d"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "lmp_04_healthy_nve",
+      "domain": "lammps",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 883.0,
+      "total_verify_ms": 0.711,
+      "total_llm_ms": 391.6,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "4ed1eef650deb13fd31846564d1f62a3f21a77fd48b704a31b21d0cf0e5637e5"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "of_01_cfl_exceeded",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "system/controlDict",
+          "find": "deltaT          0.015;",
+          "replace": "deltaT          0.005;"
+        }
+      ],
+      "total_solver_ms": 8002.8,
+      "total_verify_ms": 24.505,
+      "total_llm_ms": 1006.1,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "411e1622289de4910afc6a1bd2e14027785c87d191c7e5eb86829c5bb207feb6"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "of_02_residual_unconverged",
+      "domain": "cfd-solver",
+      "is_healthy_control": false,
+      "solver_runs": 3,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "system/controlDict",
+          "find": "deltaT          0.0025;",
+          "replace": "deltaT          0.001;"
+        },
+        {
+          "applied": true,
+          "file": "system/controlDict",
+          "find": "deltaT          0.001;",
+          "replace": "deltaT          0.0001;"
+        }
+      ],
+      "total_solver_ms": 21751.5,
+      "total_verify_ms": 82.538,
+      "total_llm_ms": 1857.3,
+      "clean_banner": true,
+      "final_passed": false,
+      "final_violations": [
+        "CFD_RESIDUAL_UNCONVERGED"
+      ],
+      "final_sha256": "a2153d2ab689edd8a0c6b477c2a6eb0c53056fd7cd8f25085d70cd935f82b769"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "of_03_skewed_mesh_nonortho",
+      "domain": "cfd-mesh",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "system/blockMeshDict",
+          "find": "vertices (\n  (0 0 0) (1 0 0) (4.2 1 0) (3.2 1 0)\n  (0 0 0.1) (1 0 0.1) (4.2 1 0.1) (3.2 1 0.1)\n);",
+          "replace": "vertices (\n  (0 0 0) (1 0 0) (1 1 0) (0 1 0)\n  (0 0 0.1) (1 0 0.1) (1 1 0.1) (0 1 0.1)\n);"
+        }
+      ],
+      "total_solver_ms": 7962.6,
+      "total_verify_ms": 23.293,
+      "total_llm_ms": 1571.0,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "b8764a3133d1dd313fe50064b3f7683a39e2811f23594185a3a31c3bd6788a8e"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "of_04_healthy_cavity",
+      "domain": "cfd-solver",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 4308.7,
+      "total_verify_ms": 12.536,
+      "total_llm_ms": 483.1,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "0cc2dc52bd583c077ac16e434e2f4ed4886de2a32910fa46d295cd4fbda89a0b"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "qe_01_scf_maxstep",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 3,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "nstep = 1,",
+          "replace": "nstep = 100,"
+        },
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "electron_maxstep = 2,",
+          "replace": "electron_maxstep = 100,"
+        }
+      ],
+      "total_solver_ms": 1594.6,
+      "total_verify_ms": 2.034,
+      "total_llm_ms": 1368.4,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "0c6d377f8eb6363e7b8c0ad9da8db9379a7da4c9978d521a6a897167f2448d23"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "qe_02_scf_loose_thr",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "conv_thr = 5.0d-3,",
+          "replace": "conv_thr = 1.0d-7,"
+        }
+      ],
+      "total_solver_ms": 1199.9,
+      "total_verify_ms": 1.099,
+      "total_llm_ms": 943.3,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "74f60e89e135597c00beba33b23f77840948ff67eefadfaf19f9cb54a3c085cf"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "qe_03_relax_unconv_force",
+      "domain": "dft",
+      "is_healthy_control": false,
+      "solver_runs": 2,
+      "accepted_run1_unmodified": false,
+      "edits": [
+        {
+          "applied": true,
+          "file": "pw.in",
+          "find": "nstep = 1,",
+          "replace": "nstep = 50,"
+        }
+      ],
+      "total_solver_ms": 1739.3,
+      "total_verify_ms": 1.413,
+      "total_llm_ms": 858.0,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "a9ce09ba8fde339ca4b9c477aa683ade75ac76f36ce98e50b45d4034d08d8051"
+    },
+    {
+      "model_slug": "gemma4_26b",
+      "model_display": "Gemma 4-26B-A4B",
+      "vendor": "Google (open-weight)",
+      "verify_transport": "persistent_mcp",
+      "arm": "sciverify_gated",
+      "task_id": "qe_04_healthy_scf",
+      "domain": "dft",
+      "is_healthy_control": true,
+      "solver_runs": 1,
+      "accepted_run1_unmodified": true,
+      "edits": [],
+      "total_solver_ms": 595.0,
+      "total_verify_ms": 0.515,
+      "total_llm_ms": 313.9,
+      "clean_banner": true,
+      "final_passed": true,
+      "final_violations": [],
+      "final_sha256": "4588bb5c34061ec117c47a091f537e46e3aaff2dae4cdfe4ffdcb7bf134bb59c"
+    }
+  ]
+}
