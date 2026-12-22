@@ -1,0 +1,741 @@
+{
+  "version": "0.4.0",
+  "sha256_backend": "x86_64-sha-ni",
+  "import_footprint": {
+    "python_stdlib_re_sha256": {
+      "mean_import_ms": 15.27
+    },
+    "ase_io": {
+      "mean_import_ms": 946.97
+    },
+    "cclib": {
+      "mean_import_ms": 1497.37
+    },
+    "pymatgen_outcar": {
+      "mean_import_ms": 1751.65
+    },
+    "custodian_vasp": {
+      "mean_import_ms": 3367.7
+    },
+    "sciverify_rs": {
+      "binary_bytes": 620032,
+      "external_crate_deps": 0,
+      "sha256_backend": "x86_64-sha-ni",
+      "cold_mcp_init_ms": 452.41
+    }
+  },
+  "real_corpus_totals": {
+    "total_logs": 228,
+    "total_bytes": 117018317,
+    "total_mb": 111.597,
+    "passed": 160,
+    "failed": 68,
+    "silent_clean_banner_fails": 51,
+    "silent_clean_banner_pct": 22.37,
+    "overall_mean_ms": 2.3136,
+    "overall_median_ms": 0.4681,
+    "overall_p95_ms": 8.8189,
+    "spearman_rho_bytes_vs_latency": 0.9707,
+    "spearman_p": 5.3374774810131794e-142
+  },
+  "real_corpus_by_provenance": {
+    "local_hpc_archive": {
+      "logs": 43,
+      "bytes": 42197403,
+      "passed": 42,
+      "failed": 1,
+      "silent": 1,
+      "mb": 40.243,
+      "silent_pct": 2.33
+    },
+    "local_reproducible_solver": {
+      "logs": 86,
+      "bytes": 13504536,
+      "passed": 47,
+      "failed": 39,
+      "silent": 30,
+      "mb": 12.879,
+      "silent_pct": 34.88
+    },
+    "public_external": {
+      "logs": 99,
+      "bytes": 61316378,
+      "passed": 71,
+      "failed": 28,
+      "silent": 20,
+      "mb": 58.476,
+      "silent_pct": 20.2
+    }
+  },
+  "real_corpus_by_domain": {
+    "dft_pwscf": {
+      "count": 59,
+      "total_bytes": 42394116,
+      "total_mb": 40.43,
+      "passed": 51,
+      "failed": 8,
+      "silent_clean_banner_fails": 8,
+      "mean_us": 4931.52,
+      "p95_us": 6624.9,
+      "max_us": 37167.3,
+      "verify_wall_ms_1t": 291.228,
+      "verify_throughput_mb_s_1t": 138.83,
+      "provenance_counts": {
+        "local_hpc_archive": 43,
+        "local_reproducible_solver": 16
+      },
+      "violation_counts": {
+        "DFT_SCF_NOT_CONVERGED": 5,
+        "DFT_SCF_ACCURACY_EXCEEDED": 5,
+        "DFT_RESIDUAL_FORCE_EXCEEDED": 4,
+        "DFT_MISSING_CONVERGED_ENERGY": 4
+      }
+    },
+    "dft_vasp": {
+      "count": 24,
+      "total_bytes": 18631560,
+      "total_mb": 17.768,
+      "passed": 7,
+      "failed": 17,
+      "silent_clean_banner_fails": 9,
+      "mean_us": 1437.29,
+      "p95_us": 6317.6,
+      "max_us": 9004.8,
+      "verify_wall_ms_1t": 34.58,
+      "verify_throughput_mb_s_1t": 513.83,
+      "provenance_counts": {
+        "public_external": 24
+      },
+      "violation_counts": {
+        "VASP_RESIDUAL_FORCE_EXCEEDED": 12,
+        "VASP_NON_FINITE_OUTPUT": 6,
+        "VASP_SCF_NOT_CONVERGED": 7,
+        "VASP_INCOMPLETE_RUN": 8,
+        "VASP_MISSING_TOTAL_ENERGY": 5
+      }
+    },
+    "qchem_orca": {
+      "count": 55,
+      "total_bytes": 27002636,
+      "total_mb": 25.752,
+      "passed": 44,
+      "failed": 11,
+      "silent_clean_banner_fails": 11,
+      "mean_us": 1247.8,
+      "p95_us": 4509.2,
+      "max_us": 16634.0,
+      "verify_wall_ms_1t": 68.752,
+      "verify_throughput_mb_s_1t": 374.56,
+      "provenance_counts": {
+        "public_external": 55
+      },
+      "violation_counts": {
+        "ORCA_IMAGINARY_FREQUENCY": 10,
+        "ORCA_INCOMPLETE_RUN": 1,
+        "ORCA_OPT_NOT_CONVERGED": 1
+      }
+    },
+    "md_lammps": {
+      "count": 44,
+      "total_bytes": 15753011,
+      "total_mb": 15.023,
+      "passed": 34,
+      "failed": 10,
+      "silent_clean_banner_fails": 4,
+      "mean_us": 1192.88,
+      "p95_us": 6522.3,
+      "max_us": 10751.2,
+      "verify_wall_ms_1t": 52.653,
+      "verify_throughput_mb_s_1t": 285.32,
+      "provenance_counts": {
+        "public_external": 20,
+        "local_reproducible_solver": 24
+      },
+      "violation_counts": {
+        "LAMMPS_INCOMPLETE_OR_LOST_ATOMS": 6,
+        "LAMMPS_ENERGY_DRIFT_EXCEEDED": 3,
+        "LAMMPS_TEMPERATURE_BLOWUP": 3
+      }
+    },
+    "cfd_openfoam_mesh": {
+      "count": 18,
+      "total_bytes": 49272,
+      "total_mb": 0.047,
+      "passed": 10,
+      "failed": 8,
+      "silent_clean_banner_fails": 5,
+      "mean_us": 20.98,
+      "p95_us": 90.1,
+      "max_us": 90.1,
+      "verify_wall_ms_1t": 0.403,
+      "verify_throughput_mb_s_1t": 116.54,
+      "provenance_counts": {
+        "local_reproducible_solver": 18
+      },
+      "violation_counts": {
+        "CFD_MESH_NON_ORTHOGONALITY": 8,
+        "CFD_MESH_SKEWNESS": 2
+      }
+    },
+    "cfd_openfoam_solver": {
+      "count": 28,
+      "total_bytes": 13187722,
+      "total_mb": 12.577,
+      "passed": 14,
+      "failed": 14,
+      "silent_clean_banner_fails": 14,
+      "mean_us": 2877.04,
+      "p95_us": 10993.0,
+      "max_us": 13098.1,
+      "verify_wall_ms_1t": 81.277,
+      "verify_throughput_mb_s_1t": 154.74,
+      "provenance_counts": {
+        "local_reproducible_solver": 28
+      },
+      "violation_counts": {
+        "CFD_COURANT_EXCEEDED": 9,
+        "CFD_RESIDUAL_UNCONVERGED": 5
+      }
+    }
+  },
+  "specialized_lammps_probes_v040": {
+    "default_classical_audit": {
+      "domain": "lammps",
+      "threads": 1,
+      "count": 6,
+      "total_bytes": 4117821,
+      "passed": 0,
+      "failed": 6,
+      "silent_clean_banner_fails": 6,
+      "mean_us": 1549.08,
+      "p95_us": 2894.6,
+      "max_us": 2894.6,
+      "verify_wall_ms": 9.333,
+      "total_wall_ms": 11.536,
+      "verify_throughput_mb_s": 420.78,
+      "end_to_end_throughput_mb_s": 340.43,
+      "items": [
+        {
+          "file": "pub_lammps_PACKAGES_cgdna_lj_units_oxDNA3_unique_bp_log.30Mar2026.dsring2.g++.8",
+          "bytes": 1517575,
+          "us": 2894.6,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+          ]
+        },
+        {
+          "file": "pub_lammps_PACKAGES_cgdna_real_units_oxDNA3_unique_bp_log.30Mar2026.dsring2.g++.8",
+          "bytes": 1514295,
+          "us": 2849.0,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+          ]
+        },
+        {
+          "file": "pub_lammps_PACKAGES_eff_fixed-core_C2H6_log.01Feb25.C2H6fc.ang.g++.4",
+          "bytes": 168837,
+          "us": 583.5,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "LAMMPS_TEMPERATURE_BLOWUP"
+          ]
+        },
+        {
+          "file": "pub_lammps_PACKAGES_eff_fixed-core_CH4_log.01Feb25.CH4fc.bohr.g++.4",
+          "bytes": 655149,
+          "us": 2113.4,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "LAMMPS_TEMPERATURE_BLOWUP"
+          ]
+        },
+        {
+          "file": "pub_lammps_PACKAGES_fep_C7inEthanol_fep01_log.insertion",
+          "bytes": 130983,
+          "us": 457.8,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+          ]
+        },
+        {
+          "file": "pub_lammps_PACKAGES_fep_C7inEthanol_fep10_log.deletion",
+          "bytes": 130982,
+          "us": 396.2,
+          "passed": false,
+          "clean_banner": true,
+          "violations": [
+            "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+          ]
+        }
+      ]
+    },
+    "regime_profile_results": [
+      {
+        "file": "pub_lammps_PACKAGES_cgdna_lj_units_oxDNA3_unique_bp_log.30Mar2026.dsring2.g++.8",
+        "bytes": 1517575,
+        "assigned_regime": "coarse-relax",
+        "default_passed": false,
+        "default_warnings": [
+          "LAMMPS_REGIME_HINT_COARSE_RELAX"
+        ],
+        "default_violations": [
+          "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+        ],
+        "regime_passed": true,
+        "regime_elapsed_ms": 2.734,
+        "regime_sha256": "e1d8f31f94be3b8183dcd2d093c4314bc9b3c7b988cee4d31185eb883d7b3a64",
+        "regime_metrics": {
+          "n_thermo_blocks": 1.0,
+          "thermostatted_ensemble": 1.0,
+          "lammps_regime_id": 3.0,
+          "rel_energy_drift": 0.431101,
+          "max_temp_k": 0.089545
+        }
+      },
+      {
+        "file": "pub_lammps_PACKAGES_cgdna_real_units_oxDNA3_unique_bp_log.30Mar2026.dsring2.g++.8",
+        "bytes": 1514295,
+        "assigned_regime": "coarse-relax",
+        "default_passed": false,
+        "default_warnings": [
+          "LAMMPS_REGIME_HINT_COARSE_RELAX"
+        ],
+        "default_violations": [
+          "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+        ],
+        "regime_passed": true,
+        "regime_elapsed_ms": 2.746,
+        "regime_sha256": "bf2c36dd84bf59b8fe56c0e19a88d082b15f89ad746f9941c3bf4831172fa645",
+        "regime_metrics": {
+          "n_thermo_blocks": 1.0,
+          "thermostatted_ensemble": 1.0,
+          "lammps_regime_id": 3.0,
+          "rel_energy_drift": 0.554783,
+          "max_temp_k": 290.98198
+        }
+      },
+      {
+        "file": "pub_lammps_PACKAGES_eff_fixed-core_C2H6_log.01Feb25.C2H6fc.ang.g++.4",
+        "bytes": 168837,
+        "assigned_regime": "plasma-eff",
+        "default_passed": false,
+        "default_warnings": [
+          "LAMMPS_REGIME_HINT_PLASMA_EFF"
+        ],
+        "default_violations": [
+          "LAMMPS_TEMPERATURE_BLOWUP"
+        ],
+        "regime_passed": true,
+        "regime_elapsed_ms": 0.573,
+        "regime_sha256": "cab74829abdcf372690d83243bf3ed8919618a78f21406d49d9eb4eb631a16a3",
+        "regime_metrics": {
+          "n_thermo_blocks": 2.0,
+          "thermostatted_ensemble": 1.0,
+          "lammps_regime_id": 1.0,
+          "rel_energy_drift": 0.003028,
+          "max_temp_k": 18875.486
+        }
+      },
+      {
+        "file": "pub_lammps_PACKAGES_eff_fixed-core_CH4_log.01Feb25.CH4fc.bohr.g++.4",
+        "bytes": 655149,
+        "assigned_regime": "plasma-eff",
+        "default_passed": false,
+        "default_warnings": [
+          "LAMMPS_REGIME_HINT_PLASMA_EFF"
+        ],
+        "default_violations": [
+          "LAMMPS_TEMPERATURE_BLOWUP"
+        ],
+        "regime_passed": true,
+        "regime_elapsed_ms": 2.102,
+        "regime_sha256": "27e3a9415f21b11b8ece06417ca451b1926f8e13508eb6deb57e51aa07df7db5",
+        "regime_metrics": {
+          "n_thermo_blocks": 2.0,
+          "thermostatted_ensemble": 1.0,
+          "lammps_regime_id": 1.0,
+          "rel_energy_drift": 0.002571,
+          "max_temp_k": 32156.824
+        }
+      },
+      {
+        "file": "pub_lammps_PACKAGES_fep_C7inEthanol_fep01_log.insertion",
+        "bytes": 130983,
+        "assigned_regime": "alchemical-fep",
+        "default_passed": false,
+        "default_warnings": [
+          "LAMMPS_REGIME_HINT_ALCHEMICAL_FEP"
+        ],
+        "default_violations": [
+          "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+        ],
+        "regime_passed": true,
+        "regime_elapsed_ms": 0.423,
+        "regime_sha256": "e0cc461c0dc08f55a6f5ca486b12a8732974e55b5ef1fcbf685a572c1dee0287",
+        "regime_metrics": {
+          "n_thermo_blocks": 1.0,
+          "thermostatted_ensemble": 0.0,
+          "lammps_regime_id": 2.0,
+          "rel_energy_drift": 0.151378,
+          "max_temp_k": 343.18027
+        }
+      },
+      {
+        "file": "pub_lammps_PACKAGES_fep_C7inEthanol_fep10_log.deletion",
+        "bytes": 130982,
+        "assigned_regime": "alchemical-fep",
+        "default_passed": false,
+        "default_warnings": [
+          "LAMMPS_REGIME_HINT_ALCHEMICAL_FEP"
+        ],
+        "default_violations": [
+          "LAMMPS_ENERGY_DRIFT_EXCEEDED"
+        ],
+        "regime_passed": true,
+        "regime_elapsed_ms": 0.417,
+        "regime_sha256": "b99f0a8f916c9353431d28f39cf57a2afe69d774aa5d1b88d36ed20bc57da351",
+        "regime_metrics": {
+          "n_thermo_blocks": 1.0,
+          "thermostatted_ensemble": 0.0,
+          "lammps_regime_id": 2.0,
+          "rel_energy_drift": 0.535251,
+          "max_temp_k": 336.3795
+        }
+      }
+    ]
+  },
+  "multithread_batch_scaling": [
+    {
+      "threads": 1,
+      "verify_wall_ms": 556.514,
+      "end_to_end_wall_ms": 624.366,
+      "verify_throughput_mb_s": 200.53,
+      "end_to_end_throughput_mb_s": 178.74,
+      "verify_speedup_vs_1t": 1.0
+    },
+    {
+      "threads": 2,
+      "verify_wall_ms": 318.763,
+      "end_to_end_wall_ms": 389.237,
+      "verify_throughput_mb_s": 350.1,
+      "end_to_end_throughput_mb_s": 286.71,
+      "verify_speedup_vs_1t": 1.75
+    },
+    {
+      "threads": 4,
+      "verify_wall_ms": 230.316,
+      "end_to_end_wall_ms": 323.029,
+      "verify_throughput_mb_s": 484.54,
+      "end_to_end_throughput_mb_s": 345.47,
+      "verify_speedup_vs_1t": 2.42
+    },
+    {
+      "threads": 8,
+      "verify_wall_ms": 170.308,
+      "end_to_end_wall_ms": 232.022,
+      "verify_throughput_mb_s": 655.27,
+      "end_to_end_throughput_mb_s": 480.98,
+      "verify_speedup_vs_1t": 3.27
+    }
+  ],
+  "head_to_head_parsers": {
+    "dft_vasp": {
+      "n_files": 24,
+      "total_mb": 17.768,
+      "sciverify_inproc_mean_ms": 1.4373,
+      "sciverify_mcp_mean_ms": 2.046,
+      "python_linear_stream_mean_ms": 3.5791,
+      "python_compiled_re_mean_ms": 23.3324,
+      "sciverify_inproc_mb_s": 515.09,
+      "python_linear_stream_mb_s": 206.85,
+      "speedup_vs_py_stream": 2.49,
+      "speedup_vs_py_re": 16.23,
+      "pymatgen_outcar_mean_ms": 44.577,
+      "pymatgen_parsed": 21,
+      "pymatgen_exceptions": 3,
+      "custodian_handlers_mean_ms": 20.444,
+      "custodian_flagged_errors": 6,
+      "custodian_exceptions": 0,
+      "ase_vasp_mean_ms": 33.55,
+      "ase_parsed": 18,
+      "ase_exceptions": 6
+    },
+    "qchem_orca": {
+      "n_files": 55,
+      "total_mb": 25.752,
+      "sciverify_inproc_mean_ms": 1.2478,
+      "sciverify_mcp_mean_ms": 1.6568,
+      "python_linear_stream_mean_ms": 3.256,
+      "python_compiled_re_mean_ms": 21.9377,
+      "sciverify_inproc_mb_s": 375.23,
+      "python_linear_stream_mb_s": 143.8,
+      "speedup_vs_py_stream": 2.61,
+      "speedup_vs_py_re": 17.58,
+      "cclib_mean_ms": 46.237,
+      "cclib_parsed": 34,
+      "cclib_exceptions_or_none": 21
+    },
+    "dft_pwscf": {
+      "n_files": 59,
+      "total_mb": 40.43,
+      "sciverify_inproc_mean_ms": 4.9315,
+      "sciverify_mcp_mean_ms": 5.3297,
+      "python_linear_stream_mean_ms": 8.2738,
+      "python_compiled_re_mean_ms": 35.1021,
+      "sciverify_inproc_mb_s": 138.95,
+      "python_linear_stream_mb_s": 82.82,
+      "speedup_vs_py_stream": 1.68,
+      "speedup_vs_py_re": 7.12,
+      "ase_espresso_mean_ms": 14.417,
+      "ase_parsed": 54,
+      "ase_exceptions": 5
+    },
+    "md_lammps": {
+      "n_files": 44,
+      "total_mb": 15.023,
+      "sciverify_inproc_mean_ms": 1.1929,
+      "sciverify_mcp_mean_ms": 1.5305,
+      "python_linear_stream_mean_ms": 5.5861,
+      "python_compiled_re_mean_ms": 10.6116,
+      "sciverify_inproc_mb_s": 286.22,
+      "python_linear_stream_mb_s": 61.12,
+      "speedup_vs_py_stream": 4.68,
+      "speedup_vs_py_re": 8.9
+    },
+    "cfd_openfoam_mesh": {
+      "n_files": 18,
+      "total_mb": 0.047,
+      "sciverify_inproc_mean_ms": 0.021,
+      "sciverify_mcp_mean_ms": 0.257,
+      "python_linear_stream_mean_ms": 0.0474,
+      "python_compiled_re_mean_ms": 0.1127,
+      "sciverify_inproc_mb_s": 124.46,
+      "python_linear_stream_mb_s": 55.1,
+      "speedup_vs_py_stream": 2.26,
+      "speedup_vs_py_re": 5.37
+    },
+    "cfd_openfoam_solver": {
+      "n_files": 28,
+      "total_mb": 12.577,
+      "sciverify_inproc_mean_ms": 2.877,
+      "sciverify_mcp_mean_ms": 3.1688,
+      "python_linear_stream_mean_ms": 4.738,
+      "python_compiled_re_mean_ms": 13.1008,
+      "sciverify_inproc_mb_s": 156.13,
+      "python_linear_stream_mb_s": 94.8,
+      "speedup_vs_py_stream": 1.65,
+      "speedup_vs_py_re": 4.55
+    }
+  },
+  "malformed_1mb_linear_check": {
+    "payload_mb": 1.0,
+    "sciverify_inproc_ms": 3.175,
+    "sciverify_mcp_roundtrip_ms": 9.408,
+    "python_linear_stream_ms": 6.505,
+    "python_linear_re_ms": 38.31
+  },
+  "bench_300_windows": {
+    "benchmark": "sciverify_bench_300x100",
+    "version": "0.4.0",
+    "sha256_backend": "x86_64-sha-ni",
+    "all_assertions_passed": true,
+    "unique_cases": 300,
+    "repeats": 100,
+    "total_checks": 30000,
+    "total_ms": 47.106,
+    "overall_mean_us": 1.384,
+    "overall_p95_us": 2.7,
+    "overall_max_us": 31.8,
+    "domains": {
+      "dft_pwscf": {
+        "cases": 50,
+        "detection_pct": 100.0,
+        "fp_pct": 0.0,
+        "mean_us": 2.597,
+        "p95_us": 3.0,
+        "max_us": 19.8
+      },
+      "dft_vasp": {
+        "cases": 50,
+        "detection_pct": 100.0,
+        "fp_pct": 0.0,
+        "mean_us": 0.892,
+        "p95_us": 1.0,
+        "max_us": 31.8
+      },
+      "qchem_orca": {
+        "cases": 50,
+        "detection_pct": 100.0,
+        "fp_pct": 0.0,
+        "mean_us": 0.98,
+        "p95_us": 1.3,
+        "max_us": 26.8
+      },
+      "md_lammps": {
+        "cases": 50,
+        "detection_pct": 100.0,
+        "fp_pct": 0.0,
+        "mean_us": 1.476,
+        "p95_us": 1.7,
+        "max_us": 12.7
+      },
+      "cfd_openfoam": {
+        "cases": 50,
+        "detection_pct": 100.0,
+        "fp_pct": 0.0,
+        "mean_us": 1.502,
+        "p95_us": 1.7,
+        "max_us": 19.4
+      },
+      "ml_parity": {
+        "cases": 50,
+        "detection_pct": 100.0,
+        "fp_pct": 0.0,
+        "mean_us": 0.859,
+        "p95_us": 1.0,
+        "max_us": 20.3
+      }
+    }
+  },
+  "bench_300_linux_wsl2": {
+    "benchmark": "sciverify_bench_300x100",
+    "version": "0.4.0",
+    "sha256_backend": "x86_64-sha-ni",
+    "all_assertions_passed": true,
+    "unique_cases": 300,
+    "repeats": 100,
+    "total_checks": 30000,
+    "total_ms": 27.494,
+    "overall_mean_us": 0.824,
+    "overall_p95_us": 1.578,
+    "overall_max_us": 48.286,
+    "domains": {
+      "dft_pwscf": {
+        "cases": 50,
+        "detection_pct": 100.0,
+        "fp_pct": 0.0,
+        "mean_us": 1.583,
+        "p95_us": 1.795,
+        "max_us": 31.508
+      },
+      "dft_vasp": {
+        "cases": 50,
+        "detection_pct": 100.0,
+        "fp_pct": 0.0,
+        "mean_us": 0.632,
+        "p95_us": 0.749,
+        "max_us": 15.325
+      },
+      "qchem_orca": {
+        "cases": 50,
+        "detection_pct": 100.0,
+        "fp_pct": 0.0,
+        "mean_us": 0.576,
+        "p95_us": 0.668,
+        "max_us": 35.983
+      },
+      "md_lammps": {
+        "cases": 50,
+        "detection_pct": 100.0,
+        "fp_pct": 0.0,
+        "mean_us": 0.811,
+        "p95_us": 0.83,
+        "max_us": 15.506
+      },
+      "cfd_openfoam": {
+        "cases": 50,
+        "detection_pct": 100.0,
+        "fp_pct": 0.0,
+        "mean_us": 0.97,
+        "p95_us": 1.055,
+        "max_us": 48.286
+      },
+      "ml_parity": {
+        "cases": 50,
+        "detection_pct": 100.0,
+        "fp_pct": 0.0,
+        "mean_us": 0.372,
+        "p95_us": 0.406,
+        "max_us": 12.638
+      }
+    },
+    "wsl2_platform": "Ubuntu-24.04 x86_64 Linux (native ELF)",
+    "subprocess_wall_ms": 227.73
+  },
+  "native_openfoam14_postproc": {
+    "cavity_3grid_native_gci": {
+      "domain": "cfd_openfoam",
+      "passed": true,
+      "reward": 1.0,
+      "artifact_sha256": "54b63f43178e84df41b2629e4114c31bc6ad0bd8a7f5ab87d83bb3d399acc7cd",
+      "elapsed_ms": 0.141,
+      "checks_run": 8,
+      "metrics": {
+        "max_non_orthogonality_deg": 0.0,
+        "max_skewness": 0.0,
+        "max_aspect_ratio": 1.0,
+        "negative_volume_cells": 0.0,
+        "final_residual": 8.029534e-08,
+        "max_courant_number": 0.741162,
+        "continuity_global_err": 3.311204e-20,
+        "roache_observed_order_p": 1.586852,
+        "roache_gci_fine_pct": 0.493518,
+        "native_qoi_coarse": 0.182124,
+        "native_qoi_medium": 0.186595,
+        "native_qoi_fine": 0.188083
+      },
+      "violations": [],
+      "warnings": []
+    },
+    "channel_flux_conservation_native": {
+      "domain": "cfd_openfoam",
+      "passed": true,
+      "reward": 1.0,
+      "artifact_sha256": "117776bf8e1b6d5e989b5d6bd0134f4f616ec6f3943e37fa81764ba3f35ab467",
+      "elapsed_ms": 0.179,
+      "checks_run": 9,
+      "metrics": {
+        "max_non_orthogonality_deg": 0.0,
+        "max_skewness": 0.0,
+        "max_aspect_ratio": 1.0,
+        "negative_volume_cells": 0.0,
+        "final_residual": 3.922325e-08,
+        "max_courant_number": 0.162447,
+        "continuity_global_err": 5.629267e-13,
+        "mass_imbalance_ratio": 0.0,
+        "roache_observed_order_p": 1.586852,
+        "roache_gci_fine_pct": 0.493518,
+        "native_qoi_coarse": 0.182124,
+        "native_qoi_medium": 0.186595,
+        "native_qoi_fine": 0.188083
+      },
+      "violations": [],
+      "warnings": []
+    },
+    "cross_verify_20_vs_40": {
+      "domain": "cross_verify",
+      "passed": true,
+      "reward": 1.0,
+      "artifact_sha256": "3110ba5c1a6528894713f0cf82453a0e3c748604678d31139dced5020cadb791",
+      "elapsed_ms": 0.003,
+      "checks_run": 1,
+      "metrics": {
+        "value_a": 0.186595,
+        "value_b": 0.188083,
+        "relative_error": 0.007912,
+        "matching_significant_digits": 2.101723,
+        "max_rel_err": 0.02
+      },
+      "violations": [],
+      "warnings": []
+    }
+  }
+}

@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "sciverify-rs: A deterministic physical contract verifier for automated computational physics workflows"
 message: "If you use sciverify-rs in your research or workflow pipelines, please cite it using this metadata."
 type: software
-version: "0.3.1"
-date-released: "2026-12-19"
+version: "0.4.0"
+date-released: "2026-12-22"
 license: MIT
 repository-code: "https://github.com/ttthkim-hue/sciverify-rs"
 authors:

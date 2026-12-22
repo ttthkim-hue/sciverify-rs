@@ -4,12 +4,10 @@
 //! ORCA transition-state (`expected_imaginary_modes`) vs ground-state spectra,
 //! and LAMMPS multi-block (`minimize` + `run`) and ensemble-aware (`NVE`/`NVT`/`NPT`) drift.
 
-use sciverify_core::{has_non_finite_token, GateReceipt, VerifierGate, Violation};
+use sciverify_core::{has_non_finite_token, hypot3, line_has_non_finite_token, nan_safe_max, nan_safe_min, GateReceipt, VerifierGate, Violation};
 use std::time::Instant;
 
-fn has_non_finite(text: &str) -> bool {
-    has_non_finite_token(text)
-}
+// Non-finite check delegated directly to sciverify_core::has_non_finite_token (SWAR single-pass).
 
 // ============================================================================
 // 1. VASP (OUTCAR / OSZICAR)
@@ -20,6 +18,12 @@ pub struct VaspContractConfig {
     pub max_force_ev_a: f64,
     pub require_termination: bool,
     pub require_ionic_convergence: bool,
+}
+
+impl VaspContractConfig {
+    pub fn is_valid(&self) -> bool {
+        self.max_force_ev_a.is_finite() && self.max_force_ev_a >= 0.0
+    }
 }
 
 impl Default for VaspContractConfig {
@@ -72,9 +76,8 @@ impl VerifierGate<VaspInput> for VaspVerifier {
         let mut checks_run = 0usize;
 
         let text = &input.outcar_text;
-        let saw_nan = has_non_finite(text);
-        let saw_term = text.contains("Voluntary context switches:")
-            || text.contains("General timing and accounting");
+        let saw_nan = has_non_finite_token(text);
+        let mut saw_term = false;
 
         let mut any_ediff_reached = false;
         let mut current_step_ediff = false;
@@ -92,59 +95,7 @@ impl VerifierGate<VaspInput> for VaspVerifier {
 
         for line in text.lines() {
             let t = line.trim();
-            if t.contains("NELM") && t.contains('=') {
-                if let Some(eq_idx) = t.find('=') {
-                    if let Some(tok) = t[eq_idx + 1..].split_whitespace().next() {
-                        let clean = tok.trim_end_matches(';');
-                        if let Ok(n) = clean.parse::<usize>() {
-                            if n > 0 {
-                                nelm_limit = Some(n);
-                            }
-                        }
-                    }
-                }
-            }
-            if let Some((ionic, elec)) = parse_vasp_iteration(t) {
-                if current_ionic_step != Some(ionic) {
-                    if current_ionic_step.is_some() && !current_step_ediff {
-                        intermediate_scf_failures += 1;
-                    }
-                    current_ionic_step = Some(ionic);
-                    ionic_steps_seen += 1;
-                    current_step_ediff = false;
-                    last_step_max_elec = elec;
-                } else {
-                    last_step_max_elec = last_step_max_elec.max(elec);
-                }
-            }
-            if t.contains("aborting loop because EDIFF is reached") {
-                any_ediff_reached = true;
-                current_step_ediff = true;
-            }
-            if t.contains("EDIFF is not reached")
-                || t.contains("ZBRENT: fatal error")
-                || t.contains("Error EDDDAV")
-                || t.contains("BRIONS problems")
-                || t.contains("VERY BAD NEWS! internal error")
-            {
-                saw_fatal_error = true;
-                current_step_ediff = false;
-            }
-            if t.contains("reached required accuracy - stopping structural energy minimisation") {
-                reached_required_accuracy = true;
-            }
-            if t.contains("free  energy   TOTEN") || t.contains("free energy TOTEN") {
-                if let Some(eq_idx) = t.find('=') {
-                    if let Some(tok) = t[eq_idx + 1..].split_whitespace().next() {
-                        if let Ok(v) = tok.parse::<f64>() {
-                            last_toten = Some(v);
-                        }
-                    }
-                }
-            }
-            if t.starts_with("POSITION") && t.contains("TOTAL-FORCE") {
-                in_force_block = true;
-                max_force = Some(0.0);
+            if t.is_empty() {
                 continue;
             }
             if in_force_block {
@@ -164,13 +115,118 @@ impl VerifierGate<VaspInput> for VaspVerifier {
                         s4.parse::<f64>(),
                         s5.parse::<f64>(),
                     ) {
-                        let fnorm = (fx * fx + fy * fy + fz * fz).sqrt();
-                        max_force = Some(max_force.unwrap_or(0.0).max(fnorm));
+                        let fnorm = hypot3(fx, fy, fz);
+                        max_force = Some(nan_safe_max(max_force.unwrap_or(0.0), fnorm));
+                        continue;
                     } else {
                         in_force_block = false;
                     }
                 } else {
                     in_force_block = false;
+                }
+            }
+            if t.len() < 8 {
+                continue;
+            }
+            let b0 = t.as_bytes()[0];
+            match b0 {
+                b'V' => {
+                    if !saw_term && t.starts_with("Voluntary context switches:") {
+                        saw_term = true;
+                    } else if t.contains("VERY BAD NEWS! internal error") {
+                        saw_fatal_error = true;
+                        current_step_ediff = false;
+                    }
+                }
+                b'G' => {
+                    if !saw_term && t.starts_with("General timing and accounting") {
+                        saw_term = true;
+                    }
+                }
+                b'P' => {
+                    if t.starts_with("POSITION") && t.contains("TOTAL-FORCE") {
+                        in_force_block = true;
+                        max_force = Some(0.0);
+                    }
+                }
+                b'N' => {
+                    if t.contains("NELM") && t.contains('=') {
+                        if let Some(eq_idx) = t.find('=') {
+                            if let Some(tok) = t[eq_idx + 1..].split_whitespace().next() {
+                                let clean = tok.trim_end_matches(';');
+                                if let Ok(n) = clean.parse::<usize>() {
+                                    if n > 0 {
+                                        nelm_limit = Some(n);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                b'-' | b'I' => {
+                    if t.contains("aborting loop because EDIFF is reached") {
+                        any_ediff_reached = true;
+                        current_step_ediff = true;
+                    } else if let Some((ionic, elec)) = parse_vasp_iteration(t) {
+                        if current_ionic_step != Some(ionic) {
+                            if current_ionic_step.is_some() && !current_step_ediff {
+                                intermediate_scf_failures += 1;
+                            }
+                            current_ionic_step = Some(ionic);
+                            ionic_steps_seen += 1;
+                            current_step_ediff = false;
+                            last_step_max_elec = elec;
+                        } else {
+                            last_step_max_elec = last_step_max_elec.max(elec);
+                        }
+                    }
+                }
+                b'a' => {
+                    if t.contains("aborting loop because EDIFF is reached") {
+                        any_ediff_reached = true;
+                        current_step_ediff = true;
+                    }
+                }
+                b'E' | b'Z' | b'B' => {
+                    if t.contains("EDIFF is not reached")
+                        || t.contains("ZBRENT: fatal error")
+                        || t.contains("Error EDDDAV")
+                        || t.contains("BRIONS problems")
+                    {
+                        saw_fatal_error = true;
+                        current_step_ediff = false;
+                    }
+                }
+                b'r' => {
+                    if t.contains("reached required accuracy - stopping structural energy minimisation") {
+                        reached_required_accuracy = true;
+                    }
+                }
+                b'f' => {
+                    if t.starts_with("free  energy   TOTEN") || t.starts_with("free energy TOTEN") {
+                        if let Some(eq_idx) = t.find('=') {
+                            if let Some(tok) = t[eq_idx + 1..].split_whitespace().next() {
+                                if let Ok(v) = tok.parse::<f64>() {
+                                    last_toten = Some(v);
+                                }
+                            }
+                        }
+                    }
+                }
+                _ => {
+                    // Rare fallback for indented/prefixed NELM or fatal/abort lines
+                    if b0 == b' ' {
+                        continue;
+                    }
+                    if t.len() >= 18 && t.as_bytes()[1] == b' ' && t.contains("NELM") && t.contains('=') {
+                        if let Some(eq_idx) = t.find('=') {
+                            if let Some(tok) = t[eq_idx + 1..].split_whitespace().next() {
+                                if let Ok(n) = tok.trim_end_matches(';').parse::<usize>() {
+                                    if n > 0 { nelm_limit = Some(n); }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -186,6 +242,14 @@ impl VerifierGate<VaspInput> for VaspVerifier {
             "ionic_ediffg_reached".into(),
             if reached_required_accuracy { 1.0 } else { 0.0 },
         ));
+
+        if !self.config.is_valid() {
+            checks_run += 1;
+            violations.push(Violation::hard(
+                "VASP_INVALID_CONTRACT_CONFIG",
+                "VASP contract configuration contains NaN, Infinity, or negative force bound.",
+            ));
+        }
 
         checks_run += 1;
         if saw_nan {
@@ -221,7 +285,7 @@ impl VerifierGate<VaspInput> for VaspVerifier {
         if let Some(mf) = max_force {
             checks_run += 1;
             metrics.push(("max_force_ev_a".into(), mf));
-            if !mf.is_finite() || mf > self.config.max_force_ev_a {
+            if !mf.is_finite() || mf < 0.0 || !self.config.is_valid() || mf > self.config.max_force_ev_a {
                 violations.push(Violation::hard_metric(
                     "VASP_RESIDUAL_FORCE_EXCEEDED",
                     "Max atomic force exceeds VASP relaxation threshold.",
@@ -275,6 +339,12 @@ pub struct OrcaContractConfig {
     pub auto_detect_ts: bool,
 }
 
+impl OrcaContractConfig {
+    pub fn is_valid(&self) -> bool {
+        self.min_freq_cm1.is_finite()
+    }
+}
+
 impl Default for OrcaContractConfig {
     fn default() -> Self {
         Self {
@@ -314,16 +384,14 @@ impl VerifierGate<OrcaInput> for OrcaVerifier {
         let mut checks_run = 0usize;
 
         let text = &input.orca_out_text;
-        let saw_nan = has_non_finite(text);
-        let saw_abort = text.contains("ABORTING THE RUN")
-            || text.contains("ORCA finished by error termination")
-            || text.contains("The optimization did not converge");
-        let saw_norm = text.contains("ORCA TERMINATED NORMALLY") && !saw_abort;
-        let needs_opt = text.contains("Geometry Optimization Run")
-            || text.contains("GEOMETRY OPTIMIZATION CYCLE");
-        let saw_opt_ok = text.contains("THE OPTIMIZATION HAS CONVERGED") || text.contains("HURRAY");
+        let saw_nan = has_non_finite_token(text);
+        let mut saw_abort = false;
+        let mut saw_norm_marker = false;
+        let mut needs_opt = false;
+        let mut saw_opt_ok = false;
 
         let mut detected_ts = false;
+        let mut saw_shark_auxdens_nan = false;
         let mut last_scf_converged: Option<bool> = None;
         let mut scf_failed_count: usize = 0;
         let mut final_energy: Option<f64> = None;
@@ -333,30 +401,7 @@ impl VerifierGate<OrcaInput> for OrcaVerifier {
 
         for line in text.lines() {
             let t = line.trim();
-            let lower = t.to_ascii_lowercase();
-            if lower.contains("optts")
-                || lower.contains("transition state optimization")
-                || lower.contains("saddle point optimization")
-            {
-                detected_ts = true;
-            }
-            if t.contains("SCF CONVERGED AFTER") {
-                last_scf_converged = Some(true);
-            }
-            if t.contains("SCF NOT CONVERGED") || t.contains("This wavefunction IS NOT CONVERGED") {
-                last_scf_converged = Some(false);
-                scf_failed_count += 1;
-            }
-            if t.starts_with("FINAL SINGLE POINT ENERGY") {
-                if let Some(tok) = t.split_whitespace().last() {
-                    if let Ok(v) = tok.parse::<f64>() {
-                        final_energy = Some(v);
-                    }
-                }
-            }
-            if t.starts_with("VIBRATIONAL FREQUENCIES") {
-                in_freq = true;
-                current_freqs.clear();
+            if t.len() < 5 {
                 continue;
             }
             if in_freq {
@@ -368,10 +413,11 @@ impl VerifierGate<OrcaInput> for OrcaVerifier {
                             break;
                         }
                     }
+                    continue;
                 } else if t.starts_with("NORMAL MODES")
                     || t.starts_with("THERMOCHEMISTRY")
                     || t.starts_with("IR SPECTRUM")
-                    || t.starts_with("----") && !current_freqs.is_empty()
+                    || (t.starts_with("----") && !current_freqs.is_empty())
                 {
                     if !current_freqs.is_empty() {
                         last_freq_block = current_freqs.clone();
@@ -379,10 +425,109 @@ impl VerifierGate<OrcaInput> for OrcaVerifier {
                     in_freq = false;
                 }
             }
+            let b0 = t.as_bytes()[0];
+            match b0 {
+                b'P' => {
+                    if t.starts_with("P|") && t.contains('>') && t.contains("...") && t.to_ascii_lowercase().contains("nan") {
+                        saw_shark_auxdens_nan = true;
+                    }
+                }
+                b'S' => {
+                    if t.contains("SCF CONVERGED AFTER") {
+                        last_scf_converged = Some(true);
+                    } else if t.contains("SCF NOT CONVERGED") {
+                        last_scf_converged = Some(false);
+                        scf_failed_count += 1;
+                    }
+                }
+                b'T' => {
+                    if !saw_opt_ok && t.contains("THE OPTIMIZATION HAS CONVERGED") {
+                        saw_opt_ok = true;
+                    } else if !saw_abort && t.contains("The optimization did not converge") {
+                        saw_abort = true;
+                    } else if t.contains("This wavefunction IS NOT CONVERGED") {
+                        last_scf_converged = Some(false);
+                        scf_failed_count += 1;
+                    } else if !detected_ts && t.to_ascii_lowercase().contains("transition state optimization") {
+                        detected_ts = true;
+                    }
+                }
+                b'F' => {
+                    if t.starts_with("FINAL SINGLE POINT ENERGY") {
+                        if let Some(tok) = t.split_whitespace().last() {
+                            if let Ok(v) = tok.parse::<f64>() {
+                                final_energy = Some(v);
+                            }
+                        }
+                    }
+                }
+                b'V' => {
+                    if t.starts_with("VIBRATIONAL FREQUENCIES") {
+                        in_freq = true;
+                        current_freqs.clear();
+                    }
+                }
+                b'O' | b'*' => {
+                    if !saw_norm_marker && t.contains("ORCA TERMINATED NORMALLY") {
+                        saw_norm_marker = true;
+                    } else if !saw_abort && t.contains("ORCA finished by error termination") {
+                        saw_abort = true;
+                    } else if !saw_opt_ok && t.contains("HURRAY") {
+                        saw_opt_ok = true;
+                    } else if !saw_abort && t.contains("ABORTING THE RUN") {
+                        saw_abort = true;
+                    } else if !needs_opt && t.contains("GEOMETRY OPTIMIZATION CYCLE") {
+                        needs_opt = true;
+                    } else if t.contains("SCF CONVERGED AFTER") {
+                        last_scf_converged = Some(true);
+                    } else if t.contains("SCF NOT CONVERGED") {
+                        last_scf_converged = Some(false);
+                        scf_failed_count += 1;
+                    }
+                }
+                b'A' => {
+                    if !saw_abort && t.contains("ABORTING THE RUN") {
+                        saw_abort = true;
+                    }
+                }
+                b'G' => {
+                    if !needs_opt && (t.contains("Geometry Optimization Run") || t.contains("GEOMETRY OPTIMIZATION CYCLE")) {
+                        needs_opt = true;
+                    }
+                }
+                b'H' => {
+                    if !saw_opt_ok && t.contains("HURRAY") {
+                        saw_opt_ok = true;
+                    }
+                }
+                b'!' => {
+                    if !detected_ts && t.to_ascii_lowercase().contains("optts") {
+                        detected_ts = true;
+                    }
+                }
+                b'|' => {
+                    if !detected_ts {
+                        let lower = t.to_ascii_lowercase();
+                        if lower.contains("optts") || lower.contains("saddle point optimization") || lower.contains("transition state optimization") {
+                            detected_ts = true;
+                        }
+                    }
+                }
+                b's' | b't' => {
+                    if !detected_ts {
+                        let lower = t.to_ascii_lowercase();
+                        if lower.contains("transition state optimization") || lower.contains("saddle point optimization") {
+                            detected_ts = true;
+                        }
+                    }
+                }
+                _ => {}
+            }
         }
         if !current_freqs.is_empty() {
             last_freq_block = current_freqs;
         }
+        let saw_norm = saw_norm_marker && !saw_abort;
 
         let expected_imag = if self.config.expected_imaginary_modes > 0 {
             self.config.expected_imaginary_modes
@@ -392,6 +537,20 @@ impl VerifierGate<OrcaInput> for OrcaVerifier {
             0
         };
 
+        if !self.config.is_valid() {
+            checks_run += 1;
+            violations.push(Violation::hard(
+                "ORCA_INVALID_CONTRACT_CONFIG",
+                "ORCA contract configuration contains non-finite frequency threshold.",
+            ));
+        }
+
+        if saw_shark_auxdens_nan {
+            warnings.push(Violation::soft(
+                "ORCA_BENIGN_SHARK_AUXDENS_NAN",
+                "ORCA 6.0 SHARK Auxbasis Hermite Density verbose printout emitted benign '-nan' diagnostic lines.",
+            ));
+        }
         checks_run += 1;
         if saw_nan {
             violations.push(Violation::hard(
@@ -440,15 +599,21 @@ impl VerifierGate<OrcaInput> for OrcaVerifier {
             let min_freq = last_freq_block
                 .iter()
                 .copied()
-                .fold(f64::INFINITY, f64::min);
+                .fold(f64::INFINITY, nan_safe_min);
+            let any_non_finite_freq = last_freq_block.iter().any(|f| !f.is_finite());
             let imag_count = last_freq_block
                 .iter()
-                .filter(|&&f| f < self.config.min_freq_cm1)
+                .filter(|&&f| f.is_finite() && f < self.config.min_freq_cm1)
                 .count();
             metrics.push(("min_freq_cm1".into(), min_freq));
             metrics.push(("imaginary_mode_count".into(), imag_count as f64));
             metrics.push(("expected_imaginary_modes".into(), expected_imag as f64));
-            if imag_count != expected_imag {
+            if any_non_finite_freq {
+                violations.push(Violation::hard(
+                    "ORCA_NON_FINITE_OUTPUT",
+                    "ORCA vibrational frequency block contains NaN or Infinity.",
+                ));
+            } else if imag_count != expected_imag {
                 if expected_imag == 0 {
                     violations.push(Violation::hard_metric(
                         "ORCA_IMAGINARY_FREQUENCY",
@@ -493,12 +658,108 @@ pub enum LammpsEnsemble {
     Npt,
 }
 
+/// Named physics-regime contract profiles for classical and specialized LAMMPS workflows.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LammpsRegime {
+    /// Strict classical atomic MD (default; fails closed on >5% NVE or >25% NVT/NPT drift, T > 5000 K).
+    Classical,
+    /// Electron force field (`eff/cut`) plasma/warm-dense-matter dynamics (ceiling 50,000 K).
+    PlasmaEff,
+    /// Alchemical free-energy perturbation (`v_lambda` / `adapt/fep` Hamiltonian coupling sweep).
+    AlchemicalFep,
+    /// Coarse-grained nucleic-acid / soft-matter relaxation (`oxDNA3`, `hybrid/overlay`).
+    CoarseRelax,
+}
+
+impl LammpsRegime {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            LammpsRegime::Classical => "classical",
+            LammpsRegime::PlasmaEff => "plasma-eff",
+            LammpsRegime::AlchemicalFep => "alchemical-fep",
+            LammpsRegime::CoarseRelax => "coarse-relax",
+        }
+    }
+
+    pub fn id(&self) -> f64 {
+        match self {
+            LammpsRegime::Classical => 0.0,
+            LammpsRegime::PlasmaEff => 1.0,
+            LammpsRegime::AlchemicalFep => 2.0,
+            LammpsRegime::CoarseRelax => 3.0,
+        }
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct LammpsContractConfig {
     pub max_rel_energy_drift: f64,
     pub max_thermostatted_tail_drift: f64,
     pub max_temp_k: f64,
     pub ensemble: LammpsEnsemble,
+    pub regime: LammpsRegime,
+}
+
+impl LammpsContractConfig {
+    /// Construct a regime-calibrated fail-closed LAMMPS contract configuration.
+    pub fn from_regime(regime: LammpsRegime) -> Self {
+        match regime {
+            LammpsRegime::Classical => Self::default(),
+            LammpsRegime::PlasmaEff => Self {
+                max_rel_energy_drift: 0.05,
+                max_thermostatted_tail_drift: 0.25,
+                max_temp_k: 50_000.0,
+                ensemble: LammpsEnsemble::Auto,
+                regime,
+            },
+            LammpsRegime::AlchemicalFep => Self {
+                max_rel_energy_drift: 1.0,
+                max_thermostatted_tail_drift: 1.0,
+                max_temp_k: 5_000.0,
+                ensemble: LammpsEnsemble::Auto,
+                regime,
+            },
+            LammpsRegime::CoarseRelax => Self {
+                max_rel_energy_drift: 0.65,
+                max_thermostatted_tail_drift: 0.65,
+                max_temp_k: 5_000.0,
+                ensemble: LammpsEnsemble::Auto,
+                regime,
+            },
+        }
+    }
+
+    pub fn is_valid(&self) -> bool {
+        self.max_rel_energy_drift.is_finite()
+            && self.max_rel_energy_drift >= 0.0
+            && self.max_thermostatted_tail_drift.is_finite()
+            && self.max_thermostatted_tail_drift >= 0.0
+            && self.max_temp_k.is_finite()
+            && self.max_temp_k > 0.0
+    }
+}
+
+/// Pure, Kani-verified LAMMPS temperature safety predicate (rejects negative Kelvin & NaN/Inf).
+#[inline]
+pub fn lammps_temperature_bounds_ok(min_temp_k: f64, max_temp_k: f64, ceiling_k: f64) -> bool {
+    min_temp_k.is_finite()
+        && max_temp_k.is_finite()
+        && ceiling_k.is_finite()
+        && ceiling_k > 0.0
+        && min_temp_k >= 0.0
+        && max_temp_k >= min_temp_k
+        && max_temp_k <= ceiling_k
+}
+
+/// Pure, Kani-verified LAMMPS relative energy drift predicate (fail-closed on NaN/Inf/bad bound).
+#[inline]
+pub fn lammps_energy_drift_ok(e_start: f64, e_end: f64, max_bound: f64) -> (bool, f64) {
+    if !e_start.is_finite() || !e_end.is_finite() || !max_bound.is_finite() || max_bound < 0.0 {
+        return (false, f64::NAN);
+    }
+    let drift = (e_end - e_start).abs() / e_start.abs().max(1.0);
+    let ok = drift.is_finite() && drift >= 0.0 && drift <= max_bound;
+    (ok, drift)
 }
 
 impl Default for LammpsContractConfig {
@@ -508,6 +769,7 @@ impl Default for LammpsContractConfig {
             max_thermostatted_tail_drift: 0.25,
             max_temp_k: 5000.0,
             ensemble: LammpsEnsemble::Auto,
+            regime: LammpsRegime::Classical,
         }
     }
 }
@@ -543,18 +805,43 @@ impl VerifierGate<LammpsInput> for LammpsVerifier {
     fn verify(&self, input: &LammpsInput) -> GateReceipt {
         let started = Instant::now();
         let mut violations = Vec::new();
-        let warnings = Vec::new();
+        let mut warnings = Vec::new();
         let mut metrics = Vec::new();
         let mut checks_run = 0usize;
 
         let text = &input.log_text;
-        let saw_nan = has_non_finite(text);
+        let mut saw_nan = false;
         let saw_lost = text.contains("Lost atoms")
             || text.contains("ERROR:")
             || text.contains("Out of range atoms")
             || text.contains("Non-numeric pressure")
             || text.contains("Non-numeric box");
         let saw_done = text.contains("Total wall time:") || text.contains("Loop time of");
+
+        // Auto-detect non-classical physics hints to surface explicit Tier-2 regime guidance
+        let hint_plasma_eff = text.contains("eff/cut") || text.contains("nvt/eff") || text.contains("temp/eff");
+        let hint_fep = text.contains("adapt/fep") || text.contains("v_lambda");
+        let hint_coarse = text.contains("oxdna3") || text.contains("oxdna/") || text.contains("atom_style hybrid bond ellipsoid oxdna");
+        if self.config.regime == LammpsRegime::Classical {
+            if hint_plasma_eff {
+                warnings.push(Violation::soft(
+                    "LAMMPS_REGIME_HINT_PLASMA_EFF",
+                    "Detected electron force-field (eff/cut) log; re-run with --regime plasma-eff if high-T electron dynamics are expected.",
+                ));
+            }
+            if hint_fep {
+                warnings.push(Violation::soft(
+                    "LAMMPS_REGIME_HINT_ALCHEMICAL_FEP",
+                    "Detected alchemical lambda-sweep (FEP) columns; re-run with --regime alchemical-fep if Hamiltonian coupling drift is expected.",
+                ));
+            }
+            if hint_coarse {
+                warnings.push(Violation::soft(
+                    "LAMMPS_REGIME_HINT_COARSE_RELAX",
+                    "Detected coarse-grained oxDNA3 model; re-run with --regime coarse-relax if macromolecular relaxation drift is expected.",
+                ));
+            }
+        }
 
         let mut detected_thermostat = false;
         let mut e_idx: Option<usize> = None;
@@ -563,6 +850,9 @@ impl VerifierGate<LammpsInput> for LammpsVerifier {
         let mut cur_block: Option<ThermoBlock> = None;
 
         for line in text.lines() {
+            if !saw_nan && line_has_non_finite_token(line) {
+                saw_nan = true;
+            }
             let trimmed = line.trim();
             if trimmed.is_empty() {
                 continue;
@@ -671,6 +961,15 @@ impl VerifierGate<LammpsInput> for LammpsVerifier {
             "thermostatted_ensemble".into(),
             if effective_thermostat { 1.0 } else { 0.0 },
         ));
+        metrics.push(("lammps_regime_id".into(), self.config.regime.id()));
+
+        if !self.config.is_valid() {
+            checks_run += 1;
+            violations.push(Violation::hard(
+                "LAMMPS_INVALID_CONTRACT_CONFIG",
+                "LAMMPS contract configuration contains NaN, Infinity, or non-positive threshold.",
+            ));
+        }
 
         checks_run += 1;
         if saw_nan {
@@ -711,9 +1010,9 @@ impl VerifierGate<LammpsInput> for LammpsVerifier {
                         self.config.max_rel_energy_drift,
                     )
                 };
-                let drift = (e_end - e_start).abs() / e_start.abs().max(1.0);
+                let (drift_ok, drift) = lammps_energy_drift_ok(e_start, e_end, bound);
                 metrics.push(("rel_energy_drift".into(), drift));
-                if !drift.is_finite() || drift > bound {
+                if !drift_ok {
                     violations.push(Violation::hard_metric(
                         "LAMMPS_ENERGY_DRIFT_EXCEEDED",
                         "Total energy drift exceeds thermodynamic stability bound.",
@@ -723,15 +1022,28 @@ impl VerifierGate<LammpsInput> for LammpsVerifier {
                     ));
                 }
             }
-            let max_temp = blk
-                .temps
-                .iter()
-                .copied()
-                .fold(0.0_f64, f64::max);
-            if max_temp > 0.0 {
+            if !blk.temps.is_empty() {
                 checks_run += 1;
+                let min_temp = blk
+                    .temps
+                    .iter()
+                    .copied()
+                    .fold(f64::INFINITY, nan_safe_min);
+                let max_temp = blk
+                    .temps
+                    .iter()
+                    .copied()
+                    .fold(f64::NEG_INFINITY, nan_safe_max);
                 metrics.push(("max_temp_k".into(), max_temp));
-                if !max_temp.is_finite() || max_temp > self.config.max_temp_k {
+                if !min_temp.is_finite() || min_temp < 0.0 {
+                    violations.push(Violation::hard_metric(
+                        "LAMMPS_INVALID_TEMPERATURE",
+                        "MD temperature is negative (sub-0 K) or non-finite.",
+                        min_temp,
+                        0.0,
+                        "K",
+                    ));
+                } else if !lammps_temperature_bounds_ok(min_temp, max_temp, self.config.max_temp_k) {
                     violations.push(Violation::hard_metric(
                         "LAMMPS_TEMPERATURE_BLOWUP",
                         "MD temperature exceeds physical ceiling.",

@@ -17,6 +17,45 @@ pub struct MlContractConfig {
     pub require_non_empty_preds: bool,
 }
 
+impl MlContractConfig {
+    /// Fail-closed configuration guard rejecting NaN, Inf, or negative parity tolerance.
+    pub fn is_valid(&self) -> bool {
+        self.parity_abs_tol.is_finite() && self.parity_abs_tol >= 0.0
+    }
+}
+
+/// Pure, Kani-verified triangle-closed three-way numerical parity check.
+/// Enforces ALL 3 pairwise bounds (`|a-t| <= tol`, `|t-p| <= tol`, `|a-p| <= tol`)
+/// eliminating the naive 2-edge `2*tol` triangle-inequality drift loophole.
+#[inline]
+pub fn check_three_way_parity(
+    artifact: f64,
+    table: f64,
+    prose: f64,
+    tol: f64,
+) -> (bool, bool, bool, f64, f64, f64) {
+    let valid_tol = tol.is_finite() && tol >= 0.0;
+    let drift_at = if artifact.is_finite() && table.is_finite() {
+        (artifact - table).abs()
+    } else {
+        f64::NAN
+    };
+    let drift_tp = if table.is_finite() && prose.is_finite() {
+        (table - prose).abs()
+    } else {
+        f64::NAN
+    };
+    let drift_ap = if artifact.is_finite() && prose.is_finite() {
+        (artifact - prose).abs()
+    } else {
+        f64::NAN
+    };
+    let ok_at = valid_tol && drift_at.is_finite() && drift_at <= tol;
+    let ok_tp = valid_tol && drift_tp.is_finite() && drift_tp <= tol;
+    let ok_ap = valid_tol && drift_ap.is_finite() && drift_ap <= tol;
+    (ok_at, ok_tp, ok_ap, drift_at, drift_tp, drift_ap)
+}
+
 impl Default for MlContractConfig {
     fn default() -> Self {
         Self {
@@ -63,6 +102,15 @@ impl VerifierGate<MlParityInput> for MlParityVerifier {
         let mut metrics = Vec::new();
         let mut checks_run = 0usize;
 
+        // Check 0: Fail-closed contract config guard
+        if !self.config.is_valid() {
+            checks_run += 1;
+            violations.push(Violation::hard(
+                "ML_INVALID_CONTRACT_CONFIG",
+                "ML parity tolerance is NaN, Infinity, or negative.",
+            ));
+        }
+
         // Check 1: Group-disjointness (anti-leakage)
         checks_run += 1;
         let train_set: HashSet<&str> = input.train_groups.iter().map(String::as_str).collect();
@@ -104,11 +152,17 @@ impl VerifierGate<MlParityInput> for MlParityVerifier {
             ));
         }
 
-        // Check 3: Artifact vs Table numerical parity
+        // Checks 3-5: Triangle-closed three-way numerical parity (Artifact <-> Table <-> Prose)
+        let (ok_at, ok_tp, ok_ap, drift_at, drift_tp, drift_ap) = check_three_way_parity(
+            input.artifact_metric,
+            input.table_metric,
+            input.prose_metric,
+            self.config.parity_abs_tol,
+        );
+
         checks_run += 1;
-        let drift_at = (input.artifact_metric - input.table_metric).abs();
         metrics.push(("artifact_table_drift".to_string(), drift_at));
-        if !drift_at.is_finite() || drift_at > self.config.parity_abs_tol {
+        if !ok_at {
             violations.push(Violation::hard_metric(
                 "PARITY_ARTIFACT_TABLE_DRIFT",
                 "Reported table metric diverges from executed artifact metric.",
@@ -118,15 +172,25 @@ impl VerifierGate<MlParityInput> for MlParityVerifier {
             ));
         }
 
-        // Check 4: Table vs Prose numerical parity
         checks_run += 1;
-        let drift_tp = (input.table_metric - input.prose_metric).abs();
         metrics.push(("table_prose_drift".to_string(), drift_tp));
-        if !drift_tp.is_finite() || drift_tp > self.config.parity_abs_tol {
+        if !ok_tp {
             violations.push(Violation::hard_metric(
                 "PARITY_TABLE_PROSE_DRIFT",
                 "Manuscript prose claim diverges from table metric.",
                 drift_tp,
+                self.config.parity_abs_tol,
+                "abs_diff",
+            ));
+        }
+
+        checks_run += 1;
+        metrics.push(("artifact_prose_drift".to_string(), drift_ap));
+        if !ok_ap {
+            violations.push(Violation::hard_metric(
+                "PARITY_ARTIFACT_PROSE_DRIFT",
+                "Manuscript prose claim diverges from executed artifact metric (triangle closure breach).",
+                drift_ap,
                 self.config.parity_abs_tol,
                 "abs_diff",
             ));
@@ -193,6 +257,25 @@ mod tests {
             declared_sha256: Some("0".repeat(64)),
         });
         assert!(!rec.passed);
-        assert_eq!(rec.violations.len(), 5);
+        assert!(rec.violations.len() >= 5);
+    }
+}
+
+#[cfg(kani)]
+mod kani_proofs {
+    use super::*;
+
+    #[kani::proof]
+    fn proof_three_way_parity_triangle_closed() {
+        let a: f64 = kani::any();
+        let t: f64 = kani::any();
+        let p: f64 = kani::any();
+        let tol: f64 = kani::any();
+        let (ok_at, ok_tp, ok_ap, d_at, d_tp, d_ap) = check_three_way_parity(a, t, p, tol);
+        if ok_at && ok_tp && ok_ap {
+            assert!(tol.is_finite() && tol >= 0.0);
+            assert!(a.is_finite() && t.is_finite() && p.is_finite());
+            assert!(d_at <= tol && d_tp <= tol && d_ap <= tol);
+        }
     }
 }

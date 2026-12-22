@@ -14,3 +14,6 @@ sciverify-core = { path = "../sciverify-core" }
 sciverify-dft = { path = "../sciverify-dft" }
 sciverify-cfd = { path = "../sciverify-cfd" }
 sciverify-ml = { path = "../sciverify-ml" }
+
+[lints]
+workspace = true

@@ -7,3 +7,6 @@ description = "Sub-millisecond deterministic CFD mesh, residual, conservation, a
 
 [dependencies]
 sciverify-core = { path = "../sciverify-core" }
+
+[lints]
+workspace = true

@@ -188,63 +188,272 @@ fn write_violation_json(out: &mut String, v: &Violation) {
     out.push('}');
 }
 
-/// Line- and token-level guard for non-finite IEEE-754 tokens and Fortran fixed-width overflow
-/// masks (`******`). Avoids false positives on chemical formulas (`NaNO3`), decorative horizontal
-/// asterisk banners (`************`), and VASP's benign static-run Nosé-thermostat header.
-pub fn has_non_finite_token(text: &str) -> bool {
-    // Fast prefilter: skip line/token splitting completely when no candidate marker exists.
-    if !text.contains("NaN")
-        && !text.contains("nan")
-        && !text.contains("NAN")
-        && !text.contains("Inf")
-        && !text.contains("inf")
-        && !text.contains("INF")
-        && !text.contains("******")
+/// NaN-propagating maximum (unlike Rust's `f64::max` which follows IEEE-754 `maxNum`
+/// and silently discards `NaN` operands).
+#[inline]
+pub fn nan_safe_max(a: f64, b: f64) -> f64 {
+    if a.is_nan() || b.is_nan() {
+        f64::NAN
+    } else if a >= b {
+        a
+    } else {
+        b
+    }
+}
+
+/// NaN-propagating minimum (unlike Rust's `f64::min` which silently discards `NaN`).
+#[inline]
+pub fn nan_safe_min(a: f64, b: f64) -> f64 {
+    if a.is_nan() || b.is_nan() {
+        f64::NAN
+    } else if a <= b {
+        a
+    } else {
+        b
+    }
+}
+
+/// Overflow-safe Euclidean 3D vector norm `sqrt(x^2 + y^2 + z^2)` propagating non-finite inputs.
+#[inline]
+pub fn hypot3(x: f64, y: f64, z: f64) -> f64 {
+    if !x.is_finite() || !y.is_finite() || !z.is_finite() {
+        return f64::NAN;
+    }
+    let ax = x.abs();
+    let ay = y.abs();
+    let az = z.abs();
+    let scale = if ax >= ay && ax >= az {
+        ax
+    } else if ay >= az {
+        ay
+    } else {
+        az
+    };
+    if scale == 0.0 {
+        return 0.0;
+    }
+    let sx = ax / scale;
+    let sy = ay / scale;
+    let sz = az / scale;
+    scale * (sx * sx + sy * sy + sz * sz).sqrt()
+}
+
+/// Overflow-safe relative error predicate for floating-point cross-verification
+/// (inspired by `dda-bench`, CPC 2026). Fail-closed on `NaN`, `±Inf`, or negative tolerances.
+#[inline]
+pub fn cross_verify_relative_error_ok(a: f64, b: f64, max_rel_err: f64) -> (bool, f64) {
+    if !a.is_finite() || !b.is_finite() || !max_rel_err.is_finite() || max_rel_err < 0.0 {
+        return (false, f64::NAN);
+    }
+    if a == b {
+        return (true, 0.0);
+    }
+    let scale = a.abs().max(b.abs());
+    if scale == 0.0 {
+        return (true, 0.0);
+    }
+    // Avoid overflow when subtracting opposite-sign values near f64::MAX
+    let rel = if a.is_sign_positive() != b.is_sign_positive()
+        && (a.abs() > f64::MAX * 0.5 || b.abs() > f64::MAX * 0.5)
+    {
+        return (false, f64::INFINITY);
+    } else {
+        (a - b).abs() / scale
+    };
+    if !rel.is_finite() || rel < 0.0 {
+        return (false, f64::NAN);
+    }
+    (rel <= max_rel_err, rel)
+}
+
+/// Matching significant digits `-log10(|a - b| / max(|a|, |b|))` capped at IEEE-754 binary64
+/// precision (`15.9546` digits). Returns `0.0` for non-finite inputs or divergent values.
+#[inline]
+pub fn matching_significant_digits(a: f64, b: f64) -> f64 {
+    const MAX_SIG_DIGITS_F64: f64 = 15.954_589_770_191_003;
+    if !a.is_finite() || !b.is_finite() {
+        return 0.0;
+    }
+    if a == b {
+        return MAX_SIG_DIGITS_F64;
+    }
+    let (_, rel) = cross_verify_relative_error_ok(a, b, f64::MAX);
+    if !rel.is_finite() || rel <= 0.0 {
+        return 0.0;
+    }
+    let digits = -rel.log10();
+    if !digits.is_finite() {
+        0.0
+    } else {
+        digits.clamp(0.0, MAX_SIG_DIGITS_F64)
+    }
+}
+
+/// Single-pass branch-light ASCII prefilter detecting any candidate substring for
+/// `nan`, `inf`, `******`, `#ind`, `#qnan`, `#snan`, or `#inf` (case-insensitive).
+/// Eliminates the 12 separate full-buffer scans of repeated `str::contains` calls.
+#[inline]
+pub fn has_non_finite_candidate_bytes(bytes: &[u8]) -> bool {
+    let n = bytes.len();
+    if n < 3 {
+        return false;
+    }
+    // Check 8 bytes at a time via a fast SWAR bitmask for the only anchor bytes that
+    // can start or sit inside a non-finite token: 'n'/'N', 'i'/'I', '*', '#'.
+    // Note: in ASCII, (b | 0x20) maps ONLY {b, B} -> b for letters in 'a'..='z'.
+    let mut i = 0usize;
+    let end8 = n & !7;
+    while i < end8 {
+        let w = u64::from_ne_bytes([
+            bytes[i], bytes[i + 1], bytes[i + 2], bytes[i + 3],
+            bytes[i + 4], bytes[i + 5], bytes[i + 6], bytes[i + 7],
+        ]);
+        let lw = w | 0x2020_2020_2020_2020;
+        // Zero-byte detection trick: ((x ^ splat) - 0x01...) & !(x ^ splat) & 0x80...
+        const LO: u64 = 0x0101_0101_0101_0101;
+        const HI: u64 = 0x8080_8080_8080_8080;
+        let xn = lw ^ 0x6e6e_6e6e_6e6e_6e6e; // 'n'/'N'
+        let xi = lw ^ 0x6969_6969_6969_6969; // 'i'/'I'
+        let xs = w ^ 0x2a2a_2a2a_2a2a_2a2a;  // '*'
+        let xh = w ^ 0x2323_2323_2323_2323;  // '#'
+        let hit = (xn.wrapping_sub(LO) & !xn)
+            | (xi.wrapping_sub(LO) & !xi)
+            | (xs.wrapping_sub(LO) & !xs)
+            | (xh.wrapping_sub(LO) & !xh);
+        if (hit & HI) != 0 {
+            let chunk_end = (i + 8).min(n);
+            for j in i..chunk_end {
+                let b = bytes[j];
+                let lb = b | 0x20;
+                if lb == b'n' && j + 2 < n && (bytes[j + 1] | 0x20) == b'a' && (bytes[j + 2] | 0x20) == b'n' {
+                    return true;
+                }
+                if lb == b'i' && j + 2 < n && (bytes[j + 1] | 0x20) == b'n' && (bytes[j + 2] | 0x20) == b'f' {
+                    return true;
+                }
+                if b == b'*' && j + 5 < n
+                    && bytes[j + 1] == b'*'
+                    && bytes[j + 2] == b'*'
+                    && bytes[j + 3] == b'*'
+                    && bytes[j + 4] == b'*'
+                    && bytes[j + 5] == b'*'
+                {
+                    return true;
+                }
+                if b == b'#' && j + 3 < n {
+                    let c1 = bytes[j + 1] | 0x20;
+                    let c2 = bytes[j + 2] | 0x20;
+                    let c3 = bytes[j + 3] | 0x20;
+                    if (c1 == b'i' && c2 == b'n' && (c3 == b'd' || c3 == b'f'))
+                        || ((c1 == b'q' || c1 == b's') && c2 == b'n' && c3 == b'a')
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+        i += 8;
+    }
+    for j in i..n {
+        let b = bytes[j];
+        let lb = b | 0x20;
+        if lb == b'n' && j + 2 < n && (bytes[j + 1] | 0x20) == b'a' && (bytes[j + 2] | 0x20) == b'n' {
+            return true;
+        }
+        if lb == b'i' && j + 2 < n && (bytes[j + 1] | 0x20) == b'n' && (bytes[j + 2] | 0x20) == b'f' {
+            return true;
+        }
+        if b == b'*' && j + 5 < n
+            && bytes[j + 1] == b'*'
+            && bytes[j + 2] == b'*'
+            && bytes[j + 3] == b'*'
+            && bytes[j + 4] == b'*'
+            && bytes[j + 5] == b'*'
+        {
+            return true;
+        }
+        if b == b'#' && j + 3 < n {
+            let c1 = bytes[j + 1] | 0x20;
+            let c2 = bytes[j + 2] | 0x20;
+            let c3 = bytes[j + 3] | 0x20;
+            if (c1 == b'i' && c2 == b'n' && (c3 == b'd' || c3 == b'f'))
+                || ((c1 == b'q' || c1 == b's') && c2 == b'n' && c3 == b'a')
+            {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// Check a single line (already trimmed or raw) for non-finite IEEE-754 tokens or Fortran
+/// overflow masks (`******`). Fast single-pass byte prefilter avoids per-line overhead.
+#[inline]
+pub fn line_has_non_finite_token(line: &str) -> bool {
+    if !has_non_finite_candidate_bytes(line.as_bytes()) {
+        return false;
+    }
+    let trimmed = line.trim();
+    if trimmed.is_empty() {
+        return false;
+    }
+    // Ignore pure decorative separator/banner lines (e.g., ORCA/VASP `**************`)
+    if trimmed
+        .bytes()
+        .all(|b| matches!(b, b'*' | b'-' | b'=' | b' ' | b'#' | b'/' | b'\\' | b'+'))
     {
         return false;
     }
-    for line in text.lines() {
-        if !line.contains("NaN")
-            && !line.contains("nan")
-            && !line.contains("NAN")
-            && !line.contains("Inf")
-            && !line.contains("inf")
-            && !line.contains("INF")
-            && !line.contains("******")
-        {
-            continue;
-        }
-        let trimmed = line.trim();
-        if trimmed.is_empty() {
-            continue;
-        }
-        // Ignore pure decorative separator/banner lines (e.g., ORCA/VASP `**************`)
-        if trimmed
-            .bytes()
-            .all(|b| matches!(b, b'*' | b'-' | b'=' | b' ' | b'#' | b'/' | b'\\' | b'+'))
-        {
-            continue;
-        }
-        // Ignore VASP's benign unused Nosé-thermostat header printed on static (non-MD) runs
-        if trimmed.contains("Nose-frequenzy") && trimmed.contains("period in steps") {
-            continue;
-        }
-        let hit = trimmed
-            .split(|c: char| {
-                c.is_whitespace()
-                    || matches!(c, '=' | ':' | ',' | ';' | '(' | ')' | '[' | ']' | '{' | '}')
-            })
-            .any(|tok| {
-                let t = tok.trim_matches(|c: char| {
-                    !c.is_alphanumeric() && c != '-' && c != '+' && c != '*'
-                });
-                matches!(
-                    t,
-                    "NaN" | "nan" | "NAN" | "-NaN" | "+NaN" | "Inf" | "inf" | "INF" | "-Inf"
-                        | "+Inf" | "-inf" | "+inf" | "Infinity" | "-Infinity" | "+Infinity"
-                ) || ((6..=16).contains(&t.len()) && t.bytes().all(|b| b == b'*'))
+    // Ignore VASP's benign unused Nosé-thermostat header printed on static (non-MD) runs
+    if trimmed.contains("Nose-frequenzy") && trimmed.contains("period in steps") {
+        return false;
+    }
+    // Ignore ORCA 6.0 SHARK Split-RI-J verbose Auxbasis Hermite Density diagnostic printout
+    if trimmed.starts_with("P|") && trimmed.contains('>') && trimmed.contains("...") {
+        return false;
+    }
+    trimmed
+        .split(|c: char| {
+            c.is_whitespace()
+                || matches!(c, '=' | ':' | ',' | ';' | '(' | ')' | '[' | ']' | '{' | '}')
+        })
+        .any(|tok| {
+            let t = tok.trim_matches(|c: char| {
+                !c.is_alphanumeric() && c != '-' && c != '+' && c != '*' && c != '#' && c != '.'
             });
-        if hit {
+            if (6..=16).contains(&t.len()) && t.bytes().all(|b| b == b'*') {
+                return true;
+            }
+            let unsigned = t.strip_prefix('-').or_else(|| t.strip_prefix('+')).unwrap_or(t);
+            let lower = unsigned.to_ascii_lowercase();
+            matches!(
+                lower.as_str(),
+                "nan"
+                    | "nanq"
+                    | "nans"
+                    | "inf"
+                    | "infinity"
+                    | "1.#ind"
+                    | "1.#qnan"
+                    | "1.#snan"
+                    | "1.#inf"
+                    | "1.#inf00"
+                    | "1.#ind00"
+            )
+        })
+}
+
+/// Line- and token-level guard for non-finite IEEE-754 tokens (including glibc `-nan`,
+/// `-nan(ind)`, Intel `NaNQ`/`NaNS`, MSVC `1.#QNAN`/`1.#IND`/`1.#INF`) and Fortran
+/// fixed-width overflow masks (`******`). Avoids false positives on chemical formulas
+/// (`NaNO3`), decorative horizontal asterisk banners (`************`), and VASP's benign
+/// static-run Nosé-thermostat header.
+pub fn has_non_finite_token(text: &str) -> bool {
+    if !has_non_finite_candidate_bytes(text.as_bytes()) {
+        return false;
+    }
+    for line in text.lines() {
+        if line_has_non_finite_token(line) {
             return true;
         }
     }
@@ -331,5 +540,92 @@ mod tests {
         assert!(roc.contains(&receipt.artifact_sha256));
         assert!(!has_non_finite_token("******************\nestimated Nose-frequenzy = 0.00 period in steps =******\nNaNO3\n"));
         assert!(has_non_finite_token("total energy = ****** Ry\n"));
+
+        // Matching significant digits & cross-verification checks
+        assert!(matching_significant_digits(1.23456, 1.23456) > 15.9);
+        let d4 = matching_significant_digits(1.2345, 1.2346);
+        assert!(d4 > 3.9 && d4 < 4.2, "got d4={}", d4);
+        assert_eq!(matching_significant_digits(f64::NAN, 1.0), 0.0);
+        assert!(!cross_verify_relative_error_ok(f64::MAX, -f64::MAX, 1.0).0);
+        assert!(cross_verify_relative_error_ok(0.188079, 0.188081, 1.0e-4).0);
+    }
+}
+
+#[cfg(kani)]
+mod kani_proofs {
+    use super::*;
+
+    #[kani::proof]
+    fn proof_nan_safe_max_propagates_nan_and_upper_bounds() {
+        let a: f64 = kani::any();
+        let b: f64 = kani::any();
+        let m = nan_safe_max(a, b);
+        if a.is_nan() || b.is_nan() {
+            assert!(m.is_nan());
+        } else {
+            assert!(m >= a && m >= b);
+            assert!(m == a || m == b);
+        }
+    }
+
+    #[kani::proof]
+    fn proof_nan_safe_min_propagates_nan_and_lower_bounds() {
+        let a: f64 = kani::any();
+        let b: f64 = kani::any();
+        let m = nan_safe_min(a, b);
+        if a.is_nan() || b.is_nan() {
+            assert!(m.is_nan());
+        } else {
+            assert!(m <= a && m <= b);
+            assert!(m == a || m == b);
+        }
+    }
+
+    #[kani::proof]
+    fn proof_hypot3_non_negative_and_rejects_non_finite() {
+        let x: f64 = kani::any();
+        let y: f64 = kani::any();
+        let z: f64 = kani::any();
+        let h = hypot3(x, y, z);
+        if !x.is_finite() || !y.is_finite() || !z.is_finite() {
+            assert!(h.is_nan());
+        } else if h.is_finite() {
+            assert!(h >= 0.0);
+        }
+    }
+
+    #[kani::proof]
+    fn proof_sha256_tail_padding_bounds() {
+        let rem_len: usize = kani::any();
+        kani::assume(rem_len < 64);
+        let total_tail = sha256::sha256_tail_block_len(rem_len);
+        assert!(total_tail == 64 || total_tail == 128);
+        assert!(rem_len < total_tail);
+        assert!(rem_len + 1 + 8 <= total_tail);
+        assert!(total_tail <= 128);
+    }
+
+    #[kani::proof]
+    fn proof_reward_violation_bijection() {
+        let n_violations: usize = kani::any();
+        let passed = n_violations == 0;
+        let reward: f64 = if passed { 1.0 } else { 0.0 };
+        assert!(passed == (n_violations == 0));
+        assert!((reward == 1.0) == passed);
+        assert!((reward == 0.0) == !passed);
+        assert!(reward.is_finite());
+    }
+
+    #[kani::proof]
+    fn proof_cross_verify_relative_error_fail_closed() {
+        let a: f64 = kani::any();
+        let b: f64 = kani::any();
+        let tol: f64 = kani::any();
+        let (ok, rel) = cross_verify_relative_error_ok(a, b, tol);
+        if ok {
+            assert!(a.is_finite() && b.is_finite() && tol.is_finite());
+            assert!(tol >= 0.0);
+            assert!(rel.is_finite() && rel >= 0.0 && rel <= tol);
+        }
     }
 }

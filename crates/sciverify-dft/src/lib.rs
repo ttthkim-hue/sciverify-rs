@@ -13,8 +13,9 @@
 
 pub mod extra_solvers;
 pub use extra_solvers::{
-    LammpsContractConfig, LammpsEnsemble, LammpsInput, LammpsVerifier, OrcaContractConfig,
-    OrcaInput, OrcaVerifier, VaspContractConfig, VaspInput, VaspVerifier,
+    lammps_energy_drift_ok, lammps_temperature_bounds_ok, LammpsContractConfig, LammpsEnsemble,
+    LammpsInput, LammpsRegime, LammpsVerifier, OrcaContractConfig, OrcaInput, OrcaVerifier,
+    VaspContractConfig, VaspInput, VaspVerifier,
 };
 
 use sciverify_core::{GateReceipt, VerifierGate, Violation};
@@ -33,6 +34,42 @@ pub struct DftContractConfig {
     /// by default force convergence is gated strictly on ionic relaxation runs so displaced
     /// single-point snapshots for phonons, NEB, or uMLIP training do not false-fail).
     pub require_force_for_scf: bool,
+}
+
+impl DftContractConfig {
+    /// Fail-closed contract configuration soundness check (rejects NaN/Inf/negative bounds).
+    pub fn is_valid(&self) -> bool {
+        self.max_scf_accuracy_ry.is_finite()
+            && self.max_scf_accuracy_ry >= 0.0
+            && self.max_total_force_ry_au.is_finite()
+            && self.max_total_force_ry_au >= 0.0
+            && self.max_ecut_delta_ry.is_finite()
+            && self.max_ecut_delta_ry >= 0.0
+            && self
+                .max_stress_kbar
+                .map_or(true, |p| p.is_finite() && p >= 0.0)
+    }
+}
+
+/// Pure, Kani-verified non-negative upper-bound scalar check for DFT accuracy & force norms.
+#[inline]
+pub fn dft_non_negative_bound_ok(val: f64, max_bound: f64) -> bool {
+    val.is_finite() && max_bound.is_finite() && max_bound >= 0.0 && val >= 0.0 && val <= max_bound
+}
+
+/// Pure, Kani-verified cutoff sweep convergence step check (requires strictly increasing ecut).
+#[inline]
+pub fn dft_ecut_step_ok(ecut_prev: f64, e_prev: f64, ecut_last: f64, e_last: f64, max_delta: f64) -> (bool, bool, f64) {
+    let mono_ecut = ecut_prev.is_finite() && ecut_last.is_finite() && ecut_last > ecut_prev;
+    if !e_prev.is_finite() || !e_last.is_finite() {
+        return (mono_ecut, false, f64::NAN);
+    }
+    let delta = (e_last - e_prev).abs();
+    let conv_ok = max_delta.is_finite()
+        && max_delta >= 0.0
+        && delta.is_finite()
+        && delta <= max_delta;
+    (mono_ecut, conv_ok, delta)
 }
 
 impl Default for DftContractConfig {
@@ -114,7 +151,7 @@ impl VerifierGate<DftInput> for DftVerifier {
 
         for line in text.lines() {
             let trimmed = line.trim();
-            if sciverify_core::has_non_finite_token(trimmed) {
+            if !saw_nan && sciverify_core::line_has_non_finite_token(trimmed) {
                 saw_nan = true;
             }
             if trimmed.contains("convergence has been achieved") {
@@ -163,6 +200,15 @@ impl VerifierGate<DftInput> for DftVerifier {
         metrics.push(("scf_steps_converged".to_string(), scf_converged_count as f64));
         metrics.push(("scf_steps_failed".to_string(), scf_failed_count as f64));
 
+        // Check 0: Fail-closed contract configuration soundness guard
+        if !self.config.is_valid() {
+            checks_run += 1;
+            violations.push(Violation::hard(
+                "DFT_INVALID_CONTRACT_CONFIG",
+                "DFT contract configuration contains NaN, Infinity, or negative threshold.",
+            ));
+        }
+
         // Check 1: NaN / Inf / Fortran overflow guard
         checks_run += 1;
         if saw_nan {
@@ -205,14 +251,14 @@ impl VerifierGate<DftInput> for DftVerifier {
             )),
         }
 
-        // Check 5: SCF accuracy ceiling
+        // Check 5: SCF accuracy ceiling (rejects negative or non-finite accuracy)
         checks_run += 1;
         if let Some(acc) = last_scf_accuracy {
             metrics.push(("scf_accuracy_ry".to_string(), acc));
-            if !acc.is_finite() || acc > self.config.max_scf_accuracy_ry {
+            if !dft_non_negative_bound_ok(acc, self.config.max_scf_accuracy_ry) {
                 violations.push(Violation::hard_metric(
                     "DFT_SCF_ACCURACY_EXCEEDED",
-                    "Estimated SCF accuracy exceeds configured tolerance.",
+                    "Estimated SCF accuracy is negative, non-finite, or exceeds configured tolerance.",
                     acc,
                     self.config.max_scf_accuracy_ry,
                     "Ry",
@@ -230,10 +276,10 @@ impl VerifierGate<DftInput> for DftVerifier {
             metrics.push(("total_force_ry_au".to_string(), force));
             if is_relax_run || self.config.require_force_for_scf {
                 checks_run += 1;
-                if !force.is_finite() || force > self.config.max_total_force_ry_au {
+                if !dft_non_negative_bound_ok(force, self.config.max_total_force_ry_au) {
                     violations.push(Violation::hard_metric(
                         "DFT_RESIDUAL_FORCE_EXCEEDED",
-                        "Total atomic residual force exceeds relaxation tolerance.",
+                        "Total atomic residual force is negative, non-finite, or exceeds relaxation tolerance.",
                         force,
                         self.config.max_total_force_ry_au,
                         "Ry/au",
@@ -247,7 +293,7 @@ impl VerifierGate<DftInput> for DftVerifier {
             metrics.push(("pressure_kbar".to_string(), p_kbar));
             if let Some(max_p) = self.config.max_stress_kbar {
                 checks_run += 1;
-                if !p_kbar.is_finite() || p_kbar.abs() > max_p {
+                if !dft_non_negative_bound_ok(p_kbar.abs(), max_p) {
                     violations.push(Violation::hard_metric(
                         "DFT_STRESS_PRESSURE_EXCEEDED",
                         "Hydrostatic cell stress exceeds vc-relax tolerance.",
@@ -273,13 +319,29 @@ impl VerifierGate<DftInput> for DftVerifier {
             }
         }
 
-        // Check 9: Cutoff sweep convergence delta
+        // Check 9: Cutoff sweep convergence delta (enforces strictly increasing ecut grid)
         if input.ecut_sweep.len() >= 2 {
             checks_run += 1;
             let n = input.ecut_sweep.len();
-            let delta = (input.ecut_sweep[n - 1].1 - input.ecut_sweep[n - 2].1).abs();
+            let all_strictly_increasing = input
+                .ecut_sweep
+                .windows(2)
+                .all(|w| w[0].0.is_finite() && w[1].0.is_finite() && w[1].0 > w[0].0);
+            let (mono_tail, conv_ok, delta) = dft_ecut_step_ok(
+                input.ecut_sweep[n - 2].0,
+                input.ecut_sweep[n - 2].1,
+                input.ecut_sweep[n - 1].0,
+                input.ecut_sweep[n - 1].1,
+                self.config.max_ecut_delta_ry,
+            );
             metrics.push(("ecut_tail_delta_ry".to_string(), delta));
-            if !delta.is_finite() || delta > self.config.max_ecut_delta_ry {
+            if !all_strictly_increasing || !mono_tail {
+                violations.push(Violation::hard(
+                    "DFT_ECUT_SWEEP_NON_MONOTONIC",
+                    "Plane-wave cutoff sweep must use strictly increasing finite ecut values.",
+                ));
+            }
+            if !conv_ok {
                 violations.push(Violation::hard_metric(
                     "DFT_ECUT_SWEEP_UNCONVERGED",
                     "Final plane-wave cutoff step energy delta exceeds convergence threshold.",
@@ -585,5 +647,99 @@ Total wall time: 0:00:01
 ";
         let rec_hmc = v.verify(&LammpsInput { log_text: hmc_log.into() });
         assert!(rec_hmc.passed, "Canonical HMC thermal noise should pass Q3/Q4 tail check: {:?}", rec_hmc.violations);
+    }
+
+    #[test]
+    fn test_lammps_non_classical_regimes_and_adversarial_guards() {
+        let eff_log = "\
+pair_style eff/cut 1000.0
+fix 1 all nvt/eff temp 10000.0 10000.0 0.1
+Step Temp TotEng
+0 30000.0 -33.5
+1000 10842.0 -33.2
+Loop time of 1.0 on 4 procs
+Total wall time: 0:00:01
+";
+        let r_cls = LammpsVerifier::default().verify(&LammpsInput { log_text: eff_log.into() });
+        assert!(!r_cls.passed);
+        assert!(r_cls.warnings.iter().any(|w| w.code == "LAMMPS_REGIME_HINT_PLASMA_EFF"));
+        let r_eff = LammpsVerifier::new(LammpsContractConfig::from_regime(LammpsRegime::PlasmaEff))
+            .verify(&LammpsInput { log_text: eff_log.into() });
+        assert!(r_eff.passed, "PlasmaEff should pass 10,842 K eff/cut: {:?}", r_eff.violations);
+
+        let fep_log = "\
+Step Temp Press Volume TotEng PotEng v_lambda
+0 301.8 533.3 4321.4 -79.14 -422.83 1.0
+100000 306.3 5295.6 4321.4 -36.78 -385.57 0.0
+Loop time of 93.0 on 4 procs
+Total wall time: 0:01:33
+";
+        let r_fep_cls = LammpsVerifier::default().verify(&LammpsInput { log_text: fep_log.into() });
+        assert!(!r_fep_cls.passed);
+        assert!(r_fep_cls.warnings.iter().any(|w| w.code == "LAMMPS_REGIME_HINT_ALCHEMICAL_FEP"));
+        let r_fep = LammpsVerifier::new(LammpsContractConfig::from_regime(LammpsRegime::AlchemicalFep))
+            .verify(&LammpsInput { log_text: fep_log.into() });
+        assert!(r_fep.passed, "AlchemicalFep should pass lambda sweep: {:?}", r_fep.violations);
+
+        // Adversarial NaN / negative Kelvin / lost atoms MUST still fail in every regime
+        for regime in [
+            LammpsRegime::PlasmaEff,
+            LammpsRegime::AlchemicalFep,
+            LammpsRegime::CoarseRelax,
+        ] {
+            let v = LammpsVerifier::new(LammpsContractConfig::from_regime(regime));
+            assert!(!v.verify(&LammpsInput { log_text: "Step Temp TotEng\n0 -10.0 -1.0\nLoop time of 0.1\nTotal wall time: 0:00:01\n".into() }).passed);
+            assert!(!v.verify(&LammpsInput { log_text: "Step Temp TotEng\n0 NaN -1.0\nTotal wall time: 0:00:01\n".into() }).passed);
+            assert!(!v.verify(&LammpsInput { log_text: "Step Temp TotEng\n0 300.0 -1.0\nERROR: Lost atoms\nTotal wall time: 0:00:01\n".into() }).passed);
+        }
+    }
+}
+
+#[cfg(kani)]
+mod kani_proofs {
+    use super::*;
+
+    #[kani::proof]
+    fn proof_dft_non_negative_bound_fail_closed() {
+        let val: f64 = kani::any();
+        let max_b: f64 = kani::any();
+        if dft_non_negative_bound_ok(val, max_b) {
+            assert!(val.is_finite() && max_b.is_finite());
+            assert!(val >= 0.0 && val <= max_b);
+        }
+    }
+
+    #[kani::proof]
+    fn proof_dft_ecut_step_strictly_increasing_and_bounded() {
+        let c0: f64 = kani::any();
+        let e0: f64 = kani::any();
+        let c1: f64 = kani::any();
+        let e1: f64 = kani::any();
+        let tol: f64 = kani::any();
+        let (mono, conv, delta) = dft_ecut_step_ok(c0, e0, c1, e1, tol);
+        if mono && conv {
+            assert!(c0.is_finite() && c1.is_finite() && c1 > c0);
+            assert!(e0.is_finite() && e1.is_finite() && tol.is_finite() && tol >= 0.0);
+            assert!(delta.is_finite() && delta <= tol);
+        }
+    }
+
+    #[kani::proof]
+    fn proof_lammps_temperature_and_drift_fail_closed() {
+        let t_min: f64 = kani::any();
+        let t_max: f64 = kani::any();
+        let ceil: f64 = kani::any();
+        if lammps_temperature_bounds_ok(t_min, t_max, ceil) {
+            assert!(t_min.is_finite() && t_max.is_finite() && ceil.is_finite());
+            assert!(t_min >= 0.0 && t_max >= t_min && t_max <= ceil);
+        }
+        let e0: f64 = kani::any();
+        let e1: f64 = kani::any();
+        let b: f64 = kani::any();
+        let (ok, drift) = lammps_energy_drift_ok(e0, e1, b);
+        if ok {
+            assert!(e0.is_finite() && e1.is_finite() && b.is_finite() && b >= 0.0);
+            assert!(drift.is_finite() && drift >= 0.0 && drift <= b);
+        }
     }
 }

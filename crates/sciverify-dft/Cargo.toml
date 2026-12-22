@@ -7,3 +7,6 @@ description = "Sub-millisecond deterministic DFT/DFT+U convergence and physical 
 
 [dependencies]
 sciverify-core = { path = "../sciverify-core" }
+
+[lints]
+workspace = true

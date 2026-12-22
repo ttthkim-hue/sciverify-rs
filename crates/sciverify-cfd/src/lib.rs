@@ -1,7 +1,7 @@
 //! Deterministic CFD discretization, OpenFOAM solver-log residual/Courant/continuity,
 //! mass conservation, and Roache 3-grid GCI verifier (v0.3.0).
 
-use sciverify_core::{has_non_finite_token, GateReceipt, VerifierGate, Violation};
+use sciverify_core::{has_non_finite_token, hypot3, line_has_non_finite_token, nan_safe_max, GateReceipt, VerifierGate, Violation};
 use std::time::Instant;
 
 /// Threshold configuration for CFD physical contracts.
@@ -17,6 +17,96 @@ pub struct CfdContractConfig {
     pub max_courant_number: f64,
     pub max_continuity_err: f64,
     pub require_solver_end: bool,
+}
+
+impl CfdContractConfig {
+    /// Fail-closed contract configuration soundness check (rejects NaN/Inf/negative thresholds).
+    pub fn is_valid(&self) -> bool {
+        self.max_non_orthogonality_deg.is_finite()
+            && self.max_non_orthogonality_deg >= 0.0
+            && self.max_non_orthogonality_deg <= 180.0
+            && self.max_skewness.is_finite()
+            && self.max_skewness >= 0.0
+            && self.max_aspect_ratio.is_finite()
+            && self.max_aspect_ratio >= 1.0
+            && self.max_final_residual.is_finite()
+            && self.max_final_residual >= 0.0
+            && self.max_mass_imbalance_ratio.is_finite()
+            && self.max_mass_imbalance_ratio >= 0.0
+            && self.max_gci_fine_pct.is_finite()
+            && self.max_gci_fine_pct >= 0.0
+            && self.safety_factor_fs.is_finite()
+            && self.safety_factor_fs > 0.0
+            && self.max_courant_number.is_finite()
+            && self.max_courant_number >= 0.0
+            && self.max_continuity_err.is_finite()
+            && self.max_continuity_err >= 0.0
+    }
+}
+
+/// Pure, Kani-verified mesh & residual bound predicate (fail-closed on NaN/Inf/negative/bad config).
+#[inline]
+pub fn cfd_scalar_metric_ok(value: f64, min_allowed: f64, max_allowed: f64) -> bool {
+    value.is_finite()
+        && min_allowed.is_finite()
+        && max_allowed.is_finite()
+        && min_allowed <= max_allowed
+        && value >= min_allowed
+        && value <= max_allowed
+}
+
+/// Pure, Kani-verified overflow-free Roache 3-grid GCI monotonicity & finiteness pre-check.
+/// Replaces `(fine - medium) * (medium - coarse) >= 0.0` (which overflows `0.0 * Inf -> NaN`
+/// on extreme finite doubles) with exact comparison monotonicity.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GciPrecheck {
+    Invalid,
+    ConvergedExactZero,
+    NonConvergent,
+    ComputeOrder,
+}
+
+#[inline]
+pub fn evaluate_roache_gci_precheck(
+    coarse: f64,
+    medium: f64,
+    fine: f64,
+    r: f64,
+    safety_factor_fs: f64,
+    max_gci_fine_pct: f64,
+) -> GciPrecheck {
+    if !coarse.is_finite()
+        || !medium.is_finite()
+        || !fine.is_finite()
+        || !r.is_finite()
+        || !safety_factor_fs.is_finite()
+        || !max_gci_fine_pct.is_finite()
+    {
+        return GciPrecheck::Invalid;
+    }
+    if r <= 1.0 || safety_factor_fs <= 0.0 || max_gci_fine_pct < 0.0 {
+        return GciPrecheck::Invalid;
+    }
+    let monotonic = (fine >= medium && medium >= coarse) || (fine <= medium && medium <= coarse);
+    if !monotonic {
+        return GciPrecheck::Invalid;
+    }
+    let eps21 = (fine - medium).abs();
+    let eps32 = (medium - coarse).abs();
+    if !eps21.is_finite() || !eps32.is_finite() {
+        return GciPrecheck::Invalid;
+    }
+    if eps21 <= 1.0e-12 {
+        return GciPrecheck::ConvergedExactZero;
+    }
+    if eps32 <= eps21 {
+        return GciPrecheck::NonConvergent;
+    }
+    let ratio = eps32 / eps21;
+    if !ratio.is_finite() || ratio <= 1.0 {
+        return GciPrecheck::Invalid;
+    }
+    GciPrecheck::ComputeOrder
 }
 
 impl Default for CfdContractConfig {
@@ -142,6 +232,124 @@ pub fn parse_openfoam_checkmesh(log_text: &str) -> (f64, f64, f64, u64) {
     (non_ortho, skew, aspect, neg_vol)
 }
 
+/// Parse the last valid numeric row from an OpenFOAM `postProcessing/` ASCII data file
+/// (`volFieldValue`, `surfaceFieldValue`, `probes`, etc.), skipping `#` comments and blanks.
+/// Supports both scalar columns (`time value`) and parenthesized 3-vectors (`time (vx vy vz)`),
+/// returning the overflow-safe Euclidean norm `hypot3(vx, vy, vz)` when `col_idx` selects a vector.
+pub fn parse_openfoam_postprocessing_last(text: &str, col_idx: usize) -> Option<f64> {
+    let mut last_val: Option<f64> = None;
+    for line in text.lines() {
+        let t = line.trim();
+        if t.is_empty() || t.starts_with('#') {
+            continue;
+        }
+        // Build logical columns while keeping parenthesized tuples `(vx vy vz)` grouped
+        let mut cols: Vec<&str> = Vec::new();
+        let mut rest = t;
+        while !rest.is_empty() {
+            rest = rest.trim_start();
+            if rest.is_empty() {
+                break;
+            }
+            if rest.starts_with('(') {
+                if let Some(close) = rest.find(')') {
+                    cols.push(&rest[..=close]);
+                    rest = &rest[close + 1..];
+                    continue;
+                } else {
+                    break;
+                }
+            }
+            let end = rest.find(|c: char| c.is_whitespace()).unwrap_or(rest.len());
+            cols.push(&rest[..end]);
+            rest = &rest[end..];
+        }
+        let Some(tok) = cols.get(col_idx) else {
+            continue;
+        };
+        if tok.starts_with('(') && tok.ends_with(')') {
+            let inner = &tok[1..tok.len() - 1];
+            let nums: Vec<f64> = inner
+                .split_whitespace()
+                .filter_map(|s| s.parse::<f64>().ok())
+                .collect();
+            if nums.len() == 3 {
+                last_val = Some(hypot3(nums[0], nums[1], nums[2]));
+            } else if let Some(&v) = nums.first() {
+                last_val = Some(v);
+            }
+        } else if let Ok(v) = tok.parse::<f64>() {
+            last_val = Some(v);
+        }
+    }
+    last_val
+}
+
+/// Parse inlet/outlet OpenFOAM `surfaceFieldValue` patch-flux files into positive magnitudes
+/// `(abs(inlet_flux), abs(outlet_flux))` for mass-conservation verification.
+pub fn parse_openfoam_flux_pair(
+    inlet_text: &str,
+    outlet_text: &str,
+    col_idx: usize,
+) -> Option<(f64, f64)> {
+    let m_in = parse_openfoam_postprocessing_last(inlet_text, col_idx)?;
+    let m_out = parse_openfoam_postprocessing_last(outlet_text, col_idx)?;
+    Some((m_in.abs(), m_out.abs()))
+}
+
+/// Build a native disk-parsed CFD receipt from three OpenFOAM `postProcessing/` QoI files,
+/// an optional solver log, and optional inlet/outlet patch-flux files (zero caller-supplied floats).
+pub fn verify_cfd_gci_native(
+    coarse_pp_text: &str,
+    medium_pp_text: &str,
+    fine_pp_text: &str,
+    refinement_ratio_r: f64,
+    col_idx: usize,
+    solver_log_text: Option<&str>,
+    inlet_flux_text: Option<&str>,
+    outlet_flux_text: Option<&str>,
+    config: CfdContractConfig,
+) -> GateReceipt {
+    let coarse = parse_openfoam_postprocessing_last(coarse_pp_text, col_idx).unwrap_or(f64::NAN);
+    let medium = parse_openfoam_postprocessing_last(medium_pp_text, col_idx).unwrap_or(f64::NAN);
+    let fine = parse_openfoam_postprocessing_last(fine_pp_text, col_idx).unwrap_or(f64::NAN);
+    let mut inp = CfdVerifier::input_from_logs(None, solver_log_text, 0.0);
+    inp.three_grid_gci = Some(ThreeGridGci {
+        coarse,
+        medium,
+        fine,
+        refinement_ratio_r,
+    });
+    if let (Some(it), Some(ot)) = (inlet_flux_text, outlet_flux_text) {
+        if let Some((mi, mo)) = parse_openfoam_flux_pair(it, ot, col_idx) {
+            inp.mass_flow_in = Some(mi);
+            inp.mass_flow_out = Some(mo);
+        } else {
+            inp.mass_flow_in = Some(f64::NAN);
+            inp.mass_flow_out = Some(f64::NAN);
+        }
+    }
+    let mut raw = Vec::new();
+    raw.extend_from_slice(coarse_pp_text.as_bytes());
+    raw.extend_from_slice(medium_pp_text.as_bytes());
+    raw.extend_from_slice(fine_pp_text.as_bytes());
+    if let Some(st) = solver_log_text {
+        raw.extend_from_slice(st.as_bytes());
+    }
+    if let Some(it) = inlet_flux_text {
+        raw.extend_from_slice(it.as_bytes());
+    }
+    if let Some(ot) = outlet_flux_text {
+        raw.extend_from_slice(ot.as_bytes());
+    }
+    inp.raw_payload_bytes = Some(raw);
+    let mut rec = CfdVerifier::new(config).verify(&inp);
+    rec.metrics.push(("native_qoi_coarse".to_string(), coarse));
+    rec.metrics.push(("native_qoi_medium".to_string(), medium));
+    rec.metrics.push(("native_qoi_fine".to_string(), fine));
+    rec
+}
+
 /// Parse OpenFOAM solver logs (`icoFoam`, `simpleFoam`, `pimpleFoam`, `foamRun`) in a single O(N) pass.
 /// Tracks the final corrector residual per field within each timestep (handling PISO/PIMPLE multi-correctors).
 pub fn parse_openfoam_solver_log(log_text: &str) -> OpenFoamSolverMetrics {
@@ -153,7 +361,7 @@ pub fn parse_openfoam_solver_log(log_text: &str) -> OpenFoamSolverMetrics {
             let step_max = fields
                 .iter()
                 .map(|(_, v)| *v)
-                .fold(0.0_f64, f64::max);
+                .fold(0.0_f64, nan_safe_max);
             *out = Some(step_max);
             fields.clear();
         }
@@ -161,7 +369,7 @@ pub fn parse_openfoam_solver_log(log_text: &str) -> OpenFoamSolverMetrics {
 
     for line in log_text.lines() {
         let t = line.trim();
-        if has_non_finite_token(t) {
+        if !m.saw_non_finite && line_has_non_finite_token(t) {
             m.saw_non_finite = true;
         }
         let lower = t.to_ascii_lowercase();
@@ -317,6 +525,15 @@ impl VerifierGate<CfdInput> for CfdVerifier {
             input.solver_incomplete,
         );
 
+        // Check -1: Fail-closed contract configuration validity (rejects NaN/Inf/negative thresholds)
+        if !self.config.is_valid() {
+            checks_run += 1;
+            violations.push(Violation::hard(
+                "CFD_INVALID_CONTRACT_CONFIG",
+                "CFD contract configuration contains NaN, Infinity, or out-of-range threshold.",
+            ));
+        }
+
         // Check 0: Solver fatal / non-finite / incomplete guards
         if input.solver_non_finite {
             checks_run += 1;
@@ -346,12 +563,14 @@ impl VerifierGate<CfdInput> for CfdVerifier {
             "max_non_orthogonality_deg".to_string(),
             input.max_non_orthogonality_deg,
         ));
-        if !input.max_non_orthogonality_deg.is_finite()
-            || input.max_non_orthogonality_deg > self.config.max_non_orthogonality_deg
-        {
+        if !cfd_scalar_metric_ok(
+            input.max_non_orthogonality_deg,
+            0.0,
+            self.config.max_non_orthogonality_deg,
+        ) {
             violations.push(Violation::hard_metric(
                 "CFD_MESH_NON_ORTHOGONALITY",
-                "Mesh max non-orthogonality exceeds solver stability bound.",
+                "Mesh max non-orthogonality is negative, non-finite, or exceeds solver stability bound.",
                 input.max_non_orthogonality_deg,
                 self.config.max_non_orthogonality_deg,
                 "deg",
@@ -361,10 +580,10 @@ impl VerifierGate<CfdInput> for CfdVerifier {
         // Check 2: Skewness
         checks_run += 1;
         metrics.push(("max_skewness".to_string(), input.max_skewness));
-        if !input.max_skewness.is_finite() || input.max_skewness > self.config.max_skewness {
+        if !cfd_scalar_metric_ok(input.max_skewness, 0.0, self.config.max_skewness) {
             violations.push(Violation::hard_metric(
                 "CFD_MESH_SKEWNESS",
-                "Mesh max skewness exceeds quality limit.",
+                "Mesh max skewness is negative, non-finite, or exceeds quality limit.",
                 input.max_skewness,
                 self.config.max_skewness,
                 "ratio",
@@ -374,12 +593,10 @@ impl VerifierGate<CfdInput> for CfdVerifier {
         // Check 3: Aspect ratio
         checks_run += 1;
         metrics.push(("max_aspect_ratio".to_string(), input.max_aspect_ratio));
-        if !input.max_aspect_ratio.is_finite()
-            || input.max_aspect_ratio > self.config.max_aspect_ratio
-        {
+        if !cfd_scalar_metric_ok(input.max_aspect_ratio, 1.0, self.config.max_aspect_ratio) {
             violations.push(Violation::hard_metric(
                 "CFD_MESH_ASPECT_RATIO",
-                "Mesh max aspect ratio exceeds quality limit.",
+                "Mesh max aspect ratio is below 1.0, non-finite, or exceeds quality limit.",
                 input.max_aspect_ratio,
                 self.config.max_aspect_ratio,
                 "ratio",
@@ -405,12 +622,10 @@ impl VerifierGate<CfdInput> for CfdVerifier {
         // Check 5: Final solver residual
         checks_run += 1;
         metrics.push(("final_residual".to_string(), input.final_residual));
-        if !input.final_residual.is_finite()
-            || input.final_residual > self.config.max_final_residual
-        {
+        if !cfd_scalar_metric_ok(input.final_residual, 0.0, self.config.max_final_residual) {
             violations.push(Violation::hard_metric(
                 "CFD_RESIDUAL_UNCONVERGED",
-                "Final solver residual exceeds convergence threshold.",
+                "Final solver residual is negative, non-finite, or exceeds convergence threshold.",
                 input.final_residual,
                 self.config.max_final_residual,
                 "residual",
@@ -421,10 +636,10 @@ impl VerifierGate<CfdInput> for CfdVerifier {
         if let Some(co) = input.courant_max {
             checks_run += 1;
             metrics.push(("max_courant_number".to_string(), co));
-            if !co.is_finite() || co > self.config.max_courant_number {
+            if !cfd_scalar_metric_ok(co, 0.0, self.config.max_courant_number) {
                 violations.push(Violation::hard_metric(
                     "CFD_COURANT_EXCEEDED",
-                    "Maximum Courant number exceeds CFL stability bound.",
+                    "Maximum Courant number is negative, non-finite, or exceeds CFL stability bound.",
                     co,
                     self.config.max_courant_number,
                     "CFL",
@@ -436,10 +651,10 @@ impl VerifierGate<CfdInput> for CfdVerifier {
         if let Some(ce) = input.continuity_err {
             checks_run += 1;
             metrics.push(("continuity_global_err".to_string(), ce));
-            if !ce.is_finite() || ce > self.config.max_continuity_err {
+            if !cfd_scalar_metric_ok(ce, 0.0, self.config.max_continuity_err) {
                 violations.push(Violation::hard_metric(
                     "CFD_CONTINUITY_ERROR_EXCEEDED",
-                    "Time-step continuity error exceeds conservation threshold.",
+                    "Time-step continuity error is negative, non-finite, or exceeds conservation threshold.",
                     ce,
                     self.config.max_continuity_err,
                     "err",
@@ -447,12 +662,21 @@ impl VerifierGate<CfdInput> for CfdVerifier {
             }
         }
 
-        // Check 8: Mass-flux conservation
+        // Check 8: Mass-flux conservation (scale-aware for microfluidic regimes & NaN-safe)
         if let (Some(m_in), Some(m_out)) = (input.mass_flow_in, input.mass_flow_out) {
             checks_run += 1;
-            let rel_err = (m_in - m_out).abs() / m_in.abs().max(1.0e-12);
+            let rel_err = if !m_in.is_finite() || !m_out.is_finite() {
+                f64::NAN
+            } else {
+                let scale = m_in.abs().max(m_out.abs());
+                if scale == 0.0 {
+                    0.0
+                } else {
+                    (m_in - m_out).abs() / scale.max(1.0e-30)
+                }
+            };
             metrics.push(("mass_imbalance_ratio".to_string(), rel_err));
-            if !rel_err.is_finite() || rel_err > self.config.max_mass_imbalance_ratio {
+            if !cfd_scalar_metric_ok(rel_err, 0.0, self.config.max_mass_imbalance_ratio) {
                 violations.push(Violation::hard_metric(
                     "CFD_MASS_CONSERVATION_BREACH",
                     "Inlet-outlet mass flux imbalance exceeds conservation limit.",
@@ -463,42 +687,52 @@ impl VerifierGate<CfdInput> for CfdVerifier {
             }
         }
 
-        // Check 9: Roache 3-grid GCI mesh independence
+        // Check 9: Roache 3-grid GCI mesh independence (Kani-verified fail-closed & overflow-free)
         if let Some(gci) = input.three_grid_gci {
             checks_run += 1;
-            let eps21 = (gci.fine - gci.medium).abs();
-            let eps32 = (gci.medium - gci.coarse).abs();
-            let r = gci.refinement_ratio_r;
-            let monotonic_sign = (gci.fine - gci.medium) * (gci.medium - gci.coarse) >= 0.0;
-
-            if !monotonic_sign || r <= 1.0 {
-                violations.push(Violation::hard(
-                    "CFD_GCI_NON_MONOTONIC",
-                    "Three-grid study is oscillatory or has invalid refinement ratio (cannot establish Roache GCI).",
-                ));
-            } else if eps21 <= 1.0e-12 {
-                metrics.push(("roache_gci_fine_pct".to_string(), 0.0));
-            } else if eps32 <= eps21 {
-                violations.push(Violation::hard(
-                    "CFD_GCI_NON_MONOTONIC",
-                    "Three-grid study is non-convergent (coarse-medium delta <= medium-fine delta).",
-                ));
-            } else {
-                let p = (eps32 / eps21).ln() / r.ln();
-                let denom = (r.powf(p) - 1.0).max(1.0e-6);
-                let gci_fine_pct =
-                    100.0 * self.config.safety_factor_fs * (eps21 / gci.fine.abs().max(1.0e-12))
-                        / denom;
-                metrics.push(("roache_observed_order_p".to_string(), p));
-                metrics.push(("roache_gci_fine_pct".to_string(), gci_fine_pct));
-                if !gci_fine_pct.is_finite() || gci_fine_pct > self.config.max_gci_fine_pct {
-                    violations.push(Violation::hard_metric(
-                        "CFD_ROACHE_GCI_EXCEEDED",
-                        "Roache fine-grid GCI exceeds mesh-independence threshold.",
-                        gci_fine_pct,
-                        self.config.max_gci_fine_pct,
-                        "pct",
+            match evaluate_roache_gci_precheck(
+                gci.coarse,
+                gci.medium,
+                gci.fine,
+                gci.refinement_ratio_r,
+                self.config.safety_factor_fs,
+                self.config.max_gci_fine_pct,
+            ) {
+                GciPrecheck::Invalid => {
+                    violations.push(Violation::hard(
+                        "CFD_GCI_NON_MONOTONIC",
+                        "Three-grid study is oscillatory, non-finite, or has invalid refinement ratio (cannot establish Roache GCI).",
                     ));
+                }
+                GciPrecheck::ConvergedExactZero => {
+                    metrics.push(("roache_gci_fine_pct".to_string(), 0.0));
+                }
+                GciPrecheck::NonConvergent => {
+                    violations.push(Violation::hard(
+                        "CFD_GCI_NON_MONOTONIC",
+                        "Three-grid study is non-convergent (coarse-medium delta <= medium-fine delta).",
+                    ));
+                }
+                GciPrecheck::ComputeOrder => {
+                    let eps21 = (gci.fine - gci.medium).abs();
+                    let eps32 = (gci.medium - gci.coarse).abs();
+                    let r = gci.refinement_ratio_r;
+                    let p = (eps32 / eps21).ln() / r.ln();
+                    let denom = (r.powf(p) - 1.0).max(1.0e-6);
+                    let gci_fine_pct =
+                        100.0 * self.config.safety_factor_fs * (eps21 / gci.fine.abs().max(1.0e-12))
+                            / denom;
+                    metrics.push(("roache_observed_order_p".to_string(), p));
+                    metrics.push(("roache_gci_fine_pct".to_string(), gci_fine_pct));
+                    if !cfd_scalar_metric_ok(gci_fine_pct, 0.0, self.config.max_gci_fine_pct) {
+                        violations.push(Violation::hard_metric(
+                            "CFD_ROACHE_GCI_EXCEEDED",
+                            "Roache fine-grid GCI exceeds mesh-independence threshold.",
+                            gci_fine_pct,
+                            self.config.max_gci_fine_pct,
+                            "pct",
+                        ));
+                    }
                 }
             }
         }
@@ -618,5 +852,77 @@ Checking geometry...
         assert!((sk - 2.10).abs() < 1e-6);
         assert!((ar - 24.0).abs() < 1e-6);
         assert_eq!(nv, 0);
+    }
+
+    #[test]
+    fn test_native_openfoam_postprocessing_gci_and_flux_pair() {
+        let pp_c = "# Time\tmag(U)\n0.0\t0.000000\n0.5\t0.18212041\n";
+        let pp_m = "# Time\tmag(U)\n0.0\t0.000000\n0.5\t0.18659118\n";
+        let pp_f = "# Time\tmag(U)\n0.0\t0.000000\n0.5\t0.18807931\n";
+        let flux_in = "# Time\tsum(phi)\n0.5\t-0.012500\n";
+        let flux_out = "# Time\tsum(phi)\n0.5\t0.012497\n";
+        let solver = "Time = 0.5\nCourant Number mean: 0.12 max: 0.74\nsmoothSolver:  Solving for Ux, Initial residual = 0.001, Final residual = 9.0e-08, No Iterations 3\ntime step continuity errors : sum local = 1.0e-18, global = 5.5e-20, cumulative = 1.0e-19\nEnd\n";
+
+        let rec = verify_cfd_gci_native(
+            pp_c,
+            pp_m,
+            pp_f,
+            2.0,
+            1,
+            Some(solver),
+            Some(flux_in),
+            Some(flux_out),
+            CfdContractConfig {
+                require_solver_end: true,
+                ..CfdContractConfig::default()
+            },
+        );
+        assert!(rec.passed, "Expected native GCI pass: {:?}", rec.violations);
+        let gci = rec
+            .metrics
+            .iter()
+            .find(|(k, _)| k == "roache_gci_fine_pct")
+            .map(|(_, v)| *v)
+            .unwrap();
+        assert!(gci > 0.45 && gci < 0.55, "Unexpected GCI={}", gci);
+
+        // Vector column `(vx vy vz)` parsing
+        let pp_vec = "# Time\tU\n0.5\t(0.3 0.4 0.0)\n";
+        let mag = parse_openfoam_postprocessing_last(pp_vec, 1).unwrap();
+        assert!((mag - 0.5).abs() < 1e-12);
+    }
+}
+
+#[cfg(kani)]
+mod kani_proofs {
+    use super::*;
+
+    #[kani::proof]
+    fn proof_cfd_scalar_metric_fail_closed() {
+        let v: f64 = kani::any();
+        let lo: f64 = 0.0;
+        let hi: f64 = kani::any();
+        if cfd_scalar_metric_ok(v, lo, hi) {
+            assert!(v.is_finite() && hi.is_finite());
+            assert!(v >= 0.0 && v <= hi);
+        }
+    }
+
+    #[kani::proof]
+    fn proof_roache_gci_precheck_sound_and_overflow_free() {
+        let coarse: f64 = kani::any();
+        let medium: f64 = kani::any();
+        let fine: f64 = kani::any();
+        let r: f64 = kani::any();
+        let fs: f64 = kani::any();
+        let max_gci: f64 = kani::any();
+        let res = evaluate_roache_gci_precheck(coarse, medium, fine, r, fs, max_gci);
+        if matches!(res, GciPrecheck::ConvergedExactZero | GciPrecheck::ComputeOrder) {
+            assert!(coarse.is_finite() && medium.is_finite() && fine.is_finite());
+            assert!(r.is_finite() && r > 1.0);
+            assert!(fs.is_finite() && fs > 0.0);
+            assert!(max_gci.is_finite() && max_gci >= 0.0);
+            assert!((fine >= medium && medium >= coarse) || (fine <= medium && medium <= coarse));
+        }
     }
 }

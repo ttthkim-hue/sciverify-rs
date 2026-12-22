@@ -6,3 +6,6 @@ license.workspace = true
 description = "Core traits, deterministic contract receipts, counterexamples, and pure-Rust SHA-256 provenance."
 
 [dependencies]
+
+[lints]
+workspace = true

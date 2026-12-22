@@ -7,3 +7,6 @@ description = "Sub-millisecond deterministic ML data-leakage, finiteness, 3-way 
 
 [dependencies]
 sciverify-core = { path = "../sciverify-core" }
+
+[lints]
+workspace = true

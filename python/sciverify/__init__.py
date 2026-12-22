@@ -1,4 +1,4 @@
-"""Zero-dependency Python, MCP client, and RLVR reward adapter for `sciverify-rs` (v0.3.1)."""
+"""Zero-dependency Python, MCP client, and RLVR reward adapter for `sciverify-rs` (v0.4.0)."""
 
 from __future__ import annotations
 
@@ -59,10 +59,16 @@ def verify_lammps_file(
     lammps_log_path: str | Path,
     *,
     ensemble: str = "auto",
+    regime: str = "classical",
     binary: Path | None = None,
 ) -> dict[str, Any]:
     """Run deterministic LAMMPS molecular-dynamics contract gate and return parsed JSON receipt."""
-    return _run_subcommand("lammps", lammps_log_path, ["--ensemble", ensemble], binary=binary)
+    return _run_subcommand(
+        "lammps",
+        lammps_log_path,
+        ["--ensemble", ensemble, "--regime", regime],
+        binary=binary,
+    )
 
 
 def verify_cfd_mesh_file(
@@ -90,6 +96,66 @@ def verify_cfd_solver_file(
     """Run deterministic OpenFOAM solver log contract gate."""
     extra = ["--max-courant", str(max_courant)] if max_courant is not None else None
     return _run_subcommand("cfd-solver", solver_log_path, extra, binary=binary)
+
+
+def verify_cfd_gci_native(
+    coarse_pp_path: str | Path,
+    medium_pp_path: str | Path,
+    fine_pp_path: str | Path,
+    *,
+    r: float = 2.0,
+    col: int = 1,
+    solver_log_path: str | Path | None = None,
+    inlet_flux_path: str | Path | None = None,
+    outlet_flux_path: str | Path | None = None,
+    binary: Path | None = None,
+) -> dict[str, Any]:
+    """Run native disk-parsed OpenFOAM postProcessing 3-grid Roache GCI verification."""
+    exe = binary or find_sciverify_binary()
+    cmd = [
+        str(exe),
+        "cfd-gci-native",
+        str(coarse_pp_path),
+        str(medium_pp_path),
+        str(fine_pp_path),
+        "--r",
+        str(r),
+        "--col",
+        str(col),
+    ]
+    if solver_log_path is not None:
+        cmd.extend(["--solver-log", str(solver_log_path)])
+    if inlet_flux_path is not None and outlet_flux_path is not None:
+        cmd.extend(["--inlet-flux", str(inlet_flux_path), "--outlet-flux", str(outlet_flux_path)])
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    return json.loads(proc.stdout)
+
+
+def cross_verify_codes(
+    value_a: float,
+    value_b: float,
+    *,
+    max_rel_err: float = 1e-3,
+    label_a: str = "solver_a",
+    label_b: str = "solver_b",
+    binary: Path | None = None,
+) -> dict[str, Any]:
+    """Compute floating-point cross-verification relative error and matching significant digits."""
+    exe = binary or find_sciverify_binary()
+    cmd = [
+        str(exe),
+        "cross-verify",
+        str(value_a),
+        str(value_b),
+        "--max-rel-err",
+        str(max_rel_err),
+        "--label-a",
+        label_a,
+        "--label-b",
+        label_b,
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    return json.loads(proc.stdout)
 
 
 class McpClient:
